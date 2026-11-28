@@ -1,0 +1,80 @@
+"""List small primitive ideals in a given class of a sufficiently large Shanks order."""
+from itertools import product
+from math import gcd
+
+from flint import fmpz_mat
+
+from check_cubic_partial_orders import sigma
+from check_promised_cubic_norms import multiply
+from shanks_principal_generator import embedding_grid
+from shanks_small_norm_search import norm
+
+
+def ideal_basis(rows):
+    """Canonical row basis in the power basis, from integral ideal generators as a Z-lattice."""
+    normal = fmpz_mat(rows).hnf()
+    basis = tuple(tuple(int(v) for v in row) for row in normal.tolist() if any(row))
+    if len(basis) != 3:
+        raise ValueError("expected a full-rank lattice")
+    return basis
+
+
+def product_ideal(t, left, right):
+    return ideal_basis([multiply(u, v, t) for u, v in product(left, right)])
+
+
+def scaled_inverse(t, basis):
+    """For invertible A, return N(A) A^(-1) as an integral ideal."""
+    conjugate = [sigma(row, t) for row in basis]
+    other = [sigma(row, t) for row in conjugate]
+    return product_ideal(t, conjugate, other)
+
+
+def scale_product(t, basis, alpha, divisor):
+    """Multiply an ideal by alpha/divisor, checking integrality exactly."""
+    rows = [multiply(row, alpha, t) for row in basis]
+    if any(x % divisor for row in rows for x in row):
+        raise ValueError("the scaled product is not integral")
+    return ideal_basis([[x//divisor for x in row] for row in rows])
+
+
+def small_class_ideals(t, rows, bound):
+    """List primitive ideals of norm <= bound equivalent to a supplied invertible ideal."""
+    if bound < 1 or t < 4096*bound+7:
+        raise ValueError("the proved listing range requires t >= 4096*bound + 7")
+    basis = ideal_basis(rows)
+    index = abs(int(fmpz_mat(basis).det()))
+    inverse = fmpz_mat(scaled_inverse(t, basis))
+    if abs(int(inverse.det())) != index**2:
+        raise ValueError("expected an invertible ideal of the Shanks order")
+
+    result = set()
+    for transform, _ in embedding_grid(t):
+        embedded = inverse*transform
+        _, change = embedded.lll(transform=True, delta=.99, gram="exact")
+        alpha = [int(v) for v in (change*inverse).tolist()[0]]
+        a, b, c = alpha
+        absolute_norm = abs(norm(t, a+(t+2)*c, b+t*c, -c))
+        candidate_norm, remainder = divmod(absolute_norm, index**2)
+        if remainder:
+            raise ArithmeticError("nonintegral ideal norm")
+        if 1 <= candidate_norm <= bound:
+            candidate = scale_product(t, basis, alpha, index)
+            if gcd(*(x for row in candidate for x in row)) != 1:
+                raise ArithmeticError("first reduced basis vector must be primitive")
+            result.add(candidate)
+            if bound**3 < 2*t+3:
+                break  # Lemmermeyer-Pethő implies uniqueness throughout this range.
+    return sorted(result)
+
+
+def factor_from_short_summand(n, class_rows):
+    """Recover a factor from a promised short summand in the order-five construction."""
+    if n < 11 or gcd(n, 6) != 1:
+        raise ValueError("expected n >= 11 coprime to 6")
+    t = (n**5-3)//2
+    for ideal in small_class_ideals(t, class_rows, n-1):
+        divisor = gcd(n, abs(int(fmpz_mat(ideal).det())))
+        if 1 < divisor < n:
+            return divisor
+    return None

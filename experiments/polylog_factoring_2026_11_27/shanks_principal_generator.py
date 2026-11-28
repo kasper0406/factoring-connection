@@ -31,6 +31,21 @@ def dyadic(k):
     return Fraction(1 << k) if k >= 0 else Fraction(1, 1 << -k)
 
 
+def embedding_grid(t):
+    """Yield integer approximations to the dyadically scaled embeddings."""
+    height = (t+3).bit_length()+1
+    precision = 32*(height+1)
+    denominator = 1 << precision
+    roots = approximate_roots(t, precision)
+    exponents = sorted(range(-height, height+1), key=abs)
+    for j, k in product(exponents, repeat=2):
+        transform = []
+        for r, power in zip(roots, (-j, -k, j+k)):
+            weight = dyadic(power)*denominator
+            transform.append([round(weight*x) for x in (1, r, r*r)])
+        yield fmpz_mat(transform).transpose(), denominator
+
+
 def generator(t, coefficient_rows):
     """Return a generator of the ideal with the given full Z-basis, or None."""
     if t < 7:
@@ -39,18 +54,10 @@ def generator(t, coefficient_rows):
     index = abs(int(basis.det()))
     if not index:
         raise ValueError("expected full rank")
-    height = (t+3).bit_length()+1
-    precision = 32*(height+1)
-    denominator = 1 << precision
-    roots = approximate_roots(t, precision)
-    radius = 4*ceil_root(index, 3)*denominator
-    exponents = sorted(range(-height, height+1), key=abs)
-    for j, k in product(exponents, repeat=2):
-        transform = []
-        for r, power in zip(roots, (-j, -k, j+k)):
-            weight = dyadic(power)*denominator
-            transform.append([round(weight*x) for x in (1, r, r*r)])
-        embedded = basis*fmpz_mat(transform).transpose()
+    real_radius = 4*ceil_root(index, 3)
+    for transform, denominator in embedding_grid(t):
+        radius = real_radius*denominator
+        embedded = basis*transform
         reduced, change = embedded.lll(transform=True, delta=.99, gram="exact")
         determinant = abs(int(reduced.det()))
         # Columns of the inverse bound the coefficients of vectors in the ball.
