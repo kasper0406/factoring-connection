@@ -31,19 +31,26 @@ def dyadic(k):
     return Fraction(1 << k) if k >= 0 else Fraction(1, 1 << -k)
 
 
-def embedding_grid(t):
+def embedding_grid(t, hex_radius=None):
     """Yield integer approximations to the dyadically scaled embeddings."""
     height = (t+3).bit_length()+1
     precision = 32*(height+1)
     denominator = 1 << precision
     roots = approximate_roots(t, precision)
-    exponents = sorted(range(-height, height+1), key=abs)
-    for j, k in product(exponents, repeat=2):
-        transform = []
-        for r, power in zip(roots, (-j, -k, j+k)):
+    extent = height if hex_radius is None else hex_radius
+    exponents = sorted(range(-extent, extent+1), key=abs)
+    third_extent = 2*extent if hex_radius is None else extent
+    rows = []
+    for r, limit in zip(roots, (extent, extent, third_extent)):
+        values = (1, r, r*r)
+        lookup = {}
+        for power in range(-limit, limit+1):
             weight = dyadic(power)*denominator
-            transform.append([round(weight*x) for x in (1, r, r*r)])
-        yield fmpz_mat(transform).transpose(), denominator
+            lookup[power] = [round(weight*x) for x in values]
+        rows.append(lookup)
+    for j, k in product(exponents, repeat=2):
+        if abs(j+k) <= third_extent:
+            yield fmpz_mat([rows[0][-j], rows[1][-k], rows[2][j+k]]).transpose(), denominator
 
 
 def generator(t, coefficient_rows):
