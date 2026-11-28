@@ -6,6 +6,8 @@ Let $N=pq$ for distinct odd primes $p<q$. Write the coefficients of the ordinary
 
 The open step is computing the readings from the unfactored input. The theorem covers distinct odd semiprimes and uses no hypothesis on prime distribution. The branch's two-period formula led first to a modulated correlation with only two surviving Fourier terms. Ordinary, unweighted intervals suffice here. [Two-period formula](padded-quarter-factor-periods.md) · [Modulated calculation](cyclic-parity-moment.md) · [Checker](check_cyclotomic_interval_density.py)
 
+The Fourier-energy follow-up locates where direct quadrature would have to sample. A separate calculation evaluates high-order log differences on the unfactored input and gives a precision target for one fixed difference. [Concentration theorem](cyclotomic-energy-sampling.md) · [Local logarithmic readings](cyclotomic-local-log.md)
+
 ## The short-interval signal
 
 Let $H(x)$ indicate membership in $S=\langle p,q\rangle$, with $H(x)=0$ for negative $x$. The identity $\Phi_N(X)/(1-X)=\sum_{x\in S}X^x$ gives the coefficient $a_j=H(j)-H(j-1)$. Thus the event in $P_N(k)$ is exactly $H(x+k)\ne H(x)$. [Moree, Theorem 1](https://arxiv.org/abs/1308.3972)
