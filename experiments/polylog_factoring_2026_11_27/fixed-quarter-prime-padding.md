@@ -52,6 +52,30 @@ Divide by $\pi(2N)-\pi(N)\sim N/\log N$. This gives $\Pr[W<t\mid A=1]\le t/\beta
 
 For the corrected reported sign $\widetilde F$, flipping one eligible answer changes $F(H-B)$ by at most four. Therefore $\langle\widetilde F,H-B\rangle\ge\mu(1/8-4\eta-o(1))$. The same inequality holds in expectation for randomized signs. For each fixed $\eta<1/32$ the positive margin survives the Fejér approximation above and yields a recoverable frequency. Finite small inputs can be handled by trial division. The guarantee is per semiprime over its own auxiliary primes. Aggregate accuracy across unrelated moduli does not imply it.
 
+## Beating the public prediction suffices
+
+Write $R$ for the raw parity **excluding the root 1**. Among the lifts above the two public roots of $N$, only one nontrivial opposite pair remains. Its representative with $z=1,\delta=-1$ is within $1/(N\ell)$ on the circle of $2k/N$. That pair contributes one exactly when $b(k)=\operatorname{sign}B(k)=g_N(2k)$ is positive. Hence
+
+$$(-1)^R=-b(k)H(k).$$
+
+Predicting $H$ by $b$ is precisely the constant prediction that $R$ is odd. Including the root 1 reverses the raw parity convention. All expectations in this section are over a uniform prime $\ell\in(N,2N)$ for a single fixed $N$, with fresh predictor randomness where applicable.
+
+**A public predictor that beats the actual constant-odd accuracy by $\delta>0$ on this $N$ gives a randomized split in time polynomial in $\operatorname{bitlength}(N)$, $1/\delta$ and its evaluation cost.** Convert the predictor to a sign $f$ for $H$. Multiplying both signs by the same public correction preserves accuracy. Pointwise $(f-b)B\le0$, giving
+
+$$ \mathbb E[(f-b)(H-B)]\ \ge\ \mathbb E[(f-b)H]
+   =2\big(\Pr[f=H]-\Pr[b=H]\big). $$
+
+More generally, any publicly computable real score $w\in[-1,1]$ with $|\mathbb E[w(H-B)]|\ge\delta$ suffices. To see this, use the callable $F=A w$ on all residues, where $A$ tests the auxiliary prime. Its correlation with $H-B$ is at least $\mu\delta$ in magnitude. Use $K=\lceil(n/\delta)^4\rceil$, $n=\operatorname{bitlength}(N)$, and first try divisors through $\min(2K,\lfloor\sqrt N\rfloor)$. On the remaining inputs the two Fejér errors above total $O(\log(2K)/K)=o(\mu\delta)$, since $\mu\asymp1/n$. The sum of the off-diagonal coefficient weights is $O(\log^2(2K))$. Thus some factor-revealing frequency has magnitude $\gg\mu\delta/\log^2(2K)$. The same sampled decoder finds it using only $F$ and the public input. Use $w=(f-b)/2$ for the accuracy claim. The signs of the correlation and the true labels are unnecessary for extraction. [Sampled decoder](quarter-fourier.md) · [Akavia–Goldwasser–Safra](https://www.cs.tau.ac.il/~safra/PapersAndTalks/hardcore.pdf)
+
+Two consequences give concrete tests for proposed evaluators.
+
+- **Absolute accuracy.** Any corrected sign predictor with accuracy at least $3/4+\delta$, for an inverse-polynomial $\delta$, suffices on every distinct odd semiprime with that guarantee. In fact $\mathbb E[f(H-B)]\ge 2\Pr[f=H]-1-\mathbb E|B|$. The triangle $|B|$ has integral $1/2$ and absolutely summable Fourier coefficients $O(1/h^2)$ for $h\ne0$, by piecewise linearity. Truncate at $J=\lceil C/\delta\rceil$ with a sufficiently large absolute $C$ to put the uniform tail below $\delta/2$. Trial division first handles any prime factor $\le J$. Each retained nonconstant frequency is then coprime to $N$. Fouvry–Shparlinski's Theorem 3 at $x=q=N$ bounds its mean over the dyadic primes by $O(N^{-1/16+\epsilon}\log N)$, uniformly in the frequency. It follows that $\mathbb E|B|\le 1/2+\delta$ for sufficiently large $N$. This argument for the absolute threshold also covers unbalanced semiprimes. On balanced semiprimes the actual constant-odd accuracy tends to $3/4$. [Fouvry–Shparlinski, Theorem 3](https://www.imo.universite-paris-saclay.fr/~etienne.fouvry/Fou-Shpar-Ternary-form.pdf#page=11) · [Proof of prime calibration and scope](padded-quarter-prime-calibration.md)
+- **Testing proposed exceptions.** Put $d=\min([4k]_N,N-[4k]_N)$. For a public indicator $C(k)$ the modeled probability of an even label is simply $q_0(k)=d/N$, because $|B(k)|=1-2d/N$. One can draw this surrogate label using a uniform integer in $[0,N)$ and a comparison with $d$. The exact identity
+
+  $$\mathbb E[C(1_{\{R=0\}}-q_0)]=-\tfrac12\mathbb E[Cb(H-B)]$$
+
+  shows that an inverse-polynomial discrepancy in either direction supplies a factor. The left side includes the probability of selecting the query. A rare set can show a large conditional effect and still have negligible total discrepancy. This permits informative tests even if a classifier gets fewer than half of its proposed exceptions right.
+
 ## Finite checks
 
 The checker scanned every integer in the padded first quarter for all 70 eligible primes across $N=15,21,35,77,221$. The corrected signs agreed at every queried scale. Three larger inputs used exact enumeration of the eight CRT roots as the oracle control. On the unbalanced input $17\cdot193$, the prime mask retained 385 scales, the residual correlation was $0.07765$, and the frequency $2314$ had magnitude $0.04586$ and gave divisor 17. At $101\cdot109$ the corresponding figures were 1,130 scales, $0.06958$, and magnitude $0.04280$ at frequency 5557, giving divisor 101. The finite checks use dense FFT energies to exercise the decoder. The theorem uses sampled energies. [Reproduce](check_fixed_quarter_prime_padding.py)

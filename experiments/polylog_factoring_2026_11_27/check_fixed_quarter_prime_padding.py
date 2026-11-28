@@ -84,6 +84,15 @@ def check(p, q, literal=False):
         shift = (2*k) % n
         triangle_numerator = n-4*min(shift, n-shift)
         public_prediction = 1 if triangle_numerator >= 0 else -1
+        ell = n + pow(k, -1, n)
+        raw_parity = oracle(n * ell)
+        assert (raw_parity == 1) == (public_prediction == value)
+        # Multiply the calibrated even-label identity by 2n to check it exactly.
+        observed = 2 * n * int(raw_parity == 0)
+        modeled = n - abs(triangle_numerator)
+        residue = 4*k % n
+        assert modeled == 2 * min(residue, n-residue)
+        assert observed - modeled == -public_prediction * (n*value - triangle_numerator)
         public_correct += public_prediction == value
         contribution = n - value*triangle_numerator
         residual_numerator += contribution
