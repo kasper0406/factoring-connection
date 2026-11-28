@@ -142,7 +142,7 @@ def check():
                     assert expected == stratum_change(query, d, m, sign)
                     twisted += 1
                 for j in range(d):
-                    assert abs(grid_count(d, m, c, j)) <= 8
+                    assert abs(grid_count(d, m, c, j)) <= 1
                     grid_cases += 1
 
     # Known Mersenne primes make the asymptotic omission branch reachable.

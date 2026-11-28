@@ -4,6 +4,8 @@ The objective is a classical factoring algorithm with polynomial bit complexity,
 
 The November 28 literature review traces the scaled quarter bit to 1982 and compares the clipped-count and binomial theorems with their closest published precedents. [Literature findings and open questions](literature-novelty-audit.md)
 
+Factoring a semiprime now reduces to asking the same first-quarter question about square roots of 1 on products with one auxiliary prime. The reduction tolerates any fixed fraction of wrong answers below $1/32$ over those primes for each semiprime. [Prime-padding proof and checks](fixed-quarter-prime-padding.md) · [Questions tried, sources and reopening conditions](literature-novelty-audit.md#follow-up-results-and-reopening-conditions)
+
 ## Which clipped comparisons are worth evaluating?
 
 | Input and guarantee | Result | Consequence for the search |

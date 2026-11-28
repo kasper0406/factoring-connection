@@ -106,7 +106,7 @@ def check_case(weights, target, *, components=None, exact_mass=True):
         # Near-zero stationary representatives exclude nonstationary divisors above this cap.
         largest_allowed = Fraction(8*(sum(instance.weights)+1)*n,scale)
         analytic = prod(1+2*e for e in exponents)*(instance.width+largest_allowed)
-    assert 4*analytic < n
+    assert 10*analytic < n
     if exact_mass:
         mass,count,largest = off_root_mass(n,instance.base,instance.start,instance.width,
                                           primes,exponents)
@@ -116,9 +116,15 @@ def check_case(weights, target, *, components=None, exact_mass=True):
     else:
         mass = analytic
     # Mass bounds the entire unknown signed difference with unit lower weights.
-    assert any(h*n-mass >= 3*Fraction(n,4) for h in stationary) == bool(solutions)
-    if not solutions:
-        assert all(h*n+mass <= Fraction(n,4) for h in stationary)
+    answers = []
+    for h in stationary:
+        if h == 0:
+            assert h*n+mass <= Fraction(n,4)
+            answers.append(False)
+        else:
+            assert h*n-mass >= 3*Fraction(n,4)
+            answers.append(True)
+    assert any(answers) == bool(solutions)
     ratio = Fraction(mass,n)
     shift = ratio.denominator.bit_length()-ratio.numerator.bit_length()-1
     bound_text = f"<2^-{shift}" if shift > 100 else f"{float(ratio):.3g}"
@@ -179,10 +185,13 @@ if __name__ == "__main__":
     check_case(weights,2,components=small,exact_mass=False)
     safe = deterministic_components(weights)
     _,primes,exponents = safe
+    assert len(set(primes)) >= 2 and all(p % 2 for p in primes)
+    assert gcd(*exponents) == 1  # Equivalent to failing every perfect-power test.
+    assert exponents[0] == exponents[1]+1
     bits = prod(p**e for p,e in zip(primes,exponents)).bit_length()
     trial_bound = (1 << 31)*(bits+1)
     assert all(p > trial_bound for p in primes)
     check_case(weights,2,components=safe,exact_mass=False)
-    print(f"Predivision passed: smallest prime {min(primes)}, "
-          f"trial bound {trial_bound}, {bits}-bit modulus")
+    print(f"Original preprocessing passed: exponents {exponents}, "
+          f"smallest prime {min(primes)}, trial bound {trial_bound}, {bits}-bit modulus")
     literal_controls()

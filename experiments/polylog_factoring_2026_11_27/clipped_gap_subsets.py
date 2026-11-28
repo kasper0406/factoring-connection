@@ -56,30 +56,34 @@ def next_proved_prime(lower):
 
 
 def deterministic_components(weights, *, clear_predivision=True):
-    """Generate prime powers; by default all bases exceed the reduction's trial bound."""
+    """Generate a non-perfect-power modulus, by default above the trial bound."""
+    if not weights or any(weight <= 0 for weight in weights):
+        raise ValueError("expected a nonempty list of positive weights")
     k = len(weights)+1
     augmented_sum = 3*sum(weights)+1
     ell = 128*(k+(augmented_sum+1).bit_length()+10)**2
     scale = 1 << ell
-    primes, exponents = [], []
+    primes = []
     floor = (1 << 36)*k*(ell+100+k)
     prime = floor if clear_predivision else 2
     for _ in range(k):
         prime = next_proved_prime(prime)
         primes.append(prime)
-        lower, upper = 0, scale.bit_length()+20+k.bit_length()
-        while upper-lower > 1:
-            middle = (upper+lower)//2
-            if prime**middle > 1000*k*scale:
-                upper = middle
-            else:
-                lower = middle
-        exponents.append(upper)
+    # A power large enough at the smallest prime works for every component.
+    lower, upper = 0, scale.bit_length()+20+k.bit_length()
+    while upper-lower > 1:
+        middle = (upper+lower)//2
+        if primes[0]**middle > 1000*k*scale:
+            upper = middle
+        else:
+            lower = middle
+    # The marker and every ordinary component have consecutive exponents.
+    exponents = (upper+1,) + (upper,)*(k-1)
     if clear_predivision:
         assert max(primes) < floor**2
         nbits = prod(p**e for p,e in zip(primes,exponents)).bit_length()
         assert min(primes) > (1 << 31)*(nbits+1)
-    return scale,tuple(primes),tuple(exponents)
+    return scale,tuple(primes),exponents
 
 
 def nearest(x):
