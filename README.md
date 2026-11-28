@@ -2,7 +2,7 @@
 
 AI-assisted research on the asymptotic complexity of integer factorization. Claude agents wrote the
 code, proofs and notes; GPT-6.1-sol (Codex CLI) did literature sweeps and adversarial reviews.
-Codex also authored the November 27 checkpoint, including its proofs and reference implementations.
+Codex also authored the November 27 and 28 checkpoints, including their proofs and reference implementations.
 
 > **Status:** the earlier main theorems are internal claims audited by AI referees, not human-refereed.
 > The subexponential results share one chain of internal lemmas. The newer research-frontier notes
@@ -20,7 +20,31 @@ Notation: L_N[α, c] = exp((c + o(1))(log N)^α (log log N)^{1−α}).
   does not give rigorous factoring.
 - **Deterministic record:** N^{1/5} (Harvey 2021; Harvey–Hittmeir 2022).
 
-## Current research frontier (2026-11-27)
+## Current research frontier (2026-11-28)
+
+**Classical polynomial-time factoring remains open.** The November 28 round
+reduced the broad general-input target to a modular signed row sum and
+corrected the complete-recursion cost ledger.
+[Research checkpoint](experiments/polylog_factoring_2026_11_28/README.md)
+
+- **General randomized reduction.** One packed rank-two quadratic count modulo
+  $2N$ suffices per sampled digit. A Hensel calculation evaluates each lower
+  row in polynomial bit time and removes the explicit quotient range. The
+  unresolved work is batching the signed incomplete row sum without listing
+  $\Theta(\sqrt N)$ exceptional rows on balanced controls.
+  [Modular reduction](experiments/polylog_factoring_2026_11_28/modular-gap-residue.md) ·
+  [Row compression](experiments/polylog_factoring_2026_11_28/hyperbola-recurrence.md)
+- **Corrected conditional cost.** The conservative full factorization uses
+  $O(Cn^5)$ oracle residues and $O(Cn^6)$ local operations. It covers repeated
+  factors and arbitrary odd composites, conditional on a polynomial evaluator.
+  [Audit](experiments/polylog_factoring_2026_11_28/gap-proof-audit.md)
+- **Deterministic public construction.** A falling-factorial coefficient
+  exposes a proper divisor for every odd input with at least two distinct
+  primes. Locating and computing the separating coefficient still costs a
+  power of $N$. Its low-degree prefix is exactly batched trial division.
+  [Proof and counterexample](experiments/polylog_factoring_2026_11_28/unscaled-window.md)
+
+## Prior research frontier (2026-11-27)
 
 **Classical polynomial-time factoring remains open.** The November 27 checkpoint
 collects the latest proofs, reference evaluators, and reproducible experiments.
