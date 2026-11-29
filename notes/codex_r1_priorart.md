@@ -548,7 +548,9 @@
 - **Multiple-modulus qualification:** **Theorem 7** uses \(t\ge k\alpha/(k-1)\), but depends on **Assumption 6** identifying the desired shortest vector; it is not unconditional.
 - **Primitive/relevance:** A concrete correlated-information format that suffices without revealing the common bit string. The rigorous two-modulus regime is substantially unbalanced; do not transfer it to two ordinary balanced RSA moduli. **VERIFIED.**
 
-## 38. Sica: “factoring with hints” can require exponentially many hints
+<a id="38-sica-factoring-with-hints-can-require-exponentially-many-hints"></a>
+
+## 38. Sica recovers a semiprime from supplied factorizations of neighboring integers
 
 **Source:** Francesco Sica, *Factoring with Hints*. arXiv:0912.1585v6, last revised 8 August 2017; downloaded PDF internally dated 26 October 2018. [Record](https://arxiv.org/abs/0912.1585v6), [primary PDF](https://arxiv.org/pdf/0912.1585v6).
 

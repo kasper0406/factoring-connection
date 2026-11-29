@@ -4,7 +4,7 @@
 
 ## Neighboring divisor profiles
 
-The archive's top-block notes already identify false hits as divisors of shifted integers. Classical reciprocal-totient sums give the constant in the new cheap forecast. Ford's interval-divisor distribution and Erdős–Pomerance–Sárközy's shifted arithmetic functions provide related comparisons. The exact conditional variance calculation concerns the entire bounded divisibility profiles on adjacent shifts, over a complete CRT period. It supplies no lower bound for factoring one semiprime. [Proof and primary literature](../polylog_factoring_2026_11_29/neighbor-divisors.md)
+The archive's top-block notes already identify false hits as divisors of shifted integers. Sica's Theorem 1 directly proves semiprime recovery with supplied neighboring factorizations at power-scale cost. Umans–Wang give sufficient conditions for extracting factors using compressed interval products. The August 2017 arXiv revision of Sica was already in the repository's prior-art map. Classical reciprocal-totient sums give the constant in the new cheap forecast. Ford's interval-divisor distribution and Erdős–Pomerance–Sárközy's shifted arithmetic functions provide related comparisons. The exact conditional variance calculation concerns the entire bounded divisibility profiles on adjacent shifts, over a complete CRT period. It supplies no lower bound for factoring one semiprime. [Proof and primary literature](../polylog_factoring_2026_11_29/neighbor-divisors.md)
 
 ## The fixed square index four
 

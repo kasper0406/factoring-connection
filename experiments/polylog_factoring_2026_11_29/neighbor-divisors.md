@@ -4,6 +4,18 @@ For a specified candidate $d$, divisibility is periodic: $d\mid n+k$ exactly whe
 
 There is a cheap analytic description of the average contribution. There is also a quantitative limitation for predictions from divisibility data alone. Fix $I=(X,2X]\cap\mathbb Z$, $L=\mathrm{lcm}(1,\ldots,2X)$ and write $A(n)=\sum_{d\in I}\mathbf1_{d\mid n}$. Throughout the probability statements below, $n$ is uniform modulo $L$. This is a full-period model, distinct from sampling semiprimes near $X^2$ or giving an algorithm the integer $n$ itself.
 
+## Direct precedents and what the available bounds exclude
+
+Sica's *Factoring with Hints* (first posted in 2009 and published in 2021) proves that full factorizations of $O(N^{1/3+\varepsilon})$ integers surrounding a semiprime $N=pq$ suffice for deterministic recovery in $O(N^{1/3+\varepsilon})$ bit operations, for each fixed $\varepsilon>0$. Theorem 1 takes the hints as input. The analytic computation produces a weighted sum across a block. Subtracting the known neighbors isolates an approximation to $\sigma_{1/2}(N)=1+\sqrt p+\sqrt q+\sqrt N$. This is a sufficient number of hints. The minimum number required remains open under the contemplated running-time restriction. The archive previously catalogued Sica in its prior-art map and in the floor-sum work. Li's 2026 preprint also uses actual neighboring divisor counts to correct a smoothed evaluation of the divisor summatory function in Lemma 6; the output there is a cumulative count. [Sica, Theorem 1 and §7](https://doi.org/10.1515/jmc-2020-0078) · [Repository prior-art map, §38](../../notes/prior_art_map.md) · [Earlier floor-sum analysis](../../notes/floorsum_results.md) · [Li, Lemma 6](https://arxiv.org/pdf/2609.29949#page=8)
+
+The batch-product step has a separate history. The Pollard–Strassen approach tests blocks using fast polynomial evaluation and gcds, with subsequent refinements by Bostan–Gaudry–Schost and Costa–Harvey. Theorem 5.2 of Umans–Wang gives sufficient hypotheses for a general sequence covering all small divisors: efficient interval products modulo the current cofactor and efficient factorization of individual entries allow recursive extraction. Constructing a suitable sequence within the desired bit budget is part of the problem. [Bostan, Gaudry and Schost](https://specfun.inria.fr/bostan/publications/BoGaSc07.pdf) · [Costa and Harvey](https://arxiv.org/abs/1201.2116) · [Umans and Wang, Theorem 5.2](https://users.cms.caltech.edu/~umans/papers/UW2025.pdf#page=17)
+
+There is an elementary obstruction for one particular product:
+\[
+ \gcd\!\left(N,\prod_{j=1}^{K}(N-j)(N+j)\right)=\gcd\!\left(N,(K!)^2\right).
+\]
+Reduction of each pair modulo $N$ proves the identity. If $K$ is smaller than every prime divisor of $N$, every factor drawn solely from these nonzero shifts is a unit modulo $N$. In contrast, consider the product of the distinct $d$ in $[2,\lfloor\sqrt N\rfloor]$ for which $d\mid N+j$ for some $|j|\le K$, **including the central shift**. For $N=pq$, $K<p<q$, exactly one nonunit occurs, namely $p$. A single gcd of this product with $N$ gives $p$. The algorithmic question is whether this second product or a substitute with the same gcd can be evaluated modulo $N$ cheaply from $N$ alone. The neighbor-profile and Fourier lower bounds below concern their specified models and leave this construction open.
+
 ## One neighbor
 
 Give the predictor $m=\gcd(n+1,L)$, equivalently the complete divisibility profile of $n+1$ at every modulus through $2X$. Its optimal squared-error estimate is exactly
