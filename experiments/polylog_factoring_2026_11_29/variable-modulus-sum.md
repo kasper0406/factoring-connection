@@ -84,3 +84,5 @@ On 512 seeded samples of distinct primes drawn uniformly from $[2^{19},2^{20}]$,
 The extra splits come from genuine incidental gcds. This finite sample is a check on the solver and illustrates why the weights matter. The second moment establishes the asymptotic fraction.
 
 For the planted 89-bit $N=464227515519012841877456627$, the unweighted search found $p=17592186044423$ with $\ell=36007$ while considering the public band $[27827,55654]$. It processed 2,607 primes, built 2,594 runs containing 4,428,582 levels, and found the square using 2,105 babies and 1,512 giants. On the separate 79-bit $N=377789535723607045084153$, weights 1 and 2 returned inconclusive. Weight 3 produced the factor $687195162223$ through a one-prime polynomial gcd, with 2,917 babies and 3,356 giants. The inputs were selected to exercise these code paths. Neither the examples nor the small cohort measure a speedup against optimized factoring software.
+
+The [NFS follow-up](nfs-prime-square.md) tests the prime-square condition as a rule for choosing an algebraic polynomial on each rational-smooth row.
