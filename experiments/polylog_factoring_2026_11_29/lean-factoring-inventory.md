@@ -71,3 +71,5 @@ This isolates two things to prove for a factoring algorithm. First, construct th
 For $N=55$ and the public order $n=2N=110$, $D^{110}v(P)=0\bmod55$. But $D^{110}(1-v)^{-1}(P)=15\bmod55$, so its gcd with 55 is 5. Across all 55 choices of $T$, exactly 50 gave gcd 5 and the other five gave 55. This illustrates why packaging the powers can help when one coordinate vanishes on both sides. It is a small exact example of the witness construction, with no runtime advantage.
 
 Two independent calculations gave these residues. To reproduce the shorter one, start with $A_0=1$ and form $A_{k+1}=(1-Tv)D A_k+(k+1)T(Dv)A_k$, reducing $v^2=4x^3-3x^2-8x-4$ and coefficients modulo 55. Then $A_{110}(P)$ is the requested derivative because $1-Tv(P)=1$. The second calculation differentiated the power series product $(1-Tv)W=1$ with the binomial product rule. Neither computation used the factors to construct the residues.
+
+[Results of the six follow-up investigations](lean-followup/README.md) include the modular-binomial reduction, a faster scalar derivative evaluator, and tests of matrix, Fourier, doubling and global amplification methods.
