@@ -188,20 +188,11 @@ def split_with_rational_cuts(n, contrast, rng=None):
             return factor
 
 
-def selected_factors_from_lists(n, coefficient, blocks):
-    """Recover all selected primes and their exact exponents from the residue lists.
+def integer_roots_from_lists(n, blocks, *, bound, degree, list_limit, minimum_bits):
+    """LLL integer candidates from CRT residue lists under caller-proved size bounds."""
+    from flint import fmpz_mat, fmpz_poly
+    from math import prod
 
-    The proof uses distinct auxiliary primes coprime to n, at least 32*b*b bits
-    of prime product, list sizes at most b, and at most a quarter of that
-    logarithmic weight in arbitrarily changed blocks.
-    """
-    from flint import fmpz, fmpz_mat, fmpz_poly
-    from math import isqrt, prod
-
-    if n <= 1 or n % 2 == 0 or gcd(n, coefficient) != 1:
-        raise ValueError("expected an odd input and a unit scale")
-    b = n.bit_length()
-    degree = 8 * b
     modulus = 1
     lifts = []
     lengths = []
@@ -209,7 +200,7 @@ def selected_factors_from_lists(n, coefficient, blocks):
         if not _is_auxiliary_prime(ell) or modulus % ell == 0 or n % ell == 0:
             raise ValueError("expected distinct auxiliary primes coprime to the input")
         residues = tuple(sorted(set(support)))
-        if len(residues) > b or any(not 0 <= r < ell for r in residues):
+        if len(residues) > list_limit or any(not 0 <= r < ell for r in residues):
             raise ValueError("invalid residue list")
         lengths.append((ell, len(residues)))
         while len(lifts) < len(residues):
@@ -218,11 +209,11 @@ def selected_factors_from_lists(n, coefficient, blocks):
             residue = residues[j] if j < len(residues) else 0
             lifts[j], _ = _combine(previous, modulus, residue, ell)
         modulus *= ell
-    if modulus.bit_length() <= 32 * b * b:
+    if modulus.bit_length() <= minimum_bits:
         raise ValueError("insufficient aggregate modulus for the proved bound")
     # At position j the global lift reduces to the j-th local root wherever
     # that position exists. Later factors may be zero-padding in short lists.
-    powers = [(n * n) ** j for j in range(degree + 1)]
+    powers = [bound ** j for j in range(degree + 1)]
     polynomial = [1]
     rows = []
     for j in range(degree + 1):
@@ -242,9 +233,25 @@ def selected_factors_from_lists(n, coefficient, blocks):
         ]
     vector = fmpz_mat(rows).lll().tolist()[0]
     poly = fmpz_poly([int(v) // power for v, power in zip(vector, powers)])
+    return tuple(int(root) for root, _ in poly.roots())
+
+
+def selected_factors_from_lists(n, coefficient, blocks):
+    """Recover all selected primes and their exact exponents from the residue lists.
+
+    The proof uses distinct auxiliary primes coprime to n, at least 32*b*b bits
+    of prime product, list sizes at most b, and at most a quarter of that
+    logarithmic weight in arbitrarily changed blocks.
+    """
+    from flint import fmpz
+
+    if n <= 1 or n % 2 == 0 or gcd(n, coefficient) != 1:
+        raise ValueError("expected an odd input and a unit scale")
+    b = n.bit_length()
+    candidates = integer_roots_from_lists(n, blocks, bound=n*n, degree=8*b,
+                                         list_limit=b, minimum_bits=32*b*b)
     factors = {}
-    for root, _ in poly.roots():
-        value = int(root)
+    for value in candidates:
         if value <= 1:
             continue
         prime = isqrt(value)
