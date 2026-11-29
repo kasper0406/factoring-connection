@@ -1,5 +1,7 @@
 # From the sparse Frobenius series to one public binomial
 
+Grouping this binomial's subsets by their sum recovers the larger prime in a single residue on balanced inputs. A related count with only one copy of each residue gives a threshold parity test for the smaller prime on every odd distinct semiprime. [Subset-count formulas, evaluation costs and doubling obstruction](../binomial-code-parity.md)
+
 For every balanced semiprime $N=pq$, $p<q<2p$, the following single binomial encodes the larger factor exactly.
 $$
 \binom{N(N+1)}{N}\equiv 1+q^2\pmod N.
