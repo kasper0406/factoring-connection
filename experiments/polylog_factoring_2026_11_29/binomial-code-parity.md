@@ -41,6 +41,8 @@ Both inputs $N,k$ and the modulus $2$ are public. This is the parity of the actu
 
 ## Where doubling loses the factor
 
+The same threshold can be read from the parity of a bounded integer multiplication count. An identity submatrix explains why a direct low/high bit split of the modular multiplication constraint remains expensive over the binary field. [Divisor counting and the characteristic-two rank bound](parity-multiplication-cut.md)
+
 Adjoin the zero label and write $G_j(z)$ for the size-$j$ row of $\prod_{i=0}^{N-1}(1+yz^i)$ in $\mathbb F_2[z]/(z^N-1)$. Write $J=1+z+\cdots+z^{N-1}$ and $J_p=\sum_{i=0}^{q-1}z^{pi}$. For $0<j<p$ there is a particularly easy public evaluator,
 
 $$
