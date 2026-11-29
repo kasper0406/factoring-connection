@@ -2,6 +2,8 @@
 
 For a balanced semiprime, the exact derivative coefficient can be computed using a public binomial row and a short integral whose denominators are all units. This still costs roughly the derivative order. A simpler scalar retains the elliptic ordinarity information and admits a factor-independent block algorithm using roughly the square root of that order. Two evaluations on quadratically twisted curves also separate two ordinary primes. This gives a randomized equivalence between computing the simpler scalar on smooth public curves and factoring balanced semiprimes. The direct block evaluator reaches the Pollard–Strassen scale. The existing general factoring bound is stronger. [Previous coefficient and CM reduction](single-derivative-literature.md) · [Earlier two-determinant factor search](elliptic-determinants.md) · [Harvey–Hittmeir](https://doi.org/10.1090/mcom/3708)
 
+Subsequent work gives a simpler exact evaluator on Legendre curves and quantifies how much error can be tolerated across several random curves. [Exact evaluator and formula bounds](exact-trace-acceleration.md) · [Unsigned estimates and character sums](relaxed-trace-evaluation.md) · [Multi-curve decoding proof and experiments](joint-trace-precision.md)
+
 Assume $N=pq$ with distinct primes $5\le p<q<2p$. At $q=2p-1$, $8N+1=(4p-1)^2$ gives a public factor test. Otherwise the largest even $m\le\sqrt{2N}$ satisfies $q<m<2p$. Let $E:y^2=x^3+Ax+B$ have good reduction at both primes, let $u$ be a public coordinate and write
 
 $$
