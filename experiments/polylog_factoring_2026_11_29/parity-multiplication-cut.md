@@ -32,6 +32,8 @@ Let $c_{s,t}$ be the number of selected lines taking value $t$ at $s$. Some $s$ 
 
 ## What the bound means for the search
 
+A follow-up implements an interval search that retains the exact curve and the low-bit constraint together. It compares splitting by residue with splitting by location, and proves a curvature bound for searches that visit each candidate integer level. [Coupled divisor block tests](coupled-divisor-blocks.md)
+
 An exact linear summary across this *particular* low/high split, able to answer every boundary assignment for the modular multiplication relation, requires exponentially many coordinates in $h$. Reducing the final count modulo two leaves this obstruction in place. Each individual entry is still computable in polynomial time.
 
 At the other extreme, enforce the entire integer equality and the range $2\le d\le K\le\sqrt N$ before taking a cut through the operand bits. The resulting assignment table has at most one nonzero entry. Every such flattening has rank at most one. Computing a location for that entry would recover a factor, and even testing if it exists supplies the desired oracle. The rank calculation leaves open ways to interleave the magnitude and modular constraints, as well as nonlinear representations and algorithms that compute only the contracted scalar. A proposed shortcut can thus be tested on whether it evaluates a bounded scalar while retaining both kinds of constraints at intermediate steps.
