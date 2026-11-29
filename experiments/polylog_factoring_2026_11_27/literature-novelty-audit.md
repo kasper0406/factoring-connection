@@ -2,6 +2,10 @@
 
 **28 November 2026.** The strongest candidate for a standalone result is the change in complexity of the same clipped count as the modulus varies. The two fixed binomial streams are a second candidate. The basic scaled quarter-bit reduction already appears in 1982. This review compared primary sources with the input, output, and cost in each claim. Priority and independent mathematical review remain open for both candidates.
 
+## Exact modular-square prefixes and incomplete theta sums
+
+Vallée and the earlier repository Farey engine already count points near curved rational graphs. The new bound specializes their geometric idea to the exact monic prefix and proves a matching cover lower bound for bounded oscillation. Chamberland and Dilcher already prove the unshifted alternating square-root identity. Their involution extends to arbitrary cutoffs and identifies the required bit with a first winding moment. Hiary computes the resulting individual theta samples. Korolev's incomplete Gauss bound implies that a single shifted square-root parity is too weak for the earlier Fourier decoder on balanced semiprimes. [Geometry, proofs and citations](../polylog_factoring_2026_11_29/tangent-square-prefix.md) · [Derivative, exact correlation formula and citations](../polylog_factoring_2026_11_29/winding-square-prefix.md)
+
 ## The clipped count changes difficulty with the modulus
 
 Hazama and Schwarz already relate half-residue determinants and the parity of cyclotomic relative class numbers. For the modular-square application, that classical obstruction characterizes failure of the unshifted interval test on arbitrary unit histograms. Shifts on an auxiliary power-of-two grid unconditionally repair it. Binary elimination recovers the squared-residue lists from parity queries before applying unlabelled CRT or the established CRT list-decoding lattice. [Universal shift proof, sharp unshifted criterion and primary references](../polylog_factoring_2026_11_29/rational-square-buckets.md)
