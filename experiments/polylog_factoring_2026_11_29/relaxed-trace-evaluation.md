@@ -2,6 +2,8 @@
 
 Two unsigned measurements per curve suffice for the factoring reduction. Their values are constant on the two publicly distinguishable Jacobi classes of twists. Predicting even the sign of a signed reading on random Jacobi-positive twists solves quadratic residuosity for that modulus. A natural family of public character-sum estimators has exactly zero correlation with the signed target. The search did not produce a faster public algorithm to obtain the unsigned measurements.
 
+A follow-up constructs a public Fourier projection with energy equal to one squared multiple and tests estimators based on sampling and nonlinear power substitutions. [Projected energy and tests](projected-trace-energy.md)
+
 ## An unsigned measurement that would suffice
 
 Let $N=pq$ with $5\le p<q<2p$ and let $E$ have good reduction at both primes. Put $U=q a_p$, $V=p a_q$, where $a_s=s+1-\#E(\mathbb F_s)$. For a quadratic twist by a unit $d$, write $T_d$ for the weighted integer trace and $\chi_s$ for the local Legendre character. Then
