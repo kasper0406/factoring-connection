@@ -4,6 +4,8 @@
 
 ## The clipped count changes difficulty with the modulus
 
+Hazama and Schwarz already relate half-residue determinants and the parity of cyclotomic relative class numbers. For the modular-square application, that classical obstruction characterizes failure of the unshifted interval test on arbitrary unit histograms. Shifts on an auxiliary power-of-two grid unconditionally repair it. Binary elimination recovers the squared-residue lists from parity queries before applying unlabelled CRT or the established CRT list-decoding lattice. [Universal shift proof, sharp unshifted criterion and primary references](../polylog_factoring_2026_11_29/rational-square-buckets.md)
+
 The later monic-square reduction fixes the entire input half and varies only the upper bound on the output residue. Its proof gives a uniform positive density of odd cutoffs on every odd input with at least two distinct prime divisors. The earlier mod-8 binary-form construction already recovers hidden floor bits. Vallée's Farey intervals give a polynomial-time local sampler for small modular squares. Its global parity remains a different computational requirement. A normalized version gives a direct binary readout of a semiprime factor and a factored-input evaluation formula on arbitrary odd moduli. [Proof and comparison with Vallée, Manders–Adleman, Hittmeir and related work](../polylog_factoring_2026_11_28/half-square-prefix.md)
 
 The comparison counts solutions on a modular hyperbola in prescribed windows modulo $N^2$. It asks one bit about a signed difference of counts. Values at most $N/4$ and at least $3N/4$ must be distinguished. Either answer is allowed between them.
