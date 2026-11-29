@@ -6,8 +6,6 @@ from itertools import groupby
 from math import gcd, isqrt
 from secrets import randbelow
 
-from flint import fmpz_mod_poly_ctx
-
 from coupled_divisor_blocks import block_lines, integer_roots
 
 
@@ -81,6 +79,27 @@ def geometric_values(ctx, roots, ratio, count, n):
     return [int(conv[degree+i]) * inverse_chirp[i] % n for i in range(count)]
 
 
+def partial_collision_factor(n, ratio, babies, unmatched):
+    """Split from a match at one prime. Full-modulus matches must be removed first."""
+    if not unmatched:
+        return None, "", 0
+    from flint import fmpz_mod_poly_ctx
+    roots = [value for value, _ in groupby(sorted(unmatched))]
+    vals = geometric_values(fmpz_mod_poly_ctx(n), roots, ratio, len(babies), n)
+    for baby, value in zip(babies, vals):
+        factor = gcd(value, n)
+        if factor == n:
+            for giant in roots:
+                factor = gcd(baby-giant, n)
+                if factor > 1:
+                    break
+            assert 1 < factor < n
+            return factor, "mixed collisions", len(roots)
+        if factor > 1:
+            return factor, "polynomial gcd", len(roots)
+    return None, "", len(roots)
+
+
 def batch_factor(n, stride, runs, draw=randbelow):
     """A factor or an exact no-hit for the requested weighted sums, on n=p*q odd, p!=q.
 
@@ -146,26 +165,9 @@ def batch_factor(n, stride, runs, draw=randbelow):
                             return d, work
             value = value*giant_step % n
 
-    if unmatched:
-        # Full matches are gone; each surviving giant has at most one matching
-        # baby at each hidden prime. Duplicates require only one polynomial root.
-        roots = [value for value, _ in groupby(sorted(unmatched))]
-        work.polynomial_degree = len(roots)
-        vals = geometric_values(fmpz_mod_poly_ctx(n), roots, ratio, width, n)
-        for baby, value in zip(babies, vals):
-            factor = gcd(value, n)
-            if factor == n:
-                for giant in roots:
-                    factor = gcd(baby-giant, n)
-                    if factor > 1:
-                        break
-                assert 1 < factor < n
-                work.split = "mixed collisions"
-                return factor, work
-            if factor > 1:
-                work.split = "polynomial gcd"
-                return factor, work
-    return None, work
+    factor, work.split, work.polynomial_degree = partial_collision_factor(
+        n, ratio, babies, unmatched)
+    return factor, work
 
 
 def square24_hits(n, low, high, draw=randbelow):
