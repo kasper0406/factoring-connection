@@ -26,3 +26,5 @@ Choose $a=2Nd+1$. At the inert prime $p$ the Hasse invariant vanishes at every g
 The direct reference implementation uses the two-step derivative recurrence in the quotient by $F$. It checked discriminants $-3,-4,-15$, including a class-number-two example, a repeated prime factor and an input with three primes. At $N=119$, $\Delta=-15$, all 17 ordinary coordinate classes produced a gcd containing 7 and missing 17. The test uses known primes only to score results. [Check and recurrence](check_cm_derivative_value.py)
 
 [Follow-up on fast evaluation](elliptic-determinants.md) gives a quasi-linear-in-order evaluator, a linear recurrence rank bound at every coordinate, and a deterministic two-determinant factor search.
+
+[Lean source inventory](lean-factoring-inventory.md) gives the local witness theorems, their prime-dependent hypotheses, and a test combining the monomial witnesses in one rational function.
