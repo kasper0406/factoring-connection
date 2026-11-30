@@ -87,6 +87,7 @@ def audit(lib, case):
         cpu=sum(j['native_cpu'] for j in windows)
         report['withheld'][label]=dict(**rows.stats(),native_cpu=cpu,usable_per_cpu=rows.usable/cpu,windows=samples)
     report['withheld_best'] = max(LABELS,key=lambda k:report['withheld'][k]['usable_per_cpu'])
+    report['unique_pilot_choice'] = max(LABELS,key=lambda k:costs['selector'][k]['unique_per_cpu'])
     write_json(trial/'audited.json',report)
     return report
 
@@ -101,10 +102,12 @@ def summarize(reports):
     # Equal weight for each independent input in the withheld rate comparison.
     selected_rates=[h[r['choice']]['usable_per_cpu']/h['A']['usable_per_cpu'] for r,h in zip(reports,held)]
     oracle_rates=[h[r['withheld_best']]['usable_per_cpu']/h['A']['usable_per_cpu'] for r,h in zip(reports,held)]
+    unique_rates=[h[r['unique_pilot_choice']]['usable_per_cpu']/h['A']['usable_per_cpu'] for r,h in zip(reports,held)]
     return dict(inputs=len(pairs),cpu_budget=BUDGET,default_usable=default,pilot_usable=pilot,
                 wins=wins,ties=sum(y==x for x,y in pairs),pooled_gain=pilot/default-1,
                 mean_case_gain=statistics.mean(gains),median_case_gain=statistics.median(gains),
                 withheld_mean_gain=statistics.mean(selected_rates)-1,
+                withheld_unique_rule_mean_gain=statistics.mean(unique_rates)-1,
                 hindsight_mean_gain=statistics.mean(oracle_rates)-1,
                 extension_trigger=len(reports)==6 and wins>=4 and 100*pilot>=102*default)
 
