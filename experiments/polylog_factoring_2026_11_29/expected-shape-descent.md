@@ -1,5 +1,7 @@
 # Charging the KeyBreak descent to the starting pairs that reach it
 
+**November 30 comparison.** Sulmone and Astra report a smaller coefficient in their November 29 preprint. A parameter adjustment to their algorithm gives $1.94313998$ under its premises. [Preprint comparison, proof and checker](../polylog_factoring_2026_11_30/two-timer-factoring.md)
+
 **Result (proved as an implication of the cited preprints).** For one general binary integer $N$, under the Dirichlet GRH input of KeyBreak, the modified classical Las Vegas algorithm below has worst-case expected bit cost
 $$
  L_N[1/3,\,7/5+4\sqrt{10}/9],\qquad 7/5+4\sqrt{10}/9=2.8054567\ldots .
