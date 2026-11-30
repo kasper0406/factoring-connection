@@ -29,6 +29,16 @@ def used_cpu():
     return child_cpu() + process_time()
 
 
+def check_window(path, count, upper=None):
+    data = path.read_bytes()
+    # LAS logs a second 'Now sieving' header when it retries a bucket overflow.
+    pushed = re.search(rb"# Discarded \d+ special-q's out of (\d+) pushed",data)
+    assert pushed and int(pushed[1])==count
+    if upper is not None:
+        starts = re.findall(rb'# Now sieving side-1 q=(\d+);',data)
+        assert starts and max(map(int,starts)) < upper
+
+
 def execute(command, remaining=None):
     """Measure parent and child CPU. Enforce a cumulative budget within a clock tick or two."""
     before, child_before = used_cpu(), child_cpu()
@@ -158,8 +168,7 @@ class Trial:
             paths = [self.dest/j['path'] for j in group]
             rows.ingest(paths)
             for path in paths:
-                qs = re.findall(rb'# Now sieving side-1 q=(\d+);', path.read_bytes())
-                assert len(qs)==24 and max(map(int,qs))<self.qmin
+                check_window(path,24,self.qmin)
             native = sum(j['native_cpu'] for j in group)
             self.pilot_scores[label] = dict(**rows.stats(),native_cpu=native,
                                              usable_per_cpu=rows.usable/native,

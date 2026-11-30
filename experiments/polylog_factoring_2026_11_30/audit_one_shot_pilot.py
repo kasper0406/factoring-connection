@@ -9,7 +9,7 @@ import shutil
 import statistics
 
 from audit_rsa120_budget import all_nullity, native
-from bench_one_shot_pilot import candidates, LABELS, BUDGET
+from bench_one_shot_pilot import candidates, check_window, LABELS, BUDGET
 from bench_rsa120_budget import read_json, write_json
 from rsa120_rows import Rows
 
@@ -80,7 +80,7 @@ def audit(lib, case):
         samples=[]
         for j in windows:
             path=trial/j['path']
-            assert len(re.findall(rb'# Now sieving side-1 q=(\d+);',path.read_bytes()))==128
+            check_window(path,128)
             before=rows.usable
             rows.ingest([path],polys=polys)
             samples.append(dict(start=j['q'],native_cpu=j['native_cpu'],new_usable=rows.usable-before))
