@@ -77,12 +77,14 @@ def skip_lists(training):
     return rules
 
 
-def evaluate(cado, training_file):
+def evaluate(cado, training_file, replicate=False):
     rules = skip_lists([json.loads(line) for line in training_file.read_text().splitlines()])
     for bits in (110, 118):
-        for i in range(4):
-            n = instance(bits, i, TEST)
-            rng = random.Random(f'prune-1/{bits}/{i}')
+        cohort = 'prospective-q-skip-replication' if replicate else TEST
+        for i in range(8 if replicate else 4):
+            n = instance(bits, i, cohort)
+            order_key = 'prune-2' if replicate else 'prune-1'
+            rng = random.Random(f'{order_key}/{bits}/{i}')
             skip = dict(rules, ordinary=[], random=[rng.randrange(j+1,j+5) for j in range(0,BANDS,4)])
             arms = list(skip)
             rng.shuffle(arms)
@@ -99,10 +101,13 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('cado_lib', type=Path)
     parser.add_argument('--training-file', type=Path)
+    parser.add_argument('--replicate', action='store_true')
     args = parser.parse_args()
+    if args.replicate and not args.training_file:
+        parser.error('--replicate requires --training-file')
     os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
     os.environ.update(OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
     if args.training_file is None:
         train(args.cado_lib.resolve())
     else:
-        evaluate(args.cado_lib.resolve(), args.training_file)
+        evaluate(args.cado_lib.resolve(), args.training_file, args.replicate)
