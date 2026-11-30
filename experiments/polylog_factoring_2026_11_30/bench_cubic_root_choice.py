@@ -80,6 +80,16 @@ class RootSelector:
             return int(j==-1)
 
         @lru_cache(None)
+        def dyadic_negative():
+            # In the (1,2) dyadic splitting case only the linear place
+            # can divide a primitive row. Its residue modulo 8 decides the sign.
+            c0,c1,c2,c3 = coeff
+            roots = [r for r in (1,3,5,7)
+                     if (((c3*(m-r)+c2)*(m-r)+c1)*(m-r)+c0) % 8 == 0]
+            assert len(roots) == 1 and roots[0] in (1,5)
+            return int(roots[0] == 5)
+
+        @lru_cache(None)
         def bit(a,b):
             if b == 0:
                 rr = fmpz_mod_poly_ctx(a)(coeff).roots()
@@ -98,8 +108,7 @@ class RootSelector:
                         if p == ELL and coeff[3] == SQUARE_LEADING:
                             valuation += 1
                         elif p == 2:
-                            # The even-norm family has one linear dyadic place.
-                            v -= int(n % 8 == 5)
+                            v -= dyadic_negative()
                         else:
                             v -= algebraic_negative(p,a*pow(b,-1,p)%p)
                 if coeff[3] == SQUARE_LEADING:
