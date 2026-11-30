@@ -62,9 +62,16 @@ def native(lib, work, arm, label, src, raw):
         raise RuntimeError(msg[-2400:])
     nrows, ncols, excess = map(int, matches[-1])
     assert nrows-ncols == excess
+    initial_rows, initial_cols, _ = map(int, matches[0])
+    assert initial_rows >= count
+    iterations = re.findall(r'iter\s+(\d+):\s+nrows=(\d+)\s+ncols=(\d+)', msg)
     if purged.returncode:
         assert 'number of rows < number of columns + keep' in msg or 'excess / ncols' in msg
-    return dict(unique=count, ready=purged.returncode==0, rows=nrows, columns=ncols, excess=excess)
+    return dict(unique=count, free_relations=initial_rows-count, ready=purged.returncode==0,
+                initial_rows=initial_rows, initial_columns=initial_cols,
+                singleton_passes=[dict(iteration=int(i), rows=int(r), columns=int(c))
+                                  for i, r, c in iterations],
+                rows=nrows, columns=ncols, excess=excess)
 
 
 def audit(lib, work, arm, skip_filter=False):
