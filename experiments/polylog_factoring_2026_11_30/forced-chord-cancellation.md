@@ -111,6 +111,8 @@ $$
 
 The labels need not be primes. An equality forced between two outputs of a single construction cannot be counted as two independent draws. For m independent samples, the expected number of useful pairs is m(m−1)ρ/2. A search aiming for m=L_N[α,c] with α<1/3 therefore needs that expectation bounded away from zero, plus comparably cheap sampling and indexing. The expectation alone does not guarantee typical success. One surviving target is an independent second representation of a prescribed nonsmooth cofactor with a provable chance of switching root class. The old sealed-root construction gives that chance when its second representation is found without observing the first root's signs. Its known sampling cost remains the obstacle. The random-integer threshold theorem and the present algebraic exclusions cover different models. [Previous sealed-root analysis](../../notes/nfsfruit_results.md) · [Previous short rational relation search](../polylog_factoring_2026_11_27/short-rational-relations.md) · [Balister, Bollobás and Morris](https://annals.math.princeton.edu/2018/188-1/p02)
 
+The [input-dependent coefficient study](adaptive-euler-multipliers.md) follows this test through McKee's full multiplier range. It bounds how often an adaptive coefficient admits a small second multiplier and counts how many primitive multipliers can split a semiprime.
+
 Run with Python, python-flint and gmpy2 from the repository root.
 
 ~~~sh
