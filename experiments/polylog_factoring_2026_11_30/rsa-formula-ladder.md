@@ -52,3 +52,19 @@ On RSA-100 the blinded model chose polynomial R, third by CADO's refined Murphy 
 Each held-out candidate received 192 special-q ideals, divided among three ranges. Distinctness is measured within each range. Both homogeneous norm factorizations were checked for every sampled row. The CPU rates include LAS startup for each measured sample and omit factor-base preparation, shared across ranges. A full run on one selected polynomial measures completion, while the matched samples measure differences between choices.
 
 The leading-coefficient target in SIQS and the polynomial scoring used here have established precedents. [Alford and Pomerance, Implementing the self-initializing quadratic sieve](https://math.dartmouth.edu/~carlp/implementing.pdf) · [Native Msieve source](https://github.com/radii/msieve/tree/c8727d91305bdbe0972d160ef0ce61dd02ce9193/mpqs) · [CADO-NFS](https://cado-nfs.gitlabpages.inria.fr/) · [RSA challenge history](https://mathworld.wolfram.com/RSANumber.html)
+
+## Single-core SIQS confirmation and live feedback
+
+On six additional RSA-100 seeds, with the two scales run sequentially on the same pinned core in alternating order, stock produced 135 usable relations in 124.23 CPU seconds and the 125% scale produced 156 in 124.09 CPU seconds. The timing advantage from the first three simultaneous-arm observations disappeared. The selected scale produced more relations on four of the six new seeds. On the two same-size synthetic controls, two seeds each, the totals went in the other direction: 134 usable relations at stock versus 108 at 125%. The larger scale warrants no general recommendation from these inputs. [Crossover data](../raw/smoothenum/rsa_formula_crossover.jsonl)
+
+The running NFS job provided a short state summary after 76,632, 426,715 and 1,044,418 reports. The agent saw recent collection work, distinct coordinates, outstanding ideals, how many independent combinations canceled the large-prime columns, and the previous paired side experiment's result. It selected previously seen singleton ideals in all three rounds.
+
+| Production work units | Recent sample combinations canceling all large primes | Additional combinations from 32 ordinary ideals | Additional combinations from 32 targeted ideals |
+| --- | ---: | ---: | ---: |
+| 2 | 129 | 1 | 1 |
+| 12 | 119 | 1 | 2 |
+| 32 | 107 | 2 | 2 |
+
+Across these three probes, targeted selection produced five new combinations and ordinary selection four. Targeting also rediscovered more coordinates observed in the prefix. The production sieve and its filter ran independently. These tests used a bounded recent matrix and did not demonstrate a change in time to a factor. All three decisions matched the policy of always targeting singletons. The sequence therefore establishes that the model can consume evolving statistics and prior outcomes, while leaving its advantage over a fixed rule unestablished. [Checkpoint messages and choices](../raw/smoothenum/rsa_live_choices.jsonl) · [Paired outcomes](../raw/smoothenum/rsa_live_replays.jsonl)
+
+The [stream reader](watch_sieve_progress.py) turns a live CADO log into JSON events for each completed work unit, duplicate removal, purge, matrix construction and recovered factors. For a running job, pipe `tail -n +1 -F /path/to/c100.log` into `python3 -u watch_sieve_progress.py`. The [checkpoint reader](live_rsa100_sieve.py) in `observe` mode computes richer features using only the production prefix. Its separate `replay` mode tests both actions on new blocks. Filter excess measures rows minus surviving columns; it becomes available once the real purge runs.
