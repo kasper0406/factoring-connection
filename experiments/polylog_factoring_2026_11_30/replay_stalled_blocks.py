@@ -151,7 +151,7 @@ def run(tag, mode):
     for bits, promise, index, n in cohort(tag, GROUP_SIZE, SIZES):
         case = f'{bits}-{promise}-{index}'
         status, cursor, data = checkpoint(n)
-        record = dict(case=case, n=n, status=status, cursor=cursor)
+        record = dict(tag=tag, case=case, n=n, status=status, cursor=cursor)
         if status == 'stalled':
             unmatched = sorted(q for q, count in data.large.items() if count == 1)
             live = unmatched[:32]
