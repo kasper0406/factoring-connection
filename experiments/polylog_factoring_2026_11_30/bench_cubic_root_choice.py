@@ -2,7 +2,7 @@
 
 import argparse
 from hashlib import sha256
-from functools import lru_cache
+from functools import lru_cache, partial
 import json
 from math import gcd, isqrt
 import os
@@ -97,6 +97,9 @@ class RootSelector:
                         p = int(token,16)
                         if p == ELL and coeff[3] == SQUARE_LEADING:
                             valuation += 1
+                        elif p == 2:
+                            # The even-norm family has one linear dyadic place.
+                            v -= int(n % 8 == 5)
                         else:
                             v -= algebraic_negative(p,a*pow(b,-1,p)%p)
                 if coeff[3] == SQUARE_LEADING:
@@ -123,9 +126,11 @@ if __name__ == '__main__':
     parser.add_argument('--bits',type=int,nargs='+',default=[96,104])
     parser.add_argument('--instances',type=int,default=6)
     parser.add_argument('--cohort',default='comparison-v1')
-    parser.add_argument('--arms',nargs='+',choices=('old','monic','rotated','tagged','square','srotate','stag'),
+    parser.add_argument('--arms',nargs='+',choices=('old','monic','rotated','tagged','square','srotate','stag','even','even-tag'),
                         default=['old','monic','rotated','tagged'])
     args = parser.parse_args()
+    even_norm_cubic = partial(square_cubic, allow_even_norms=True)
+    rotated_even_norm = partial(rotated, builder=even_norm_cubic)
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
     os.environ.update(OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
     for bits in args.bits:
@@ -137,10 +142,11 @@ if __name__ == '__main__':
                 builder = {'old':polynomial, 'monic':balanced, 'rotated':rotated, 'tagged':rotated,
                            'square':lambda n:balanced(n,SQUARE_LEADING),
                            'srotate':lambda n:rotated(n,square_cubic),
-                           'stag':lambda n:rotated(n,square_cubic)}[arm]
+                           'stag':lambda n:rotated(n,square_cubic),
+                           'even':rotated_even_norm, 'even-tag':rotated_even_norm}[arm]
                 select = RootSelector()
                 with tempfile.TemporaryDirectory() as tmp:
                     for r in trial(args.cado_lib.resolve(),Path(tmp),n,i,multiples=((1,1),),
-                                   build_polynomial=builder,rescale_roots=True,select_roots=select.choose if arm in ('tagged','stag') else None):
+                                   build_polynomial=builder,rescale_roots=True,select_roots=select.choose if arm in ('tagged','stag','even-tag') else None):
                         print(json.dumps(dict(arm=arm,bits=bits,index=i,sign_seconds=select.seconds,
                              skipped=select.skipped,inspected=select.inspected,**r)),flush=True)

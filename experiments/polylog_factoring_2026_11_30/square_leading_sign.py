@@ -1,13 +1,14 @@
 """Reciprocity weights for f of leading coefficient 31 squared."""
 
 from math import gcd
+from flint import fmpz_poly
 from gmpy2 import iroot, jacobi
 
 ELL = 31
 LEADING = ELL**2
 
 
-def square_cubic(n):
+def square_cubic(n, *, allow_even_norms=False):
     if n % 4 != 1 or gcd(n, LEADING) != 1:
         raise ValueError('Requires odd N congruent to 1 modulo 4 and a unit leading coefficient.')
     m = int(iroot(n//LEADING, 3)[0])
@@ -16,17 +17,31 @@ def square_cubic(n):
     v = (v-c0)//m
     c1 = (v+m//2) % m - m//2
     c2 = (v-c1)//m
-    a = (-(3*LEADING*m+c2)-2+4) % 8 - 4
+    quadratic, linear = (0, 0) if allow_even_norms else (2, 1)
+    a = (-(3*LEADING*m+c2)-quadratic+4) % 8 - 4
     if (c2+a) % ELL == 0:
         a += 8
-    b = (1-(3*LEADING*m*m + 2*c2*m + c1)-a*m+4) % 8 - 4
-    c0,c1,c2 = c0-b*m,c1+b-a*m,c2+a
-    assert ((LEADING*m+c2)*m+c1)*m+c0 == n
-    assert -(3*LEADING*m+c2) % 8 == 2
-    assert (3*LEADING*m*m + 2*c2*m + c1) % 8 == 1
-    assert 3*LEADING*m + c2 > 0 and 3*LEADING*m*m + 2*c2*m + c1 > 0
-    assert c2 % ELL
-    return m, [c0,c1,c2,LEADING]
+    b = (linear-(3*LEADING*m*m + 2*c2*m + c1)-a*m+4) % 8 - 4
+    offsets = (0, -8, 8) if allow_even_norms else (0,)
+    for da in offsets:
+        slope = a + da
+        if (c2+slope) % ELL == 0:
+            slope += 24
+        for db in offsets:
+            intercept = b + db
+            e0, e1, e2 = c0-intercept*m, c1+intercept-slope*m, c2+slope
+            coeff = [e0, e1, e2, LEADING]
+            if allow_even_norms:
+                factors = fmpz_poly(coeff).factor()[1]
+                if len(factors) != 1 or factors[0][0].degree() != 3:
+                    continue
+            assert ((LEADING*m+e2)*m+e1)*m+e0 == n
+            assert -(3*LEADING*m+e2) % 8 == quadratic
+            assert (3*LEADING*m*m + 2*e2*m + e1) % 8 == linear
+            assert 3*LEADING*m + e2 > 0 and 3*LEADING*m*m + 2*e2*m + e1 > 0
+            assert e2 % ELL
+            return m, coeff
+    raise ValueError('No irreducible cubic in the prescribed set of rotations.')
 
 
 def pole_weight(n,m,c2,a,b,v):
