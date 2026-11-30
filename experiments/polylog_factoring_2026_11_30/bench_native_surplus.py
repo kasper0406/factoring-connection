@@ -19,7 +19,7 @@ MULTIPLIERS = ((1, 1), (5, 4), (3, 2), (2, 1))
 
 
 def trial(root, work, n, order_seed, *, multiples=MULTIPLIERS, order=None,
-          exhaust=False, observe=None):
+          exhaust=False, observe=None, build_polynomial=polynomial, select_roots=None, rescale_roots=False):
     # Combine the final partial interval with its predecessor.
     last_interval = ((1 << 15) - FIRST) // WIDTH
     if order is None:
@@ -37,7 +37,7 @@ def trial(root, work, n, order_seed, *, multiples=MULTIPLIERS, order=None,
         return result.returncode, msg
 
     start = perf_counter()
-    m, coefficients, skew = polynomial(n)
+    m, coefficients, skew = build_polynomial(n)
     poly.write_text(f'n: {n}\nskew: {skew}\nY0: {-m}\nY1: 1\n'
                     + ''.join(f'c{i}: {c}\n' for i, c in enumerate(coefficients)))
     call('sieve/makefb', '-poly', poly, '-lim', 6000, '-maxbits', 15, '-out', 'fb', '-t', 1)
@@ -52,11 +52,15 @@ def trial(root, work, n, order_seed, *, multiples=MULTIPLIERS, order=None,
 
     def filter_prefix(k, directory):
         # The already collected earlier chunks are read again in each policy.
+        nonempty = [chunk for i, chunk in enumerate(chunks[:k])
+                    if raw[i] > (raw[i-1] if i else 0)]
+        if not nonempty:
+            return False
         ren = directory / 'unique'
         ren.mkdir(parents=True)
         call('filter/dup2', '-poly', poly, '-renumber', work / 'renumber', '-nrels', raw[k-1],
-             '-outdir', ren, *chunks[:k], cwd=directory)
-        files = [ren / chunk.name for chunk in chunks[:k]]
+             '-outdir', ren, *nonempty, cwd=directory)
+        files = [ren / chunk.name for chunk in nonempty]
         code, info = call('filter/purge', '-out', 'purged', '-t', 1, *files, work / 'free',
                           check=False, cwd=directory)
         if code:
@@ -90,9 +94,23 @@ def trial(root, work, n, order_seed, *, multiples=MULTIPLIERS, order=None,
              '-prefix', 'sq', '-ab', '-t', 1, cwd=directory)
         factor = None
         attempts = 0
-        for j in range(count):
+        order_roots = (range(count) if select_roots is None else
+                       select_roots(chunks[:k], directory, count, n, m, coefficients))
+        root_poly, root_prefix = poly, 'sq'
+        if rescale_roots:
+            # In the isomorphic basis z=4*theta the polynomial is reducible mod 2.
+            # This makes the native square-root stage choose an odd lifting prime.
+            root_poly, root_prefix = directory/'root.poly', 'scaled'
+            root_poly.write_text(f'n: {n}\nskew: {skew}\nY0: {-4*m}\nY1: 1\n' +
+                                 ''.join(f'c{i}: {c*4**(3-i)}\n' for i,c in enumerate(coefficients)))
+        for j in order_roots:
             attempts += 1
-            _, out = call('sqrt/sqrt', '-poly', poly, '-prefix', 'sq', '-dep', j, '-side0',
+            if rescale_roots:
+                with (directory/f'sq.{j:03d}').open() as src, (directory/f'scaled.{j:03d}').open('w') as dst:
+                    for line in src:
+                        a,b = map(int,line.split())
+                        print(4*a if b else a,b,file=dst)
+            _, out = call('sqrt/sqrt', '-poly', root_poly, '-prefix', root_prefix, '-dep', j, '-side0',
                           '-side1', '-gcd', '-t', 1, cwd=directory)
             for line in out.splitlines():
                 if re.fullmatch(r'[0-9]+', line):
