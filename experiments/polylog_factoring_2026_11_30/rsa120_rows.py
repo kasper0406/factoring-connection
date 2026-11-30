@@ -37,6 +37,7 @@ class Graph:
 @dataclass
 class Rows:
     bad: int
+    limits: tuple = field(default=LIMITS, kw_only=True)
     seen: set = field(default_factory=set)
     graph: Graph = field(default_factory=Graph)
     raw: int = 0
@@ -66,7 +67,7 @@ class Rows:
                             p = int(token, 16)
                             if polys is not None:
                                 norm *= p
-                            if p <= LIMITS[side]:
+                            if p <= self.limits[side]:
                                 continue
                             if self.bad % p == 0:
                                 bad = True

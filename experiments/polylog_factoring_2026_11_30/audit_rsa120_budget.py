@@ -34,13 +34,13 @@ def all_nullity(rows, higher):
     return dependencies
 
 
-def native(lib, work, arm, label, src, raw):
+def native(lib, work, arm, label, src, raw, lpb=(27,28), keep=160):
     dest = src.parent
     common = work/'candidates'
     poly = common/(label+'.poly')
     renumber, free = (common/(label+ext) for ext in ('.renumber.gz','.free.gz'))
     if not renumber.exists() or not free.exists():
-        subprocess.run([lib/'sieve/freerel','-poly',poly,'-lpb0','27','-lpb1','28',
+        subprocess.run([lib/'sieve/freerel','-poly',poly,'-lpb0',str(lpb[0]),'-lpb1',str(lpb[1]),
                         '-renumber',renumber,'-out',free,'-t','1'],check=True,capture_output=True)
     unique = dest/'renumbered'
     unique.mkdir(exist_ok=True)
@@ -52,7 +52,7 @@ def native(lib, work, arm, label, src, raw):
     count = 0
     with ren.open('rb') as f:
         count = sum(1 for l in f if l.strip() and not l.startswith(b'#'))
-    purged = subprocess.run([lib/'filter/purge','-out',dest/'purged.gz','-keep','160',
+    purged = subprocess.run([lib/'filter/purge','-out',dest/'purged.gz','-keep',str(keep),
                              '-t','1','-required_excess','0.0',ren,free],
                             capture_output=True,text=True)
     msg = purged.stdout+purged.stderr
