@@ -1,5 +1,28 @@
 # Thirty-minute progress on RSA-120
 
+## Measured results
+
+The model led the early progress count on RSA-120. CADO's default passed it late in collection. All three runs finished below the native filtering threshold at both cutoffs. No run produced a factor.
+
+| Deadline and policy | Unique relations | Large-ideal combinations, primary | Large-ideal combinations, all rows | Rows left after native singleton removal |
+|---|---:|---:|---:|---:|
+| 30 min from startup, default | 667,866 | 5,195 | 5,195 | 13 |
+| 30 min from startup, automatic | 675,399 | 5,605 | 5,605 | 12 |
+| 30 min from startup, LLM | 716,945 | 5,700 | 5,700 | 12 |
+| 30 min of sieving, default | 1,108,108 | 8,607 | 8,607 | 21 |
+| 30 min of sieving, automatic | 972,259 | 8,059 | 8,060 | 14 |
+| 30 min of sieving, LLM | 1,043,369 | 8,249 | 8,249 | 16 |
+
+The primary metric counts independent combinations of relations that cancel every large prime ideal using rows with at most two such labels. Smaller prime ideals still impose constraints. The 30-minute cold-start capture left 19 min 16 s of sieve time after setup. At that cutoff the model led the default by 9.7% and the automatic rule by 1.7%. After 30 minutes of sieving, the model trailed the default by 4.2% and led the rule by 2.4%. Native filtering rejected every set. The six filtered results, the independent norm checks for the full runs, and the count of complete rows recovered from each final batch are recorded in the [audited results](../raw/smoothenum/rsa120_budget_results.json).
+
+![Large-ideal combinations over the three timed sieve runs](../raw/smoothenum/rsa120_budget_progress.png)
+
+The model selected polynomial C and kept width I=12 in all three updates. Replaying the automatic rule on the model’s exact pilot observations reproduces all four choices. The live automatic control also selected C, then chose widths 11, 12 and 11 as its search reached different special-q ranges. There was appreciable variation between cores. Before the first rotation, the same 13 complete C/I=12 units took a median of 1.33 times as much native CPU time on the automatic arm’s core as on the model arm’s core. All arms rotated across the same three cores. The model chose among native candidates and widths provided to it. [Complete pilot and sieve trace](../raw/smoothenum/rsa120_budget_trace.jsonl)
+
+There is a smaller effect worth isolating. On the shared ordinary interval `600,000 ≤ q < 750,000`, using width 12 throughout, C produced 8,157 combinations in 1,652 native CPU seconds. The default polynomial A produced 8,055 in 1,672. That is a 2.5% yield advantage per native CPU second on this interval, before pilot costs. This same-range comparison uses one modulus, and the trajectories cross in the timed comparison.
+
+The common polynomial search used 634.15 elapsed seconds and 2,083.7 CPU seconds. Preparing the three production factor bases took 4.09 additional elapsed seconds. In the 1,800-second collection runs, local CPU use was 1,787.6 s for the default, 1,788.6 s for the automatic rule, and 1,794.8 s for the model. Model latency was on the clock, with inference on separate hardware. No Anthropic credits were used. Exact post-run audits were outside both deadlines. The controlled default uses the common 2,000-wide work unit described below.
+
 ## Prospective comparison
 
 Use RSA-120, the public 397-bit integer
