@@ -100,12 +100,17 @@ def candidates(n, leading, period):
         intercept = centered(-(3*leading*m*m+2*c2*m+c1)-slope*m, period)
         for ds, di in ((0,0),(0,1),(0,-1),(1,0),(-1,0)):
             a, b = slope+period*ds, intercept+period*di
+            if period == 2:
+                target = -(3*leading*m+c2+a)
+                b = centered(target-(3*leading*m*m+2*c2*m+c1)-a*m, 4)+4*di
             coeff = [c0-b*m, c1+b-a*m, c2+a, leading]
             g2 = -(3*leading*m+coeff[2])
             g1 = 3*leading*m*m+2*coeff[2]*m+coeff[1]
             assert sum(c*m**j for j,c in enumerate(coeff)) == n
             if period > 1:
                 assert g2 % period == g1 % period == 0
+                if period == 2:
+                    assert (g2-g1)%4 == 0
                 if coeff[2] % ELL == 0 or g2 >= 0 or g1 <= 0:
                     continue
             f = fmpz_poly(coeff)
@@ -125,7 +130,7 @@ def build(n, arm, root, record):
     elif arm == 'fixed8':
         selected = rotated(n, partial(square_cubic, allow_even_norms=True))
     else:
-        period = {'signed8':8, 'ordinary4':4, 'signed4':4}.get(arm, 1)
+        period = {'signed8':8, 'ordinary4':4, 'signed4':4, 'mixed':2, 'mixed-sign':2}.get(arm, 1)
         leading = 1000 if arm == 'open1000' else 961
         scorer = MurphyScore(root)
         scores = []
@@ -150,7 +155,7 @@ def main():
     parser.add_argument('--cohort', default='equal-budget-v1')
     parser.add_argument('--bits', nargs='+', type=int, default=[96,104])
     parser.add_argument('--instances', type=int, default=6)
-    parser.add_argument('--arms', nargs='+', choices=ARMS, default=ARMS)
+    parser.add_argument('--arms', nargs='+', choices=(*ARMS,'mixed','mixed-sign'), default=ARMS)
     args = parser.parse_args()
     root = args.cado_lib.resolve()
     os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
@@ -162,8 +167,8 @@ def main():
             Random(f'rotation-search/{args.cohort}/{bits}/{i}').shuffle(arms)
             for arm in arms:
                 record = dict(arm=arm, bits=bits, index=i, cohort=args.cohort)
-                selector = RootSelector()
-                guided = arm in ('fixed8','signed8','signed4')
+                selector = RootSelector(dyadic_lift=arm=='mixed-sign')
+                guided = arm in ('fixed8','signed8','signed4','mixed-sign')
                 builder = partial(build, arm=arm, root=root, record=record)
                 with TemporaryDirectory() as tmp:
                     for outcome in trial(root, Path(tmp), n, i, multiples=((1,1),),

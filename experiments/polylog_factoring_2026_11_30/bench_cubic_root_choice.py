@@ -52,13 +52,18 @@ def balanced(n,leading=1):
 
 
 class RootSelector:
-    def __init__(self):
+    def __init__(self, *, dyadic_lift=False):
+        self.dyadic_lift = dyadic_lift
         self.skipped = 0
         self.inspected = 0
         self.seconds = 0
 
     def choose(self, chunks, directory, count, n, m, coeff):
         start = perf_counter()
+        extra_weight = None
+        if self.dyadic_lift:
+            from mixed_dyadic import row_weight_builder
+            extra_weight = row_weight_builder(n, m, coeff)
         raw = {}
         for path in chunks:
             for line in path.read_text().splitlines():
@@ -113,6 +118,8 @@ class RootSelector:
                             v -= algebraic_negative(p,a*pow(b,-1,p)%p)
                 if coeff[3] == SQUARE_LEADING:
                     v -= pole_weight(n,m,coeff[2],a,b,valuation)
+            if extra_weight is not None:
+                v -= extra_weight(a,b)
             assert v%2==0
             return (v//2)%2
 
