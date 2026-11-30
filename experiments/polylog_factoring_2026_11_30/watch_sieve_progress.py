@@ -1,6 +1,7 @@
 """Read a CADO log stream on stdin and emit structured progress events for a chooser."""
 
 from collections import deque
+from datetime import datetime
 import json
 from pathlib import Path
 import re
@@ -9,6 +10,7 @@ import sys
 
 def events(lines):
     recent = deque(maxlen=4)
+    history = deque(maxlen=5)
     finished = 0
     for line in lines:
         match = re.search(r"Found (\d+) relations in '([^']+)', total is now (\d+)/(\d+)", line)
@@ -16,9 +18,19 @@ def events(lines):
             count, filename, total, target = match.groups()
             recent.append(int(count))
             finished += 1
-            yield dict(event='sieve_unit', completed=finished, file=Path(filename).name,
+            event = dict(event='sieve_unit', completed=finished, file=Path(filename).name,
                        reports=int(count), recent_reports=list(recent),
-                       total=int(total), target=int(target))
+                         total=int(total), target=int(target))
+            stamp = re.search(r'(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d,\d{3})', line)
+            if stamp:
+                timestamp = datetime.fromisoformat(stamp[1].replace(',', '.'))
+                event['timestamp'] = timestamp.isoformat()
+                history.append((timestamp, int(total)))
+                if len(history) == history.maxlen:
+                    dt = (timestamp-history[0][0]).total_seconds()
+                    if dt > 0:
+                        event['four_unit_reports_per_wall_second'] = round((int(total)-history[0][1])/dt, 2)
+            yield event
             continue
         match = re.search(r'(\d+) unique relations remain in total', line)
         if match:

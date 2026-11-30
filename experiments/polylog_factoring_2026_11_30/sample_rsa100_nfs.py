@@ -36,7 +36,7 @@ def rel_counts(output, polys):
     return raw, len(seen)
 
 
-def sample(root, directory, phase):
+def sample(root, directory, phase, fb_bits):
     sys.path.insert(0, str(root/'scripts'))
     from cadofactor.cadotask import Polynomials
 
@@ -53,7 +53,7 @@ def sample(root, directory, phase):
     with TemporaryDirectory() as tmp:
         for _, filename, _ in choices:
             subprocess.run([root/'sieve/makefb', '-poly', directory/filename,
-                            '-lim', '800000', '-maxbits', '21', '-t', '1',
+                            '-lim', '800000', '-maxbits', str(fb_bits), '-t', '1',
                             '-out', Path(tmp)/(filename+'.fb')], capture_output=True, check=True)
         for i, start in enumerate(starts):
             for score, filename, poly in choices[i % len(choices):]+choices[:i % len(choices)]:
@@ -73,7 +73,7 @@ def sample(root, directory, phase):
                 # The 'total of ... reports' footer includes the observed number of q ideals.
                 assert re.search(rf'for {count} special-q', data), data[-2000:]
                 yield dict(phase=phase, file=filename, sha256=sha256(path.read_bytes()).hexdigest(),
-                           refined=score, start=start, q_count=count, reports=raw, unique=unique,
+                           refined=score, start=start, q_count=count, fb_power_bits=fb_bits, reports=raw, unique=unique,
                            cpu=cpu, wall=wall)
 
 
@@ -82,6 +82,7 @@ if __name__ == '__main__':
     parser.add_argument('phase', choices=RANGES)
     parser.add_argument('cado_lib', type=Path)
     parser.add_argument('polynomials', type=Path)
+    parser.add_argument('--fb-bits', type=int, choices=(11, 21), default=21)
     args = parser.parse_args()
-    for row in sample(args.cado_lib.resolve(), args.polynomials.resolve(), args.phase):
+    for row in sample(args.cado_lib.resolve(), args.polynomials.resolve(), args.phase, args.fb_bits):
         print(json.dumps(row), flush=True)
