@@ -18,7 +18,12 @@ FIRST = 6000
 MULTIPLIERS = ((1, 1), (5, 4), (3, 2), (2, 1))
 
 
-def trial(root, work, n, order_seed):
+def trial(root, work, n, order_seed, *, multiples=MULTIPLIERS, order=None,
+          exhaust=False, observe=None):
+    # Combine the final partial interval with its predecessor.
+    last_interval = ((1 << 15) - FIRST) // WIDTH
+    if order is None:
+        order = list(range(1, last_interval + 1))
     poly = work / 'input.poly'
     log = work / 'last.log'
 
@@ -61,7 +66,9 @@ def trial(root, work, n, order_seed):
         return True
 
     def finish(k, directory, filter_cost):
-        fractions = [f'{a}/{b}' for a, b in MULTIPLIERS if (a*first+b-1)//b == k]
+        fractions = [f'{a}/{b}' for a, b in multiples if (a*first+b-1)//b == k]
+        if exhaust and k == len(order):
+            fractions.append('full')
         start = perf_counter()
         call('filter/merge', '-mat', 'purged', '-out', 'history', '-t', 1, cwd=directory)
         _, out = call('filter/replay', '-purged', 'purged', '-his', 'history', '-index', 'ind',
@@ -97,18 +104,23 @@ def trial(root, work, n, order_seed):
                 break
         final_time = perf_counter() - start
         total = setup + collection[k-1] + failed_probes + filter_cost + bw_time + final_time
-        return dict(n=n, multipliers=fractions, first_batches=first, batches=k, raw=raw[k-1],
+        result = dict(n=n, multipliers=fractions, first_batches=first, batches=k, raw=raw[k-1],
                     matrix_rows=rows, matrix_cols=cols, sparse_nonzeros=weight, setup_s=setup,
                     sieve_s=collection[k-1], failed_probes_s=failed_probes, filter_s=filter_cost,
                     block_wiedemann_s=bw_time, characters_sqrt_s=final_time, total_s=total,
                     dependencies=count, sqrt_attempts=attempts, factor=factor)
 
-    for k in range(1, 101):
+        if observe is not None:
+            observe(result, directory, chunks[:k], raw[:k], collection[:k])
+        return result
+
+    for k, physical in enumerate(order, 1):
         start = perf_counter()
-        chunk = work / f'batch{k:03d}'
+        chunk = work / f'batch{physical:03d}'
+        upper = (1 << 15) if physical == last_interval else FIRST + WIDTH*physical
         call('sieve/las', '-poly', poly, '-fb1', 'fb', '-lim0', 6000, '-lim1', 6000,
              '-lpb0', 15, '-lpb1', 15, '-mfb0', 22, '-mfb1', 22, '-I', 9, '-sqside', 1,
-             '-q0', FIRST + WIDTH*(k-1), '-q1', FIRST + WIDTH*k, '-t', 1, '-out', chunk)
+             '-q0', FIRST + WIDTH*(physical-1), '-q1', upper, '-t', 1, '-out', chunk)
         chunks.append(chunk)
         count = sum(bool(line.strip()) and not line.startswith('#') for line in chunk.read_text().splitlines())
         raw.append(count + (raw[-1] if raw else 0))
@@ -123,12 +135,15 @@ def trial(root, work, n, order_seed):
                 first_cost = cost
             else:
                 failed_probes += cost
-        if first is not None and k == 2*first:
+        if first is not None and not exhaust and all(k*b >= a*first for a, b in multiples):
             break
-    if first is None or k < 2*first:
+    if first is None or (not exhaust and any(k*b < a*first for a, b in multiples)):
         raise RuntimeError('Configured collection budget did not cover the planned prefixes.')
 
-    sizes = sorted({(a*first+b-1)//b for a, b in MULTIPLIERS})
+    sizes = {(a*first+b-1)//b for a, b in multiples if (a*first+b-1)//b <= k}
+    if exhaust:
+        sizes.add(len(order))
+    sizes = sorted(sizes)
     random.Random(order_seed).shuffle(sizes)
     for k in sizes:
         directory = work / f'prefix{k:03d}'
