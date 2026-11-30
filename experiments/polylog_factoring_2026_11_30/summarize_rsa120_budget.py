@@ -1,8 +1,10 @@
 """Summarize audited timed runs at common wall-clock and core-CPU checkpoints."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
+import re
 
 from bench_rsa120_budget import ARMS, read_json
 
@@ -15,7 +17,7 @@ def latest_snapshot(events, field, cutoff):
     return dict(recorded=last[field], **last['stats'])
 
 
-def report(work):
+def report(work, trace=None):
     logs = {a:[json.loads(line) for line in (work/a/'log.jsonl').read_text().splitlines()]
             for a in ARMS}
     common_cpu = min(events[-1]['total_cpu'] for events in logs.values())
@@ -35,12 +37,26 @@ def report(work):
             earlier_wall={str(t):latest_snapshot(events,'elapsed',t) for t in (300,600,900,1200,1500)},
             common_cpu_snapshot=latest_snapshot(events,'total_cpu',common_cpu),
         )
+        with (work/'audits'/arm/'input.rels').open('rb') as native_rows:
+            final['emitted_rows_sha256'] = hashlib.file_digest(native_rows, 'sha256').hexdigest()
         results[arm]=final
-    return dict(common_cpu=common_cpu, arms=results)
+    if trace is not None:
+        with trace.open('w') as stream:
+            for event in sorted((dict(arm=a, **event) for a in ARMS for event in logs[a]),
+                                key=lambda e: e['elapsed']):
+                stream.write(json.dumps(event, separators=(',', ':'))+'\n')
+    times = re.findall(r'Total cpu/elapsed time .*?:\s*([\d.]+)/([\d.]+)', (work/'poly.log').read_text())
+    poly_cpu, poly_wall = map(float, times[-1])
+    decisions = {p.name.removesuffix('.decision.json'):read_json(p)
+                 for p in sorted((work/'agent').glob('*.decision.json'))}
+    return dict(start=read_json(work/'start.json'), polynomial_search_cpu=poly_cpu,
+                polynomial_search_wall=poly_wall, preparation=read_json(work/'candidates.json'),
+                agent_decisions=decisions, common_cpu=common_cpu, arms=results)
 
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('work',type=Path)
+    parser.add_argument('--trace',type=Path,help='write every logged observation, native unit and decision as JSONL')
     args=parser.parse_args()
-    print(json.dumps(report(args.work),indent=2))
+    print(json.dumps(report(args.work,args.trace),indent=2))
