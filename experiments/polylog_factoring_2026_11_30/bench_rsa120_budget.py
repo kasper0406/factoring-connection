@@ -132,7 +132,13 @@ class Trial:
         self.occupied += used
         if not file.exists():
             assert timed_out
-            file.touch()
+            # LAS publishes by renaming a temporary file on clean exit.
+            leftover = list(self.folder.glob(file.name+'.tmp.*'))
+            if leftover:
+                assert len(leftover) == 1
+                leftover[0].replace(file)
+            else:
+                file.touch()
         job = dict(file=file.name, poly=poly, region=region, q=q, nq=nq, cpuid=core,
                    native_cpu=used, native_wall=monotonic()-tick, partial=timed_out,
                    start_s=tick-self.start, stop_s=monotonic()-self.start)

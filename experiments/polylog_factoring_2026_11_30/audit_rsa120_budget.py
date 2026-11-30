@@ -80,18 +80,35 @@ def audit(lib, work, arm, skip_filter=False):
     folder = work/'audits'/arm
     folder.mkdir(parents=True,exist_ok=True)
     src = folder/'input.rels'
+    restored = None
     with src.open('wb') as f:
         for e in jobs:
-            with (arm_dir/e['file']).open('rb') as inp:
+            path = arm_dir/e['file']
+            # The first live driver touched a placeholder if LAS was killed
+            # before its output rename. Credit the complete emitted lines.
+            unfinished = list(arm_dir.glob(path.name+'.tmp.*'))
+            if e['partial'] and path.stat().st_size==0 and unfinished:
+                assert len(unfinished)==1 and e is jobs[-1]
+                path = restored = unfinished[0]
+            with path.open('rb') as inp:
                 for line in inp:
                     if line.strip() and line.endswith(b'\n') and not line.startswith(b'#'):
                         f.write(line)
     rows = Rows(read_json(work/'candidates.json')['choices'][label]['bad'])
     higher = []
     rows.ingest([src], polys=[polys.get_polynomial(s) for s in (0,1)], higher_rows=higher)
-    assert rows.stats()==end['stats'],(rows.stats(),end['stats'])
+    if restored is None:
+        assert rows.stats()==end['stats'],(rows.stats(),end['stats'])
+    else:
+        prefix = Rows(rows.bad)
+        prefix.ingest([arm_dir/e['file'] for e in jobs[:-1]])
+        assert prefix.stats()==end['stats']
+        prefix.ingest([restored])
+        assert prefix.stats()==rows.stats()
+        del prefix
     report = dict(arm=arm, poly=label, margin_to_deadline_s=max(j['stop_s'] for j in jobs)-1800,
                   native_cpu=end['native_cpu'], stats=rows.stats(), all_large_nullity=all_nullity(rows,higher),
+                  terminal_rows_recovered=rows.raw-end['stats']['raw'],
                   choices=[(e['stage'],e['selected']) for e in events if e['event']=='applied'])
     if not skip_filter:
         report['purge']=native(lib,work,arm,label,src,rows.raw)

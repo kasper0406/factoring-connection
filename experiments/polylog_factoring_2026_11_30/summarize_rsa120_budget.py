@@ -22,7 +22,8 @@ def report(work):
     results = {}
     for arm, events in logs.items():
         final = read_json(work/'audits'/arm/'result.json')
-        assert events[-1]['event']=='end' and final['stats']==events[-1]['stats']
+        assert events[-1]['event']=='end'
+        assert final['stats']['raw'] == events[-1]['stats']['raw'] + final['terminal_rows_recovered']
         geometry = {}
         for e in events:
             if e['event']=='sieve':
