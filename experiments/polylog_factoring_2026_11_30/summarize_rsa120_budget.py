@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 
 from bench_rsa120_budget import ARMS, read_json
+from rsa120_rows import Rows
 
 
 def latest_snapshot(events, field, cutoff):
@@ -15,6 +16,25 @@ def latest_snapshot(events, field, cutoff):
         return {}
     last = eligible[-1]
     return dict(recorded=last[field], **last['stats'])
+
+
+def common_q_prefix(work, logs, results, candidates):
+    ordinary = {}
+    for arm, events in logs.items():
+        field = results[arm]['poly']
+        ordinary[arm] = {e['q']:e for e in events if e['event']=='sieve' and e['poly']==field
+                         and e['nq'] is None and not e['partial']}
+    q = 600000
+    while all(q in jobs for jobs in ordinary.values()):
+        q += 2000
+    assert q > 600000
+    counts = {}
+    for arm, jobs in ordinary.items():
+        rows = Rows(candidates['choices'][results[arm]['poly']]['bad'])
+        selected = [jobs[start] for start in range(600000,q,2000)]
+        rows.ingest([work/arm/e['file'] for e in selected])
+        counts[arm] = dict(**rows.stats(), native_cpu=sum(e['native_cpu'] for e in selected))
+    return dict(q0=600000, q1_exclusive=q, arms=counts)
 
 
 def report(work, trace=None):
@@ -62,9 +82,10 @@ def report(work, trace=None):
     poly_cpu, poly_wall = map(float, times[-1])
     decisions = {p.name.removesuffix('.decision.json'):read_json(p)
                  for p in sorted((work/'agent').glob('*.decision.json'))}
+    candidates = read_json(work/'candidates.json')
     return dict(start=read_json(work/'start.json'), polynomial_search_cpu=poly_cpu,
-                polynomial_search_wall=poly_wall, preparation=read_json(work/'candidates.json'),
-                agent_decisions=decisions, common_cpu=common_cpu, arms=results)
+                polynomial_search_wall=poly_wall, preparation=candidates, agent_decisions=decisions,
+                common_cpu=common_cpu, arms=results, common_q_prefix=common_q_prefix(work,logs,results,candidates))
 
 
 if __name__ == '__main__':
