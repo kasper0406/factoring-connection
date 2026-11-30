@@ -49,6 +49,8 @@ The broader search chose a polynomial using the new quadratic-branch correction 
 
 An alternative is to select the fastest-looking ordinary polynomial first and use the sign whenever that polynomial qualifies. Three of 24 winners in the two unrestricted leading-961 searches satisfied the broader sign conditions. Each of those three already split its input on the first native root attempt. This observation bounds the root attempts that particular policy could have saved on the recorded sample at zero. The finite-table construction enlarges the class on which the sign is exact. The remaining performance question is whether the sign can save work during relation collection or filtering, which occupy much more of these runs than trying extra roots. These measurements provide no improvement to the asymptotic exponent of the number field sieve.
 
+The next investigation tested what it costs to produce a useful square when rows share a prescribed cofactor. It includes an independent enumeration on fresh inputs and a counting bound for short-window searches. [Forced cancellation and independent norm representations](forced-chord-cancellation.md)
+
 ## Reproduction
 
 Run from the repository root with Python, gmpy2, python-flint, PARI/GP and the CADO 3.0.0 libraries on the loader path. The score adapter checks that the polynomial coefficients fit its signed 64-bit C interface. This holds throughout the two tested cohorts.
