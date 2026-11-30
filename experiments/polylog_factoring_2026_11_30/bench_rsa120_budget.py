@@ -11,7 +11,7 @@ import resource
 import shutil
 import subprocess
 import sys
-from time import monotonic, sleep, time
+from time import monotonic, process_time, sleep, time
 
 from flint import fmpz_poly
 from rsa120_rows import Rows, LIMITS
@@ -91,13 +91,16 @@ class Trial:
         self.cores = sorted(os.sched_getaffinity(0))[:3]
         assert len(self.cores) == 3
         self.occupied = 0.0
+        self.cpu_start = process_time()+cpu()
         self.log = (self.folder/'log.jsonl').open('w', buffering=1)
 
     def elapsed(self):
         return monotonic()-self.start
 
     def emit(self, kind, **data):
-        self.log.write(json.dumps(dict(event=kind, elapsed=round(self.elapsed(), 3), **data))+'\n')
+        total_cpu = process_time()+cpu()-self.cpu_start
+        self.log.write(json.dumps(dict(event=kind, elapsed=round(self.elapsed(), 3),
+                                       total_cpu=total_cpu, **data))+'\n')
 
     def sieve(self, poly, region, q, *, nq=None):
         remain = DURATION-self.elapsed()
@@ -194,6 +197,7 @@ class Trial:
 
     def run(self):
         sleep(max(0,self.start-monotonic()))
+        self.cpu_start = process_time()+cpu()
         if self.arm != 'stock':
             self.diagnostic('initial')
         while self.elapsed() < DURATION:
