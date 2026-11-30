@@ -1,0 +1,90 @@
+diff --git a/demo.c b/demo.c
+index 5de5367..556abd9 100644
+--- a/demo.c
++++ b/demo.c
+@@ -487,7 +487,12 @@ int main(int argc, char **argv) {
+ 		}
+ 	}
+ 
+-	get_random_seeds(&seed1, &seed2);
++	if (getenv("QS_STUDY_SEED")) {
++		seed1 = (uint32)strtoul(getenv("QS_STUDY_SEED"), NULL, 10);
++		seed2 = 362436069;
++	} else {
++		get_random_seeds(&seed1, &seed2);
++	}
+ 
+ 	if (deadline) {
+ #if defined(WIN32) || defined(_WIN64)
+diff --git a/mpqs/poly.c b/mpqs/poly.c
+index 1108f75..6752a11 100644
+--- a/mpqs/poly.c
++++ b/mpqs/poly.c
+@@ -37,6 +37,15 @@ void poly_init(sieve_conf_t *conf, uint32 sieve_size) {
+ 	mp_add_1(&t1, 1, &t1);
+ 	mp_divrem_1(&t1, sieve_size, &t1);
+ 	mp_copy(&t1, &conf->target_a);
++	/* Keep the original factor-bit allocation and vary only the target
++	   used to select the final prime of A. */
++	if (getenv("QS_STUDY_SCALE")) {
++		uint32 scale = (uint32)strtoul(getenv("QS_STUDY_SCALE"), NULL, 10);
++		if (scale != 80 && scale != 100 && scale != 125)
++			exit(2);
++		mp_mul_1(&t1, scale, &conf->target_a);
++		mp_divrem_1(&conf->target_a, 100, &conf->target_a);
++	}
+ 	conf->a_bits = mp_bits(&t1);
+ 
+ 	/* Determine the allowable range for factors 
+diff --git a/mpqs/sieve.c b/mpqs/sieve.c
+index 07861d7..dfedd3a 100644
+--- a/mpqs/sieve.c
++++ b/mpqs/sieve.c
+@@ -15,6 +15,8 @@ $Id$
+ #include <common.h>
+ #include "mpqs.h"
+ 
++static uint32 study_poly_limit, study_poly_done;
++
+ static void collect_relations(sieve_conf_t *conf,
+ 			      uint32 target_relations,
+ 			      qs_core_sieve_fcn core_sieve_fcn);
+@@ -484,10 +486,20 @@ void do_sieving(msieve_obj *obj, mp_t *n,
+ 	obj->flags |= MSIEVE_FLAG_SIEVING_IN_PROGRESS;
+ 
+ 	TIME1(total_time)
++	study_poly_done = 0;
++	study_poly_limit = getenv("QS_STUDY_LIMIT") ?
++		(uint32)strtoul(getenv("QS_STUDY_LIMIT"), NULL, 10) : 0;
++	if (getenv("QS_STUDY_LIMIT"))
++		fprintf(stdout, "STUDY_TARGET %u\n", max_relations);
++	if (study_poly_limit)
++		max_relations = 0x7fffffff;
+ 	relations_found = do_sieving_internal(&conf, max_relations,
+ 						core_sieve_fcn);
+ 	TIME2(total_time)
+ 
++	if (getenv("QS_STUDY_LIMIT"))
++		fprintf(stdout, "STUDY_RESULT %u %u %u %u\n",
++			study_poly_done, conf.num_relations, conf.num_cycles, relations_found);
+ 	PRINT_TIME(total_time);
+ 	PRINT_TIME(base_poly_time);
+ 	PRINT_TIME(next_poly_small_time);
+@@ -722,10 +734,17 @@ static void collect_relations(sieve_conf_t *conf,
+ 		i = 0;
+ 		while (i < num_poly) {
+ 			uint32 curr_num_poly = MIN(poly_block, num_poly - i);
++			if (study_poly_limit)
++				curr_num_poly = MIN(curr_num_poly, study_poly_limit - study_poly_done);
+ 
+ 			relations_found += core_sieve_fcn(conf, i, 
+ 							curr_num_poly);
+ 			i += curr_num_poly;
++			study_poly_done += curr_num_poly;
++			if (study_poly_limit && study_poly_done == study_poly_limit) {
++				conf->obj->flags |= MSIEVE_FLAG_STOP_SIEVING;
++				return;
++			}
+ 
+ 			/* see if anybody wants sieving to stop. If num_poly
+ 	    		   is small we bail out after sieving for the entire 
