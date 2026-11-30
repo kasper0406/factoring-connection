@@ -121,3 +121,5 @@ study=experiments/polylog_factoring_2026_11_30
 python3 -B "$study/census_mckee_multipliers.py" > /tmp/mckee_multiplier_census.jsonl
 python3 -B "$study/census_mckee_multipliers.py" /tmp/mckee_multiplier_census.jsonl
 ~~~
+
+The [quartic class and multiplier ranking study](mckee-quartic-coverage.md) tests what can be predicted from this sparse interval. It gives an exact class count for each candidate and a direct generator for the highest-ranked ones.
