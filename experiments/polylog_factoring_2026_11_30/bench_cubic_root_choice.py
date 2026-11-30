@@ -17,6 +17,7 @@ from gmpy2 import iroot, jacobi, next_prime
 from bench_native_surplus import trial
 from bench_sieve_stopping import polynomial
 from cubic_reciprocity_sign import cubic
+from square_leading_sign import ELL, LEADING as SQUARE_LEADING, square_cubic, pole_weight
 
 
 def input_number(bits,index,cohort):
@@ -32,22 +33,22 @@ def input_number(bits,index,cohort):
     return p*q
 
 
-def rotated(n):
-    m,c = cubic(n)
+def rotated(n,builder=cubic):
+    m,c = builder(n)
     assert gcd(n,int(fmpz_poly(c).discriminant())) == 1
-    return m,c,min(15000,max(10,isqrt(abs(c[1]))))
+    return m,c,min(15000,max(10,isqrt(abs(c[1])//c[3])))
 
 
-def monic(n):
-    m = int(iroot(n,3)[0])
-    residual = n-m**3
+def balanced(n,leading=1):
+    m = int(iroot(n//leading,3)[0])
+    residual = n-leading*m**3
     coeff = []
     for _ in range(2):
         digit = (residual+m//2) % m - m//2
         coeff.append(digit)
         residual = (residual-digit)//m
-    coeff += [residual,1]
-    return m,coeff,min(15000,max(10,isqrt(abs(coeff[1]))))
+    coeff += [residual,leading]
+    return m,coeff,min(15000,max(10,isqrt(abs(coeff[1])//leading)))
 
 
 class RootSelector:
@@ -82,15 +83,24 @@ class RootSelector:
         def bit(a,b):
             if b == 0:
                 rr = fmpz_mod_poly_ctx(a)(coeff).roots()
-                assert len(rr)==3 and all(e==1 for _,e in rr)
+                at_infinity = coeff[3] == SQUARE_LEADING and a == ELL
+                assert len(rr) == (2 if at_infinity else 3) and all(e==1 for _,e in rr)
                 v = rational_negative(a)-sum(algebraic_negative(a,int(r)) for r,_ in rr)
+                if at_infinity:
+                    v -= int(jacobi(coeff[2],a) == -1)
             else:
                 rat,alg = raw[a,b]
                 v = sum(rational_negative(int(token,16)) for token in rat.split(',') if token)
+                valuation = 0
                 for token in alg.split(','):
                     if token:
                         p = int(token,16)
-                        v -= algebraic_negative(p,a*pow(b,-1,p)%p)
+                        if p == ELL and coeff[3] == SQUARE_LEADING:
+                            valuation += 1
+                        else:
+                            v -= algebraic_negative(p,a*pow(b,-1,p)%p)
+                if coeff[3] == SQUARE_LEADING:
+                    v -= pole_weight(n,m,coeff[2],a,b,valuation)
             assert v%2==0
             return (v//2)%2
 
@@ -113,7 +123,7 @@ if __name__ == '__main__':
     parser.add_argument('--bits',type=int,nargs='+',default=[96,104])
     parser.add_argument('--instances',type=int,default=6)
     parser.add_argument('--cohort',default='comparison-v1')
-    parser.add_argument('--arms',nargs='+',choices=('old','monic','rotated','tagged'),
+    parser.add_argument('--arms',nargs='+',choices=('old','monic','rotated','tagged','square','srotate','stag'),
                         default=['old','monic','rotated','tagged'])
     args = parser.parse_args()
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
@@ -124,10 +134,13 @@ if __name__ == '__main__':
             arms = args.arms.copy()
             random.Random(f'cubic-order/{bits}/{i}').shuffle(arms)
             for arm in arms:
-                builder = {'old':polynomial, 'monic':monic, 'rotated':rotated, 'tagged':rotated}[arm]
+                builder = {'old':polynomial, 'monic':balanced, 'rotated':rotated, 'tagged':rotated,
+                           'square':lambda n:balanced(n,SQUARE_LEADING),
+                           'srotate':lambda n:rotated(n,square_cubic),
+                           'stag':lambda n:rotated(n,square_cubic)}[arm]
                 select = RootSelector()
                 with tempfile.TemporaryDirectory() as tmp:
                     for r in trial(args.cado_lib.resolve(),Path(tmp),n,i,multiples=((1,1),),
-                                   build_polynomial=builder,rescale_roots=True,select_roots=select.choose if arm=='tagged' else None):
+                                   build_polynomial=builder,rescale_roots=True,select_roots=select.choose if arm in ('tagged','stag') else None):
                         print(json.dumps(dict(arm=arm,bits=bits,index=i,sign_seconds=select.seconds,
                              skipped=select.skipped,inspected=select.inspected,**r)),flush=True)
