@@ -21,3 +21,34 @@ The primary RSA-100 comparison gave 78 versus 77 usable relations across three s
 At 2, 12 and 32 completed normal lattice-sieve work units, freeze a prefix of the full RSA-100 production log. Give the agent the cumulative native relation count, rate from the two latest units, recent duplicates, singleton large ideals, and recent rows minus rank of the large-ideal parity matrix. Use at most 8,000 every-third rows per unit from those latest two files to cap monitoring work. The actual filter can certify matrix surplus later.
 
 Before the new sample runs, have the agent choose between sequential special-q ideals and ideals appearing exactly once in the recent sample. Both use the production polynomial. Reserve probe bands starting at 850,000, 950,000 and 1,050,000 respectively, each 100,000 wide. Each action gets 32 prime-root pairs. Compare the same two actions at every checkpoint in a separate native LAS replay. Count marginal rows minus rank over large-prime columns after adding unique new coordinates to the snapshot, along with CPU and raw returns. This measures potential new factor-base relations. The main CADO job continues with its scheduled work. Record the model's advice prospectively and do not feed duplicate probe data into the production job.
+
+## Primary SIQS outcomes
+
+All three scales recovered verified prime factors on every one of the 16 inputs through 208 bits. The stock run took 32.156 child-CPU seconds across the 16. The agent choices took 29.518 seconds in the selected runs and 2.214 seconds for the pilots, or 31.732 seconds together. The automatic rule that picked the pilot winner took 31.731 seconds including exactly the same pilots. Native timing excludes inference and Python orchestration.
+
+| Bits | Independent inputs | Stock | Automatic pilot winner | Agent choice | Measurement |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 112 | 4 | 0.226 | 0.201 | 0.188 | CPU seconds to verified factors, excluding pilot |
+| 144 | 4 | 0.454 | 0.456 | 0.452 | same |
+| 176 | 4 | 2.072 | 2.093 | 2.072 | same |
+| 208 | 4 | 29.404 | 26.767 | 26.806 | same |
+| 240 | 2 | 1,205 | 1,205 | 1,205 | usable relations in equal held-out polynomial blocks |
+| 280 | 2 | 454 | 433 | 454 | same |
+| 330 synthetic | 2 | 67 | 61 | 68 | same |
+| RSA-100 | 1, three evaluation seeds | 77 | 78 | 78 | same |
+
+The model kept stock on 18 of 23 inputs and selected 125% for RSA-100. It scored usable relations plus 0.20 times partials below 240 bits, or 0.08 times partials on the larger inputs. A judgmental margin discounted noisy pilot leads. For RSA-100 the per-seed usable counts were 32, 21, 24 for stock and 29, 21, 28 for the selected scale. Each bounded run starts from an empty large-prime graph. Msieve uses 13 primes per coefficient A on the calibration input of this size, so a short pilot can sample a fraction of only one polynomial family. Counts from shallow graphs cannot be extrapolated linearly to a completed matrix. The SIQS ladder changes a polynomial construction parameter. It does not test invention of new algebraic identities.
+
+## Number-field-sieve choice
+
+On RSA-100 the blinded model chose polynomial R, third by CADO's refined Murphy score. It favored a 2.6% lead over CADO's first pick P in the two pilot ranges combined. On the three withheld ranges the ranking changed.
+
+| Polynomial | Native score, refined | Pilot unique rows per CPU second | Held-out unique rows | Held-out CPU seconds | Held-out rows per CPU second |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| P, CADO recommendation | 1.462e-5 | 1,966 | 16,856 | 8.78 | 1,920 |
+| Q | 1.408e-5 | 1,829 | 15,334 | 7.65 | 2,006 |
+| R, model choice | 1.362e-5 | 2,016 | 14,105 | 7.85 | 1,798 |
+
+Each held-out candidate received 192 special-q ideals, divided among three ranges. Distinctness is measured within each range. Both homogeneous norm factorizations were checked for every sampled row. The CPU rates include LAS startup for each measured sample and omit factor-base preparation, shared across ranges. A full run on one selected polynomial measures completion, while the matched samples measure differences between choices.
+
+The leading-coefficient target in SIQS and the polynomial scoring used here have established precedents. [Alford and Pomerance, Implementing the self-initializing quadratic sieve](https://math.dartmouth.edu/~carlp/implementing.pdf) · [Native Msieve source](https://github.com/radii/msieve/tree/c8727d91305bdbe0972d160ef0ce61dd02ce9193/mpqs) · [CADO-NFS](https://cado-nfs.gitlabpages.inria.fr/) · [RSA challenge history](https://mathworld.wolfram.com/RSANumber.html)
