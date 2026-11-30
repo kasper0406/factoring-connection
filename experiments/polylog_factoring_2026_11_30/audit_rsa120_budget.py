@@ -74,6 +74,41 @@ def native(lib, work, arm, label, src, raw):
                 rows=nrows, columns=ncols, excess=excess)
 
 
+def cold_progress(lib, work, arm, label, jobs, bad, skip_filter):
+    snap = work/'cold-cutoff'
+    metadata = read_json(snap/'files.json')
+    captured = metadata['arms'][arm]
+    folder = work/'audits'/arm/'cold'
+    folder.mkdir(exist_ok=True)
+    src = folder/'input.rels'
+    with src.open('wb') as out:
+        for job in jobs:
+            name = job['file']
+            if name not in captured:
+                continue
+            item = captured[name]
+            path = work/arm/name
+            if not item['complete']:
+                path = snap/(arm+'-'+name)
+                with (work/arm/name).open('rb') as final_stream:
+                    assert final_stream.read(item['bytes']) == path.read_bytes()
+            assert path.stat().st_size == item['bytes']
+            with path.open('rb') as inp:
+                for line in inp:
+                    if line.strip() and line.endswith(b'\n') and not line.startswith(b'#'):
+                        out.write(line)
+    rows = Rows(bad)
+    higher = []
+    rows.ingest([src], higher_rows=higher)
+    report = dict(start_utc=metadata['start_utc'], seconds=metadata['seconds'],
+                  capture_lag_s=metadata['capture_lag_s'], stats=rows.stats(),
+                  all_large_nullity=all_nullity(rows,higher))
+    if not skip_filter:
+        report['purge'] = native(lib,work,arm,label,src,rows.raw)
+        assert report['purge']['unique']==len(rows.seen)
+    return report
+
+
 def audit(lib, work, arm, skip_filter=False):
     sys.path.insert(0, str(lib/'scripts'))
     from cadofactor.cadotask import Polynomials
@@ -120,6 +155,10 @@ def audit(lib, work, arm, skip_filter=False):
     if not skip_filter:
         report['purge']=native(lib,work,arm,label,src,rows.raw)
         assert report['purge']['unique']==len(rows.seen)
+    if (work/'cold-cutoff/files.json').is_file():
+        bad = rows.bad
+        del rows, higher
+        report['including_setup'] = cold_progress(lib,work,arm,label,jobs,bad,skip_filter)
     write_json(folder/'result.json',report)
     return report
 
