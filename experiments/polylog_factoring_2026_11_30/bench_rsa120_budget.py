@@ -43,6 +43,7 @@ def prepare(lib, work):
     sys.path.insert(0, str(lib/'scripts'))
     from cadofactor.cadotask import Polynomials
 
+    stock = Polynomials((work/'poly/c120.poly').read_text().splitlines())
     pool = []
     for path in (work/'poly').glob('c120.poly.*'):
         if path.suffix[1:].isdigit():
@@ -53,7 +54,9 @@ def prepare(lib, work):
     out = work/'candidates'
     out.mkdir(exist_ok=True)
     start, ticks = monotonic(), cpu()
-    for i, (score, name, source, p) in enumerate(sorted(pool, key=lambda x: (-x[0], x[1]))[:3]):
+    for i, (score, name, source, p) in enumerate(sorted(pool, key=lambda x: (-x[0], x[3] != stock, x[1]))[:3]):
+        if i == 0:
+            assert p == stock
         label = 'ABC'[i]
         path = out/(label+'.poly')
         shutil.copyfile(source, path)
