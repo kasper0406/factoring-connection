@@ -63,3 +63,5 @@ python3 -B "$study/stream_mckee_coverage.py" --verify-holdout > /tmp/mckee-strea
 python3 -B "$study/stream_mckee_coverage.py" > /tmp/mckee-stream-large.jsonl
 python3 -B "$study/verify_mckee_quartic.py" /tmp/mckee-quartic.jsonl /tmp/mckee-coverage.jsonl --streams /tmp/mckee-stream-check.jsonl /tmp/mckee-stream-large.jsonl
 ~~~
+
+The [class-character coefficient study](mckee-theta-readings.md) gives a precision target for identifying which class an individual input needs, and tests a cubic-field calculation for one such reading.
