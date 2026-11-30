@@ -31,9 +31,22 @@ def report(work, trace=None):
             if e['event']=='sieve':
                 key=f"{e['poly']}-I{e['region']}"
                 geometry[key] = geometry.get(key,0)+e['native_cpu']
+        applied = {e['stage']:e for e in events if e['event']=='applied'}
+        replay = {}
+        for e in events:
+            if e['event']!='observation':
+                continue
+            scores = e['scores']
+            best = max(scores, key=lambda k:(scores[k]['usable_per_cpu'],scores[k]['unique_per_cpu']))
+            selection = applied[e['stage']]
+            if arm=='automatic':
+                assert best == str(selection['selected'])
+            replay[e['stage']] = dict(automatic_on_same_pilot=best, applied=selection['selected'],
+                                      observation_s=e['elapsed'], application_s=selection['elapsed'])
         final.update(
             total_cpu=events[-1]['total_cpu'],
             native_cpu_by_configuration=geometry,
+            same_pilot_replay=replay,
             earlier_wall={str(t):latest_snapshot(events,'elapsed',t) for t in (300,600,900,1200,1500)},
             common_cpu_snapshot=latest_snapshot(events,'total_cpu',common_cpu),
         )
