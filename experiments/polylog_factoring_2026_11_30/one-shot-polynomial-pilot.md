@@ -1,5 +1,26 @@
 # Does a one-time polynomial pilot pay for itself?
 
+## Results
+
+Across six fresh 331–332-bit semiprimes, the default produced **25,692** independent combinations that cancel large prime ideals. The one-time pilot produced **25,433** at the same 360 CPU seconds per input, a pooled difference of **-1.01%**. It won on 1 of six inputs (c100-3). Averaging the percentage changes gives -0.86% per input. The six results fell short of the predeclared scale-up rule, so the two reserved 120-digit inputs were left unrun.
+
+| Input | Pilot pick | Default combinations | Pilot combinations | Net change | Withheld yield change per native CPU second |
+|---|---|---:|---:|---:|---:|
+| c100-1 | B | 4,361 | 4,358 | -0.07% | +5.44% |
+| c100-2 | C | 3,976 | 3,867 | -2.74% | +2.89% |
+| c100-3 | B | 3,692 | 3,859 | +4.52% | +0.90% |
+| c100-4 | A | 4,565 | 4,451 | -2.50% | +0.00% |
+| c100-5 | A | 4,338 | 4,265 | -1.68% | +0.00% |
+| c100-6 | A | 4,760 | 4,633 | -2.67% | +0.00% |
+
+A is CADO's native choice. The last column compares the selected and default polynomials over four withheld ranges, before charging for selection. The pilot retained A on 3 inputs and switched on 3. The switch improved measured withheld yield on 3 of those 3 inputs, by +5.44%, +2.89%, +0.90% in input order. On the common prefix of ordinary production for those same inputs, the gross changes were +2.22%, -1.74%, +6.37%. Yield depends on the range sampled. Across the six inputs, the prescribed alternate selector based on unique coordinates gave a mean withheld change of +0.33%. It had no separately timed arm. Choosing the highest measured rate in hindsight on each withheld set gives +2.41% on average and benefits from selecting on those same measurements.
+
+The three switches together gained 55 budgeted combinations (12,084 versus 12,029). On the three inputs where the pilot retained the default polynomial it lost 314 (13,349 versus 13,663). A possible way to avoid that cost would be to use a diagnostic already available before piloting. In this cohort the only net win had the closest top-two refined Murphy scores, 0.16% apart. The other five gaps, expressed relative to the top score, ranged from 1.81% to 6.82%. This observation was made after evaluation. No score-gap threshold was evaluated on independent data.
+
+The incremental cost of the six initial pilot batches and extra factor bases was 8.0–8.6 CPU seconds per input. Selected-field pilot relations were credited. Actual charged budgets ranged from 360.008 to 360.022 seconds. The full native polynomial search was shared in each pair. Both integer norms were verified at each unique retained coordinate. Including rows with three or more large ideals gave 25,704 independent cancellations for the default and 25,440 for the pilot. Native duplicate removal agreed with the independent coordinate counts. All twelve native singleton filters requested more relations.
+
+The data support a modest ranking signal for the three switches. They give no measured reduction in time to a factor. The six-minute comparison leaves the return over a much longer sieve uncertain. One pre-decision run was restarted because the validator counted a native bucket retry twice. The corrected check uses CADO's own pushed-ideal count. That attempt generated no ordinary or withheld observations and contributed no rows to the results. [Per-input audited data](../raw/smoothenum/one_shot_pilot_c100.json) · [Timed jobs and decision trace](../raw/smoothenum/one_shot_pilot_c100_trace.jsonl)
+
 ## Prospective test
 
 The earlier RSA-120 run showed a 2.5% gross yield advantage for the pilot-selected polynomial in a common special-q interval. The three live width decisions also agreed with a simple deterministic rule on the same inputs. This follow-up tests just the initial polynomial choice. [RSA-120 comparison](rsa120-budget.md)
