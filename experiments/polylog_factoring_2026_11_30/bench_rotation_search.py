@@ -167,7 +167,7 @@ def main():
                 builder = partial(build, arm=arm, root=root, record=record)
                 with TemporaryDirectory() as tmp:
                     for outcome in trial(root, Path(tmp), n, i, multiples=((1,1),),
-                                         build_polynomial=builder, rescale_roots=True,
+                                         build_polynomial=builder, rescale_roots=True, column_balancing=True,
                                          select_roots=selector.choose if guided else None):
                         print(json.dumps(dict(**record, **outcome, inspected=selector.inspected,
                                               skipped=selector.skipped, sign_s=selector.seconds)), flush=True)

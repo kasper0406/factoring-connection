@@ -19,7 +19,8 @@ MULTIPLIERS = ((1, 1), (5, 4), (3, 2), (2, 1))
 
 
 def trial(root, work, n, order_seed, *, multiples=MULTIPLIERS, order=None,
-          exhaust=False, observe=None, build_polynomial=polynomial, select_roots=None, rescale_roots=False):
+          exhaust=False, observe=None, build_polynomial=polynomial, select_roots=None,
+          rescale_roots=False, column_balancing=False):
     # Combine the final partial interval with its predecessor.
     last_interval = ((1 << 15) - FIRST) // WIDTH
     if order is None:
@@ -81,9 +82,11 @@ def trial(root, work, n, order_seed, *, multiples=MULTIPLIERS, order=None,
         weight = int(re.search(r'Weight of the sparse submatrix: (\d+)', out)[1])
         filter_cost += perf_counter() - start
         start = perf_counter()
+        # The CADO 3.0.0 dispatcher implements column permutations for this layout.
+        balance_args = ('balancing_options=reorder=columns',) if column_balancing else ()
         call('linalg/bwc/bwc.pl', ':complete', f'matrix={directory}/matrix.bin',
              f'wdir={directory}/bwc', 'mn=64', 'thr=1x1', 'mpi=1x1', 'nullspace=left',
-             'seed=42', cwd=directory)
+             'seed=42', *balance_args, cwd=directory)
         bw_time = perf_counter() - start
         start = perf_counter()
         _, out = call('linalg/characters', '-poly', poly, '-purged', 'purged', '-index', 'ind',
