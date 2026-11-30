@@ -2,7 +2,6 @@
 
 import argparse
 import json
-from math import gcd
 from pathlib import Path
 import re
 import subprocess
