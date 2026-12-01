@@ -1,0 +1,114 @@
+{
+  "depth_additions": 36,
+  "max_deviations": 3,
+  "distinct_endpoints": 32871,
+  "positive_candidates": 1348,
+  "catalogue_cpu_s": 0.25942887000000003,
+  "bounds": {
+    "256": {
+      "flat": {
+        "adds": 386,
+        "doubles": 147,
+        "cost": 3051
+      },
+      "packed": {
+        "adds": 420,
+        "doubles": 104,
+        "cost": 3040
+      },
+      "group_count": 8,
+      "example": 616331,
+      "packing_cpu_s": 0.0006640310000000094
+    },
+    "700": {
+      "flat": {
+        "adds": 1148,
+        "doubles": 351,
+        "cost": 8643
+      },
+      "packed": {
+        "adds": 1258,
+        "doubles": 211,
+        "cost": 8603
+      },
+      "group_count": 24,
+      "example": 64079,
+      "packing_cpu_s": 0.0012333339999999748
+    },
+    "1024": {
+      "flat": {
+        "adds": 1703,
+        "doubles": 506,
+        "cost": 12748
+      },
+      "packed": {
+        "adds": 1855,
+        "doubles": 311,
+        "cost": 12685
+      },
+      "group_count": 33,
+      "example": 254539,
+      "packing_cpu_s": 0.0016249179999999752
+    },
+    "2200": {
+      "flat": {
+        "adds": 3770,
+        "doubles": 935,
+        "cost": 27295
+      },
+      "packed": {
+        "adds": 4076,
+        "doubles": 537,
+        "cost": 27141
+      },
+      "group_count": 71,
+      "example": 254539,
+      "packing_cpu_s": 0.004463330999999959
+    },
+    "4096": {
+      "flat": {
+        "adds": 7193,
+        "doubles": 1689,
+        "cost": 51603
+      },
+      "packed": {
+        "adds": 7738,
+        "doubles": 983,
+        "cost": 51343
+      },
+      "group_count": 131,
+      "example": 744197,
+      "packing_cpu_s": 0.009971220000000003
+    },
+    "6700": {
+      "flat": {
+        "adds": 11849,
+        "doubles": 2647,
+        "cost": 84329
+      },
+      "packed": {
+        "adds": 12663,
+        "doubles": 1585,
+        "cost": 83903
+      },
+      "group_count": 200,
+      "example": 744197,
+      "packing_cpu_s": 0.026304686999999993
+    },
+    "16000": {
+      "flat": {
+        "adds": 28825,
+        "doubles": 5954,
+        "cost": 202720
+      },
+      "packed": {
+        "adds": 30206,
+        "doubles": 4142,
+        "cost": 201946
+      },
+      "group_count": 339,
+      "example": 5100103,
+      "packing_cpu_s": 0.11699626299999999
+    }
+  }
+}
