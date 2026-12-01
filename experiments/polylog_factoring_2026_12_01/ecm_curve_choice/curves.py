@@ -1,6 +1,6 @@
 """Finite catalogue of rational Montgomery curves with a nontorsion point."""
 from fractions import Fraction as F
-from math import gcd, lcm
+from math import lcm
 from pathlib import Path
 from typing import NamedTuple
 

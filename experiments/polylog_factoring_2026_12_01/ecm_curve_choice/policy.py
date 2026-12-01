@@ -1,12 +1,12 @@
 """Small public rules trained on verified divisors and per-attempt CPU costs."""
 import csv
 from collections import defaultdict
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 import json
 from pathlib import Path
 from statistics import mean
 import sys
-from trial import NAMES, SIZES, catalogue, index, symbol
+from trial import NAMES, SIZES
 
 ARMS = range(len(NAMES))
 MODULI = (3,4,5,8,12,24)

@@ -1,11 +1,11 @@
 """Second panel for the four published alpha leaders in twisted Edwards form."""
-from collections import Counter, defaultdict
+from collections import Counter
 from fractions import Fraction as F
+import csv
 import json
 import os
 from pathlib import Path
 import sys
-from time import process_time_ns
 
 from confirm import run
 from curves import curve, COUNT
@@ -32,20 +32,27 @@ def panel():
     return aligned,rotated
 
 
-def matched(so,out):
+def matched(so,out,raw=None):
     engine=Engine(so,panel()[0])
     result={}
     for size in (44,56,68):
         result[size]=Counter()
+    samples = []
     for n,p,q in inputs("test",count=1000,domain="matched-isogeny-control-v1"):
         rows=[engine.evaluate(n,a,index(n)) for a in range(4)]
         factors=[d for d,_ in rows]
+        samples.append([n,index(n),*factors])
         assert all(d in (1,p,q,n) for d in factors)
         ctr=result[n.bit_length()]
         ctr["inputs"]+=1
         ctr["all_outcomes_agree"]+=len(set(factors))==1
         ctr["all_hit_indicators_agree"]+=len({1<d<n for d in factors})==1
         ctr["at_least_one_proper_factor"]+=any(1<d<n for d in factors)
+    if raw is not None:
+        with raw.open("w") as fp:
+            writer = csv.writer(fp,lineterminator="\n")
+            writer.writerow(["n","curve",*LABELS])
+            writer.writerows(samples)
     out.write_text(json.dumps(result,indent=2)+'\n')
 
 
@@ -59,6 +66,6 @@ if __name__=="__main__":
         fit(work/"tied-train.csv",work/"tied-validation.csv",results/"tied-frozen.json")
     elif sys.argv[1]=="test":
         run(so,results/"tied-frozen.json",work/"tied-test.csv",panel()[1],DOMAIN)
-        matched(so,results/"matched.json")
+        matched(so,results/"matched.json",work/"matched.csv")
     else:
         raise ValueError("use fit or test")

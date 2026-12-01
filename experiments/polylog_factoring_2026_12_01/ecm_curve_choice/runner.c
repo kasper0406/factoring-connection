@@ -1,5 +1,4 @@
 /* One public Montgomery curve with both GMP-ECM stages. LP64 Linux. */
-#include <assert.h>
 #include <gmp.h>
 #include <ecm.h>
 #include <stdio.h>
@@ -11,7 +10,11 @@ int run_curve(const char *modulus, const char *a, const char *x,
     mpz_inits(n, f, NULL);
     ecm_init(params);
     if (mpz_set_str(n, modulus, 10) || mpz_set_str(params->sigma, a, 10)
-        || mpz_set_str(params->x, x, 10)) return -1;
+        || mpz_set_str(params->x, x, 10)) {
+        ecm_clear(params);
+        mpz_clears(n, f, NULL);
+        return -1;
+    }
     params->param = 0;
     params->sigma_is_A = 1;
     params->verbose = 0;

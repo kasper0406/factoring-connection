@@ -1,5 +1,4 @@
 """Direct timed holdout with independent policy calls, including selection cost."""
-from collections import Counter
 import csv
 from hashlib import blake2s
 import json
