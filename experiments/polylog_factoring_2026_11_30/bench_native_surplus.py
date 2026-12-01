@@ -20,7 +20,7 @@ MULTIPLIERS = ((1, 1), (5, 4), (3, 2), (2, 1))
 
 def trial(root, work, n, order_seed, *, multiples=MULTIPLIERS, order=None,
           exhaust=False, observe=None, build_polynomial=polynomial, select_roots=None,
-          rescale_roots=False, column_balancing=False):
+          rescale_roots=False, column_balancing=False, collect_batch=None):
     # Combine the final partial interval with its predecessor.
     last_interval = ((1 << 15) - FIRST) // WIDTH
     if order is None:
@@ -139,9 +139,13 @@ def trial(root, work, n, order_seed, *, multiples=MULTIPLIERS, order=None,
         start = perf_counter()
         chunk = work / f'batch{physical:03d}'
         upper = (1 << 15) if physical == last_interval else FIRST + WIDTH*physical
-        call('sieve/las', '-poly', poly, '-fb1', 'fb', '-lim0', 6000, '-lim1', 6000,
-             '-lpb0', 15, '-lpb1', 15, '-mfb0', 22, '-mfb1', 22, '-I', 9, '-sqside', 1,
-             '-q0', FIRST + WIDTH*(physical-1), '-q1', upper, '-t', 1, '-out', chunk)
+        lower = FIRST + WIDTH*(physical-1)
+        if collect_batch is None:
+            call('sieve/las', '-poly', poly, '-fb1', 'fb', '-lim0', 6000, '-lim1', 6000,
+                 '-lpb0', 15, '-lpb1', 15, '-mfb0', 22, '-mfb1', 22, '-I', 9, '-sqside', 1,
+                 '-q0', lower, '-q1', upper, '-t', 1, '-out', chunk)
+        else:
+            collect_batch(call, poly, chunk, lower, upper)
         chunks.append(chunk)
         count = sum(bool(line.strip()) and not line.startswith('#') for line in chunk.read_text().splitlines())
         raw.append(count + (raw[-1] if raw else 0))
