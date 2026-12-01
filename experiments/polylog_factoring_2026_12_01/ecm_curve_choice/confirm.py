@@ -29,16 +29,16 @@ def decide(method,n,i,engine,frozen):
     return choose(model,n,signs)
 
 
-def run(so,locked,out):
+def run(so,locked,out,curves=None,domain="public-ecm-choice-v1"):
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
-    engine = Engine(so)
+    engine = Engine(so,curves)
     data = json.loads(locked.read_text())
     order = Random("public-ecm-holdout-timings-v1")
     methods = ["model","residue","fixed","mix"]+[f"arm{a}" for a in range(4)]
     with out.open("w") as f:
         writer = csv.writer(f,lineterminator="\n")
         writer.writerow(["n","method","arm","curve","factor","stage","cpu_ns"])
-        for n,p,q in inputs("test"):
+        for n,p,q in inputs("test",domain=domain):
             order.shuffle(methods)
             known = {}
             for method in methods:

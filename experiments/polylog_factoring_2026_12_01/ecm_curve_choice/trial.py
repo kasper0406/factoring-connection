@@ -29,10 +29,10 @@ def draw_prime(rng,bits,phase,used):
             return p
 
 
-def inputs(phase, count=None):
+def inputs(phase, count=None, domain="public-ecm-choice-v1"):
     cases = []
     for size in SIZES:
-        rng = Random("public-ecm-choice-v1/"+phase+"/"+str(size))
+        rng = Random(domain+"/"+phase+"/"+str(size))
         used = set()
         for _ in range(count or CASES[phase]):
             p = draw_prime(rng,size//2,phase,used)
@@ -53,8 +53,8 @@ def symbol(c,n):
 
 
 class Engine:
-    def __init__(self,so):
-        self.catalogue = catalogue()
+    def __init__(self,so,curves=None):
+        self.catalogue = curves if curves is not None else catalogue()
         run = ctypes.CDLL(str(so.resolve())).run_curve
         run.argtypes = [ctypes.c_char_p,ctypes.c_char_p,ctypes.c_char_p,ctypes.c_ulong,
                         ctypes.POINTER(ctypes.c_char)]
@@ -80,12 +80,12 @@ class Engine:
         return divisor,status
 
 
-def record(engine, phase, out):
+def record(engine, phase, out, domain="public-ecm-choice-v1"):
     order = Random("public-ecm-arms-"+phase)
     with out.open("w") as fp:
         writer = csv.writer(fp,lineterminator="\n")
         writer.writerow(["n","p","q","arm","curve","jacobi","factor","stage","cpu_ns"])
-        for n,p,q in inputs(phase):
+        for n,p,q in inputs(phase,domain=domain):
             arms = list(range(len(NAMES)))
             order.shuffle(arms)
             for arm in arms:
