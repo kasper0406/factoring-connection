@@ -8,7 +8,7 @@ import re
 import json
 from flint import fmpz
 from relation_targets import State,labels,emitted,polys_for,LIMITS
-from run_relation_search import jobs,prior_paths,read,write,ARMS,HEADER
+from run_relation_search import jobs,prior_paths,read,write,ARMS,HEADER,headers
 from rsa120_rows import Rows
 from audit_rsa120_budget import all_nullity,native
 
@@ -19,6 +19,29 @@ def full(paths,bad):
     return r.usable,all_nullity(r,high),len(r.seen),r.raw
 
 
+
+def target_index(path, descriptions):
+    index=defaultdict(list)
+    for key in headers([path]):
+        a=descriptions[key]
+        for node in a['nodes']:
+            index[key[0],node>>30].append(key)
+    return index
+
+
+def compatible(index,point,fields):
+    # Native cofactor threads can emit a relation after another q's header.
+    # Attribute using the actual divisors and the displayed lattice congruence.
+    a,b=point
+    hits=set()
+    for side,primes in enumerate(fields):
+        for p in primes:
+            for key in index.get((side,p),()):
+                if (a-b*key[2])%key[1]==0:
+                    hits.add(key)
+    return hits
+
+
 def audit(lib,old,folder,epoch):
     d=folder/f'r{epoch}'
     polys,bad,_=polys_for(lib,old/'candidates/A.poly')
@@ -27,7 +50,8 @@ def audit(lib,old,folder,epoch):
     old_graph,old_all,old_unique,_=full(base_paths,bad)
     assert old_graph==state.usable and old_unique==len(state.seen)
     actions=[json.loads(s) for s in (d/'catalog.jsonl').read_text().splitlines()]
-    kinds={(a['side'],a['q'],a['r']):a['kind']+str(a['side']) for a in actions}
+    descriptions={(a['side'],a['q'],a['r']):a for a in actions}
+    kinds={key:a['kind']+str(a['side']) for key,a in descriptions.items()}
     checked_primes=set()
     for equal in (False,True):
         branch=d/'equal' if equal else d
@@ -37,6 +61,7 @@ def audit(lib,old,folder,epoch):
             per_class=defaultdict(Counter)
             for path in new_paths:
                 targeted=path.name.endswith('-target.rels')
+                index=target_index(path,descriptions) if targeted else {}
                 target=None; attempts=set()
                 with path.open('rb') as inp:
                     for line in inp:
@@ -50,14 +75,18 @@ def audit(lib,old,folder,epoch):
                         if not line.strip() or line.startswith(b'#'):continue
                         assert target is not None
                         point,vec=labels(line,bad,polys)
+                        fields=[{int(tok,16) for tok in field.split(b',') if tok} for field in line.strip().split(b':')[1:]]
+                        matches=compatible(index,point,fields) if targeted else set()
+                        if targeted:
+                            classes={kinds[key] for key in matches}
+                            typ=next(iter(classes)) if len(classes)==1 else 'ambiguous' if classes else 'unassigned'
+                        else: typ='ordinary'
                         per_class[typ]['raw']+=1
                         if point in state.seen or point in seen: continue
                         seen.add(point)
                         per_class[typ]['unique']+=1
-                        for side in line.strip().split(b':')[1:]:
-                            for tok in side.split(b','):
-                                if not tok: continue
-                                p=int(tok,16)
+                        for primes in fields:
+                            for p in primes:
                                 if p not in checked_primes:
                                     assert fmpz(p).is_prime()
                                     checked_primes.add(p)
@@ -68,7 +97,7 @@ def audit(lib,old,folder,epoch):
                         direct+=1;per_class[typ]['direct_old']+=1
                         if certificate is None:
                             certificate=dict(fresh=line.decode().strip(),points=state.path(x,y),
-                                             forced=target if targeted else None)
+                                             forced=next(iter(matches)) if len(matches)==1 else None,compatible_targets=sorted(matches))
             all_paths=base_paths+new_paths
             combined,unrestricted,uniq,raw=full(all_paths,bad)
             primary=combined-old_graph
@@ -99,7 +128,7 @@ def audit(lib,old,folder,epoch):
                         seed_unique=old_unique,seed_primary=old_graph,seed_all=old_all,
                         unique_new=len(seen),primary=primary,fully_smooth=smooth,direct_old=direct,
                         new_combinations=primary-smooth-direct,all_increment=unrestricted-old_all,
-                        certificate=certificate,attempt_classes=per_class,purge=result,
+                        certificate=certificate,attempt_classes=per_class,attribution="verified divisors and congruences",purge=result,
                         all_rows_sha256=digest,timing=read(branch/(arm+'.time.json')))
             write(branch/(arm+'.audit.json'),report)
 

@@ -135,7 +135,7 @@ def native_run(lib,old,out,extra,deadline):
     tick,cput=monotonic(),cpu()
     p=subprocess.Popen(list(map(str,cmd)),stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
     partial=False
-    try: _,err=p.communicate(timeout=max(0,deadline-monotonic()))
+    try: _,err=p.communicate(timeout=None if deadline is None else max(0,deadline-monotonic()))
     except subprocess.TimeoutExpired:
         p.kill(); _,err=p.communicate(); partial=True
     if p.returncode and not partial: raise RuntimeError(err.decode()[-2500:])
@@ -186,9 +186,14 @@ def run(lib,old,folder,epoch,index,equal=False):
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('mode',choices=('prep','run','equal'));ap.add_argument('lib',type=Path)
+    ap.add_argument('mode',choices=('seed','prep','run','equal'));ap.add_argument('lib',type=Path)
     ap.add_argument('previous',type=Path);ap.add_argument('case_dir',type=Path)
     ap.add_argument('epoch',type=int);ap.add_argument('core',type=int)
     a=ap.parse_args(); os.sched_setaffinity(0,{a.core})
-    if a.mode=='prep': prep(a.lib,a.previous,a.case_dir,a.epoch)
+    if a.mode=='seed':
+        a.case_dir.mkdir(parents=True,exist_ok=True)
+        out=a.case_dir/'seed.rels'
+        assert not out.exists()
+        native_run(a.lib,a.previous,out,['-sqside',1,'-q0',500000,'-q1',510000],None)
+    elif a.mode=='prep': prep(a.lib,a.previous,a.case_dir,a.epoch)
     else: run(a.lib,a.previous,a.case_dir,a.epoch,int(a.case_dir.name.rsplit('-',1)[1]),a.mode=='equal')
