@@ -2,6 +2,7 @@
 
 AI-assisted research on the asymptotic complexity of integer factorization. Claude agents wrote the
 code, proofs and notes; GPT-6.1-sol (Codex CLI) did literature sweeps and adversarial reviews.
+Codex also authored the November 27 and 28 checkpoints, including their proofs and reference implementations.
 
 > **Status:** the earlier main theorems are internal claims audited by AI referees, not human-refereed.
 > The subexponential results share one chain of internal lemmas. The newer research-frontier notes
@@ -33,7 +34,54 @@ Two prescribed one-sided count comparisons decide Subset Sum on constructed odd 
 
 The scaled quarter-bit reduction has a direct 1982 precedent. A literature comparison identifies the clipped-count classification and the two fixed binomial streams as the strongest candidates for separate results. [Prior work and open questions](experiments/polylog_factoring_2026_11_27/literature-novelty-audit.md)
 
-## Research frontier (2026-11-26)
+## Research checkpoint (2026-11-28)
+
+**Classical polynomial-time factoring remains open.** The November 28 round
+reduced the broad general-input target to a modular signed row sum and
+corrected the complete-recursion cost ledger.
+[Research checkpoint](experiments/polylog_factoring_2026_11_28/README.md)
+
+- **General randomized reduction.** One packed rank-two quadratic count modulo
+  $2N$ suffices per sampled digit. A Hensel calculation evaluates each lower
+  row in polynomial bit time and removes the explicit quotient range. The
+  unresolved work is batching the signed incomplete row sum without listing
+  $\Theta(\sqrt N)$ exceptional rows on balanced controls.
+  [Modular reduction](experiments/polylog_factoring_2026_11_28/modular-gap-residue.md) ·
+  [Row compression](experiments/polylog_factoring_2026_11_28/hyperbola-recurrence.md)
+- **Corrected conditional cost.** The conservative full factorization uses
+  $O(Cn^5)$ oracle residues and $O(Cn^6)$ local operations. It covers repeated
+  factors and arbitrary odd composites, conditional on a polynomial evaluator.
+  [Audit](experiments/polylog_factoring_2026_11_28/gap-proof-audit.md)
+- **Deterministic public construction.** A falling-factorial coefficient
+  exposes a proper divisor for every odd input with at least two distinct
+  primes. Locating and computing the separating coefficient still costs a
+  power of $N$. Its low-degree prefix is exactly batched trial division.
+  [Proof and counterexample](experiments/polylog_factoring_2026_11_28/unscaled-window.md)
+
+## Prior research frontier (2026-11-27)
+
+**Classical polynomial-time factoring remains open.** The November 27 checkpoint
+collects the latest proofs, reference evaluators, and reproducible experiments.
+[Research checkpoint](experiments/polylog_factoring_2026_11_27/README.md)
+
+The November 27 audit verified the general reduction's correctness and polynomial query ledger, while locating its unresolved work in a clipped modular-hyperbola gap evaluator. A separate hardness proof rules out a generic exact evaluator for arbitrary affine root windows unless standard counting-complexity classes collapse. The special unscaled window and the relaxed gap remain open. [Audit and current priorities](experiments/polylog_factoring_2026_11_27/README.md)
+
+- **General factoring.** A randomized reduction uses one gap comparison per sampled
+  digit. Each comparison counts integer points in a bounded 10-dimensional
+  polytope with one rank-two quadratic equation. It handles repeated prime
+  factors. A polynomial-bit-time evaluator for the comparisons remains open.
+  [Single quadratic count](experiments/polylog_factoring_2026_11_27/single-quadratic-count.md)
+- **Deterministic reduction.** For each odd modulus, signed disk counts modulo 4
+  at one common discriminant and cutoff suffice to split inputs with at least
+  two distinct prime factors. The query forms lie in one public cyclic class
+  subgroup. [Fixed-discriminant reduction](experiments/polylog_factoring_2026_11_27/fixed-discriminant-split.md) ·
+  [Cyclic class encoding](experiments/polylog_factoring_2026_11_27/cyclic-class-queries.md)
+- **Balanced semiprime reference evaluator.** Tangent batching inside public
+  discriminant progressions computes the fixed-cap moment in expected
+  $N^{2/5+o(1)}$ bit operations. It reproduced the published 36-bit trace and
+  divisor. [Analysis and evaluator](experiments/polylog_factoring_2026_11_27/tangent-progressions.md)
+
+## Prior research frontier (2026-11-26)
 
 **Classical polynomial-time factoring remains open.** On a balanced semiprime,
 one weighted residue from one public disk now suffices for a verified divisor,

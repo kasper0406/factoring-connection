@@ -8,6 +8,19 @@ hypotheses remain in [STATUS](../STATUS.md).
 
 The [November 27 checkpoint](../experiments/polylog_factoring_2026_11_27/README.md) records follow-up reductions, reference evaluators, and predictor tests. The open objective is a native polynomial-bit-time evaluator.
 
+The [November 28 checkpoint](../experiments/polylog_factoring_2026_11_28/README.md)
+supersedes the exact-threshold formulation. A count residue modulo $2N$
+preserves the decoder bit. Exact Hensel-row compression removes the lift,
+phase, residual and quotient variables, leaving one signed incomplete sum over
+the lower digit. The conditional full-recursion ledger is $O(Cn^5)$ oracle
+residues and $O(Cn^6)$ local operations. [Residue reduction](../experiments/polylog_factoring_2026_11_28/modular-gap-residue.md) ·
+[Row formula](../experiments/polylog_factoring_2026_11_28/hyperbola-recurrence.md) ·
+[Cost audit](../experiments/polylog_factoring_2026_11_28/gap-proof-audit.md)
+
+**November 27 triage.** An independent audit verified the uniform reduction to one-sided gap comparisons for a clipped modular hyperbola, including repeated factors, recursion, bit widths and a conservative $O(n^4)$ comparison budget per constant-success round. Exact arbitrary affine half-window counts are #P-hard, with $\oplus$P-hard parity, even when the modulus factorization is supplied. Future work should therefore target the special unscaled or doubling-only windows, or the relaxed one-sided gap. Generic exact affine isolation is no longer a priority. [Gap audit](../experiments/polylog_factoring_2026_11_27/single-quadratic-audit.md) · [Affine hardness](../experiments/polylog_factoring_2026_11_27/affine-root-hardness.md)
+
+On the balanced fixed-cap branch, literal floor-sum reciprocity has $\Theta(N^{1/2}\Delta^{1/4})$ terms and the standard theta, Hecke and finite Poisson transforms retain either the high coefficient or the hidden slopes. Genus characters are constant on the queried odd powers. These results narrow the open mechanism to a transform that aggregates the sharp boundary and absolute coordinate jointly, or a special recurrence for the fixed-exponent query family. [Floor audit](../experiments/polylog_factoring_2026_11_27/fixed-cap-carries.md) · [Transform audit](../experiments/polylog_factoring_2026_11_27/theta-hecke-transform.md) · [Cyclic-class audit](../experiments/polylog_factoring_2026_11_27/cyclic-class-evaluator-audit.md)
+
 ## Active question for classical polynomial time
 
 Let $n=\lceil\log_2(N+1)\rceil$. We have polynomial-time reductions to explicit sums and verified divisors on finite inputs. Every public evaluator tested so far still takes more than polynomial work in $n$ in its stated worst-case bound.
@@ -15,12 +28,28 @@ Let $n=\lceil\log_2(N+1)\rceil$. We have polynomial-time reductions to explicit 
 | Priority | What the reduction already gives | What a new algorithm must compute |
 |---|---|---|
 | Balanced semiprimes | On one public near-square branch, the first absolute-coordinate moment modulo $N$ at a single cutoff gives a verified divisor. Five even moments at the same cutoff also recover the minimum. | Compute $\sum w\bmod N$ over positive matches in the whole disk. The square-residue join scans a power of $N$. Check a formula at the prescribed cutoff itself, where a common recurrence for all prefixes is unnecessary. [Single-moment proof](../experiments/ellipse_aggregate/weighted_recurrence_single.md) · [Five even moments](../experiments/ellipse_aggregate/weighted_recurrence.md) |
-| General integers | Ordinary signed counts mod 4 on public primitive positive forms suffice for complete factorization. Each split uses $O(n)$ scalar calls. Even factors and prime-power leaves are handled explicitly. | Evaluate the parity of nontrivial roots of $x^2=1\pmod N$ in a selected dyadic class. An alternative uses mod-8 counts on a single fixed diagonal form per odd input. Tangent blocks plus exact Euclidean floor sums give a public root-prefix evaluator with $\Theta(N^{2/3})$ blocks at central cutoffs. [General reduction](../experiments/ellipse_disk_mod8/general_scope.md) · [Prefix algorithm and checks](../experiments/ellipse_disk_mod8/native_dyadic.md) |
+| General integers | A randomized reduction to one packed count residue modulo $2N$ covers repeated factors and arbitrary odd composites. A deterministic route uses $O(n)$ signed counts mod 4 per split. Even factors and prime-power leaves are explicit. | Batch the signed lower-row sum in polynomial bit time. One row is explicit from $\gcd(a^2-c_0^2,N)$, while literal exceptional-row and product-tree methods take $\Theta(\sqrt N)$ work on balanced controls. The unscaled falling-factorial construction is a secondary exact target. [Residue reduction](../experiments/polylog_factoring_2026_11_28/modular-gap-residue.md) · [Row compression](../experiments/polylog_factoring_2026_11_28/hyperbola-recurrence.md) · [Unscaled control](../experiments/polylog_factoring_2026_11_28/unscaled-window.md) |
 | Independent arithmetic control | For $p<q<2p$, $B=\lfloor\sqrt{pq}\rfloor$ gives $\gcd(\binom{2B}{B},pq)=q$. | Extract that middle coefficient modulo $N$ at the one prescribed index. All 128 tested unweighted cyclic folds miss the divisor on two fixtures. [Valuations, rank bounds and fixtures](direct_split_poly.md) |
 
 First invest in computing a residue on unfactored input. Charge every arithmetic operation needed to build the representation and to answer the query, including empty blocks. A smaller geometric subproblem makes progress only if the number and size of all child calls also give a polynomial bit bound. On the balanced branch, check the two collision inputs and a growing cap. On general inputs, require the same evaluator to handle repeated factors, where points on the horizontal axis can change the parity. Keep factor-supplied calculations as independent controls.
 
-**Next experiment.** Try a formula that sums across rows at the one prescribed cutoff. Integer carries and the ellipse boundary can couple the two prime congruences. A row-prefix finite difference computed only by ring operations loses that coupling on an explicit pair. The usual auxiliary-polynomial certificate also fails on broad boxes. [Restrictions and witness](../experiments/ellipse_aggregate/native_cap.md)
+**Next experiment.** Work on the signed lower-row normal form modulo $2N$.
+For each lower digit $a$, the exact contribution is computable from
+$g=\gcd(a^2-c_0^2,N)$ and one residue-class boundary. Seek a transform that
+batches the incomplete $a$-sum while preserving the affine signs and the
+$g=N$ stationary contribution. Reject a construction if it materializes
+lower rows, the $\Theta(\sqrt N)$ exceptional set, product-tree leaves or a
+power-sized Fourier spectrum. Multiplying every row polynomial together often
+accumulates all prime factors and returns gcd $N$, so a candidate must retain
+the alignment or signed boundary data. [Exact row formula and controls](../experiments/polylog_factoring_2026_11_28/hyperbola-recurrence.md)
+
+**Secondary exact target.** The unscaled half-window has a deterministic
+falling-factorial divisor construction. Polylog-order endpoint jets and
+resultants vanish on opposite-parity controls. A reopening mechanism must
+compute a selected high-order coefficient or prefix transition without doing
+the equivalent batched trial division. [Proof and $N=11009$ counterexample](../experiments/polylog_factoring_2026_11_28/unscaled-window.md)
+
+The balanced fixed-cap experiment remains a secondary control. Integer carries and the ellipse boundary can couple the two prime congruences, but literal floor-square reciprocity retains $\Theta(N^{1/2}\Delta^{1/4})$ terms. A future formula must contract exact square boundaries across quotient cells rather than evaluate adjacent cumulative ellipse counts separately. [Carry audit](../experiments/polylog_factoring_2026_11_27/fixed-cap-carries.md)
 
 A candidate normalized residue $z$ can be checked immediately by taking $t=\lfloor\sqrt{z^2\bmod N}\rfloor$, checking the square and verifying a divisor by gcd. This also makes weaker randomized mechanisms testable. For a uniform unit $z$ on a balanced $N=pq$, exactly $2(\lfloor\sqrt N\rfloor-1)$ of the $\varphi(N)$ units give a split by this test. Indeed, each positive $t\le\lfloor\sqrt N\rfloor$ except $p$ is a unit, its ordinary square is distinct and below $N$, and two of the four CRT signs give a split. Uniform guessing needs order $\sqrt N$ trials on average. A randomized proposal targeting polynomial expected time needs an inverse-polynomial success guarantee in the **bit length**, together with a polynomial cost per trial. The fixed-cap residue supplies a deterministic successful $z$ or an immediate gcd.
 
