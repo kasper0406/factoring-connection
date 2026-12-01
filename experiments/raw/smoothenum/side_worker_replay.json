@@ -1,0 +1,220 @@
+{
+  "cases": [
+    {
+      "case": "c100-1",
+      "counts": {
+        "seed": {
+          "primary": 325,
+          "all_rows": 325,
+          "unique": 47567
+        },
+        "main": {
+          "primary": 770,
+          "all_rows": 770,
+          "unique": 115444
+        },
+        "target_alone": {
+          "primary": 611,
+          "all_rows": 611,
+          "unique": 96036
+        },
+        "ordinary_alone": {
+          "primary": 790,
+          "all_rows": 790,
+          "unique": 117361
+        },
+        "main_and_target": {
+          "primary": 1054,
+          "all_rows": 1054,
+          "unique": 163666
+        },
+        "both_ordinary": {
+          "primary": 1225,
+          "all_rows": 1225,
+          "unique": 184381
+        }
+      },
+      "native_cpu": {
+        "main": 74.751218,
+        "target": 74.83742099999998,
+        "second_ordinary": 74.80876500000001
+      },
+      "ordinary_q_ranges": [
+        [
+          510007,
+          524087
+        ],
+        [
+          524411,
+          539207
+        ]
+      ]
+    },
+    {
+      "case": "c100-2",
+      "counts": {
+        "seed": {
+          "primary": 263,
+          "all_rows": 263,
+          "unique": 44481
+        },
+        "main": {
+          "primary": 704,
+          "all_rows": 704,
+          "unique": 110315
+        },
+        "target_alone": {
+          "primary": 493,
+          "all_rows": 493,
+          "unique": 89384
+        },
+        "ordinary_alone": {
+          "primary": 684,
+          "all_rows": 684,
+          "unique": 110636
+        },
+        "main_and_target": {
+          "primary": 937,
+          "all_rows": 937,
+          "unique": 155004
+        },
+        "both_ordinary": {
+          "primary": 1123,
+          "all_rows": 1123,
+          "unique": 175637
+        }
+      },
+      "native_cpu": {
+        "main": 74.787033,
+        "target": 74.655321,
+        "second_ordinary": 74.77079900000004
+      },
+      "ordinary_q_ranges": [
+        [
+          510049,
+          524831
+        ],
+        [
+          524899,
+          539839
+        ]
+      ]
+    },
+    {
+      "case": "c100-3",
+      "counts": {
+        "seed": {
+          "primary": 354,
+          "all_rows": 354,
+          "unique": 47859
+        },
+        "main": {
+          "primary": 762,
+          "all_rows": 762,
+          "unique": 112092
+        },
+        "target_alone": {
+          "primary": 606,
+          "all_rows": 606,
+          "unique": 91158
+        },
+        "ordinary_alone": {
+          "primary": 808,
+          "all_rows": 808,
+          "unique": 115779
+        },
+        "main_and_target": {
+          "primary": 1020,
+          "all_rows": 1020,
+          "unique": 155147
+        },
+        "both_ordinary": {
+          "primary": 1216,
+          "all_rows": 1216,
+          "unique": 179175
+        }
+      },
+      "native_cpu": {
+        "main": 74.88287,
+        "target": 74.838128,
+        "second_ordinary": 74.64879900000001
+      },
+      "ordinary_q_ranges": [
+        [
+          510031,
+          524593
+        ],
+        [
+          524599,
+          539351
+        ]
+      ]
+    },
+    {
+      "case": "c100-4",
+      "counts": {
+        "seed": {
+          "primary": 376,
+          "all_rows": 376,
+          "unique": 52257
+        },
+        "main": {
+          "primary": 891,
+          "all_rows": 891,
+          "unique": 122812
+        },
+        "target_alone": {
+          "primary": 659,
+          "all_rows": 659,
+          "unique": 106565
+        },
+        "ordinary_alone": {
+          "primary": 936,
+          "all_rows": 936,
+          "unique": 131042
+        },
+        "main_and_target": {
+          "primary": 1178,
+          "all_rows": 1179,
+          "unique": 176844
+        },
+        "both_ordinary": {
+          "primary": 1443,
+          "all_rows": 1443,
+          "unique": 200719
+        }
+      },
+      "native_cpu": {
+        "main": 74.713037,
+        "target": 74.85123999999999,
+        "second_ordinary": 74.791956
+      },
+      "ordinary_q_ranges": [
+        [
+          510007,
+          523177
+        ],
+        [
+          523681,
+          539449
+        ]
+      ]
+    }
+  ],
+  "total_increment": {
+    "primary": {
+      "main": 1809,
+      "target_alone": 1051,
+      "ordinary_alone": 1900,
+      "main_and_target": 2871,
+      "both_ordinary": 3689
+    },
+    "all_rows": {
+      "main": 1809,
+      "target_alone": 1051,
+      "ordinary_alone": 1900,
+      "main_and_target": 2872,
+      "both_ordinary": 3689
+    }
+  }
+}
