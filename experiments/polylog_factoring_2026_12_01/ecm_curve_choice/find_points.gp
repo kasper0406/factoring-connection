@@ -1,0 +1,2 @@
+go()={my(cnt=0,seen=List());for(v=2,120,for(u=1,v-1,if(gcd(u,v)>1,next);my(g=v/u,e=(g-1/g)/2,h=numerator(e),k=denominator(e),key=min(e,1/e));if(setsearch(Set(seen),key),next);listput(seen,key);my(Z=hyperellratpoints((1+x^2)*(k^4+h^4*x^2),15000));for(i=1,#Z,my(t=abs(Z[i][1]));if(!t||t*e==1,next);my(y2=(1+t^2)/(1+e^4*t^2),w);if(!issquare(y2,&w),error("point"));print(g," ",e," ",t," ",abs(w));cnt++;if(cnt>=16,return());break)));}
+go()
