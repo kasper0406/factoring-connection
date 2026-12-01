@@ -39,8 +39,10 @@ class Relations:
         if 1 < common < self.n:
             return dict(factor=common, x=x, direct=True)
 
-        parity = set()
-        remainder = value
+        if value == 0:
+            raise ValueError('a sieve relation needs a nonzero norm')
+        parity = {-1} if value < 0 else set()
+        remainder = abs(value)
         for p in BASE:
             if remainder == 1:
                 break

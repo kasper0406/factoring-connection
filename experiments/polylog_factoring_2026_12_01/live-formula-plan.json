@@ -1,0 +1,134 @@
+[
+  [
+    {
+      "when": {
+        "bits_max": 36
+      },
+      "use": "size"
+    },
+    {
+      "when": {
+        "open_min": 24
+      },
+      "use": "target"
+    },
+    {
+      "use": "cf1"
+    }
+  ],
+  [
+    {
+      "when": {
+        "last": "cf1",
+        "open_min": 12,
+        "recent_max": 2
+      },
+      "use": "target"
+    },
+    {
+      "when": {
+        "last": "target",
+        "recent_min": 6
+      },
+      "use": "target"
+    },
+    {
+      "use": "cf1"
+    }
+  ],
+  [
+    {
+      "when": {
+        "recent_deps_min": 2
+      },
+      "use": "best"
+    },
+    {
+      "when": {
+        "last": "target",
+        "recent_max": 4
+      },
+      "use": "cf1"
+    },
+    {
+      "when": {
+        "last": "cf1",
+        "recent_min": 3
+      },
+      "use": "cf1"
+    },
+    {
+      "use": "best"
+    }
+  ],
+  [
+    {
+      "when": {
+        "recent_deps_min": 3
+      },
+      "use": "next"
+    },
+    {
+      "when": {
+        "recent_max": 3,
+        "open_min": 16
+      },
+      "use": "target"
+    },
+    {
+      "use": "best"
+    }
+  ],
+  [
+    {
+      "when": {
+        "last": "target",
+        "recent_deps": 0
+      },
+      "use": "best"
+    },
+    {
+      "when": {
+        "last": "best",
+        "recent_deps_min": 1
+      },
+      "use": "next"
+    },
+    {
+      "when": {
+        "recent_deps": 0,
+        "open_min": 100
+      },
+      "use": "target"
+    },
+    {
+      "use": "cf1"
+    }
+  ],
+  [
+    {
+      "when": {
+        "bits_max": 56,
+        "recent_deps_min": 2
+      },
+      "use": "next"
+    },
+    {
+      "when": {
+        "recent_max": 1,
+        "open_min": 60
+      },
+      "use": "target"
+    },
+    {
+      "when": {
+        "last": "best",
+        "recent_deps": 0
+      },
+      "use": "cf1"
+    },
+    {
+      "use": "best"
+    }
+  ]
+]
