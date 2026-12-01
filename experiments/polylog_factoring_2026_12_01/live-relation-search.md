@@ -1,5 +1,29 @@
 # Choosing a search from individual partial relations
 
+## Results
+
+The model picked actual lattice searches that closed old partial relations. The simple graph rule found almost as many direct closures. Ordinary sieving produced the greatest total increase in independent combinations on every input in both rounds. The native singleton filter requested more relations at all 48 endpoints.
+
+| Measurement across four inputs and two rounds | Model | Graph rule | Ordinary sieve |
+|---|---:|---:|---:|
+| New independent combinations, 75 seconds including preparation and decisions | 886 | 2,197 | 3,648 |
+| New independent combinations, 75 seconds of collection | 2,392 | 2,344 | 3,679 |
+| Of these, new nonempty rows closing an old cycle on their own | 2,327 | 2,319 | 58 |
+| Of these, individual new rows with no odd large ideals | 0 | 0 | 3,575 |
+| Of these, independence acquired by combining newly collected rows | 65 | 25 | 46 |
+| Increment including rows with three or more large ideals, equal collection time | 2,395 | 2,346 | 3,679 |
+
+The model and graph rule were 2.0% apart on the equal-collection endpoint, with five model wins, two losses and one tie among the eight paired observations. The model trailed ordinary sieving by 35.0%. It produced 40 times as many direct closures as ordinary sieving. The ordinary sieve's 3,575 new rows with no odd large ideals each counted immediately, outweighing that difference. Both norms were checked and native duplicate removal independently verified the coordinate counts. Each second-round comparison started from the same union of the preceding observations on its modulus. These are four inputs, with repeated measurements. [Audited comparisons, sealed policies, target digests and row certificates](../raw/smoothenum/live_relation_search.json)
+
+| Round, with equal collection time | Model | Graph rule | Ordinary sieve |
+|---|---:|---:|---:|
+| First | 1,051 | 1,045 | 1,809 |
+| Second, after graph feedback | 1,341 | 1,299 | 1,870 |
+
+The model first nominated one specific algebraic ideal per case, then used the prime size, skew-lattice shape, graph degree, incidence and distance to ground to rank further targets. Its mix was seven grounded algebraic searches to three grounded rational searches to one ungrounded algebraic search. After seeing its own previous outcomes it changed the mix to sixteen grounded algebraic searches, three grounded rational searches and one two-ideal algebraic chord. Of the 272 distinct chord attempts counted across the four second-round equal-collection runs, 77 new coordinates were uniquely attributable to the chord class. Zero of those rows closed a cycle directly against the old graph. Sharing the desired two endpoints did not ensure the remaining cofactor had even large-ideal parity.
+
+The first recorded decision used 78.11 seconds including coordinator dispatch and relay. It exhausted the first 75-second inclusive budget on all four cases. The second took 18.62 seconds through direct delivery. Even in that second round alone the inclusive counts were 886 for the model, 1,178 for the graph rule and 1,835 for ordinary sieving. Native CPU summed across the eight equal-collection runs was 598.5, 598.1 and 598.2 seconds respectively. The additional blinded attribution check described below confirmed all four second-round schedules exactly. The measured work remains applicable. No paid external model service was used.
+
 ## Prospective comparison
 
 Use the first four frozen 100-digit inputs and their original CADO-NFS 3.0.0 native polynomial A. Generate fresh ordinary seed rows from 500,000 ≤ q < 510,000 on the algebraic side. Exclude the modulus factors from selection and use the native c100 sieve geometry and both factor-base bounds. [Input manifest](../raw/smoothenum/one_shot_pilot_inputs.json) · [Earlier polynomial experiment](../polylog_factoring_2026_11_30/one-shot-polynomial-pilot.md)
@@ -21,3 +45,11 @@ The first batched decision took 78.11 seconds from snapshot release to recorded 
 ## Target attribution and feedback check
 
 CADO can print the next special-q header before cofactorization finishes reporting rows from earlier ideals. The first dashboard's per-class row counts used that header. Its total independent combinations, counts of old-graph closures and actual coordinates were unaffected. We changed the audit to test every compatible attempted ideal against the actual norm factors and the coordinate congruence. A row compatible with multiple target classes stays in an explicit ambiguous category. Before examining any round-two results we specified a blinded check on the same second-round graph with the corrected first-round breakdown. Preserve the original model decision. If the corrected feedback changes any target schedule, execute the new model policy under both time conventions and compare it with the fixed graph and ordinary controls on that starting graph. If the schedules agree, the original actual sieve outputs directly test the corrected selection as well.
+
+## An individual cycle
+
+On the first input, the old row at `(a,b)=(-1861446,611)` had exactly one odd large label, the algebraic ideal with prime 811,199 and root 115,115. The model's first-round collection produced a different row at `(-16022854,5153)` with exactly the same single label. Both satisfy `a ≡ 115115 b (mod 811199)`. Multiplying the two relations cancels that ideal. Both integer norm factorizations are available in the certificate. The small-ideal parities remain to be resolved.
+
+## Reproduction
+
+Use the CADO install, polynomials and factor bases from the earlier one-shot experiment. The [runner](run_relation_search.py) accepts a mode, CADO library path, previous case folder, new case folder, round number and CPU core. Use `seed` then `prep` for the new graph. Each `model.policy.json` contains a sealed policy and its measured latency; the two policies and the model's actual observations are in the archived comparisons. Use `run` for the inclusive budget and `equal` for the collection-only budget. The [target builder](relation_targets.py) retains native coordinates for old-graph witnesses and computes the CRT root for each admissible chord. The [auditor](audit_relation_search.py) checks both norms, primality of fresh factors, actual target congruences, duplicate counts and the native filter. The [summary exporter](summarize_relation_search.py) packages paired outputs and the corrected-feedback decision. The raw native relations remain in the shared scratch directory under `/workspace/scratch/relation-directed`.
