@@ -3,7 +3,7 @@ import argparse
 from collections import Counter
 import hashlib
 from pathlib import Path
-from run_relation_search import ARMS,read,write
+from run_relation_search import ARMS,headers,read,write
 
 COUNTS=('primary','fully_smooth','direct_old','new_combinations','all_increment','unique_new')
 
@@ -31,7 +31,23 @@ def build(work):
                     tab.update({k:v[k] for k in COUNTS})
                     tab['native_cpu']+=sum(t['native_cpu'] for t in v['timing']['operations'])
                 paired[key].append([result[a]['primary'] for a in ARMS])
+                for a,report in result.items():
+                    todo=location/(a+'.todo')
+                    if todo.is_file():
+                        report['todo_sha256']=hashlib.sha256(todo.read_bytes()).hexdigest()
+                        attempted=sorted(headers(list(location.glob(a+'-target.rels'))))
+                        content=''.join(f'{s} {q} {r}\n' for s,q,r in attempted).encode()
+                        report['distinct_target_ideals']=len(attempted)
+                        report['attempted_targets_sha256']=hashlib.sha256(content).hexdigest()
                 row[key]=result
+            if epoch==2:
+                extra=d/'corrected'
+                decision=read(extra/'model.policy.json')
+                correction=dict(choice=decision,feedback=read(work/'r2.corrected-advisor.json')[name])
+                if decision['schedule_changed']:
+                    correction['timed']=read(extra/'model.audit.json')
+                    correction['equal_collection']=read(extra/'equal/model.audit.json')
+                row['corrected_feedback']=correction
             cases[name]['rounds'].append(row)
     return dict(arms=ARMS,cases=cases,totals=totals,paired_counts=paired)
 

@@ -42,7 +42,7 @@ def compatible(index,point,fields):
     return hits
 
 
-def audit(lib,old,folder,epoch):
+def audit(lib,old,folder,epoch,recheck=False):
     d=folder/f'r{epoch}'
     polys,bad,_=polys_for(lib,old/'candidates/A.poly')
     base_paths=prior_paths(folder,epoch)
@@ -54,9 +54,10 @@ def audit(lib,old,folder,epoch):
     kinds={key:a['kind']+str(a['side']) for key,a in descriptions.items()}
     checked_primes=set()
     for equal in (False,True):
-        branch=d/'equal' if equal else d
-        for arm in ARMS:
-            new_paths=jobs(folder,epoch,arm,equal)
+        working=d/'corrected' if recheck else d
+        branch=working/'equal' if equal else working
+        for arm in (('model',) if recheck else ARMS):
+            new_paths=sorted(branch.glob(arm+'-*.rels'))
             seen=set(); smooth=direct=0; certificate=None
             per_class=defaultdict(Counter)
             for path in new_paths:
@@ -137,4 +138,5 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('lib',type=Path);ap.add_argument('old',type=Path);ap.add_argument('folder',type=Path)
     ap.add_argument('round',type=int);ap.add_argument('core',type=int)
-    a=ap.parse_args();os.sched_setaffinity(0,{a.core});audit(a.lib,a.old,a.folder,a.round)
+    ap.add_argument('--corrected',action='store_true')
+    a=ap.parse_args();os.sched_setaffinity(0,{a.core});audit(a.lib,a.old,a.folder,a.round,a.corrected)

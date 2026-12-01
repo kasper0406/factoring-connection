@@ -149,16 +149,17 @@ def native_run(lib,old,out,extra,deadline):
     return dict(wall=monotonic()-tick,native_cpu=cpu()-cput,partial=partial)
 
 
-def run(lib,old,folder,epoch,index,equal=False):
+def run(lib,old,folder,epoch,index,equal=False,recheck=False):
     d=folder/f'r{epoch}'
     snap=read(d/'snapshot.json')
-    out=d/'equal' if equal else d
+    working=d/'corrected' if recheck else d
+    out=working/'equal' if equal else working
     out.mkdir(exist_ok=True)
     order=(index-1+epoch-1+int(equal))%3
-    for arm in ARMS[order:]+ARMS[:order]:
+    for arm in (('model',) if recheck else ARMS[order:]+ARMS[:order]):
         assert not (out/(arm+'.time.json')).exists()
         previous=read(d/'prep.json')['wall'] if arm!='ordinary' and not equal else 0.
-        decision=read(d/'model.policy.json') if arm=='model' else {}
+        decision=read(working/'model.policy.json') if arm=='model' else {}
         latency=0. if equal else decision.get('latency',0.)
         start=monotonic()
         deadline=start+BUDGET-previous-latency
@@ -186,7 +187,7 @@ def run(lib,old,folder,epoch,index,equal=False):
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('mode',choices=('seed','prep','run','equal'));ap.add_argument('lib',type=Path)
+    ap.add_argument('mode',choices=('seed','prep','run','equal','corrected','corrected-equal'));ap.add_argument('lib',type=Path)
     ap.add_argument('previous',type=Path);ap.add_argument('case_dir',type=Path)
     ap.add_argument('epoch',type=int);ap.add_argument('core',type=int)
     a=ap.parse_args(); os.sched_setaffinity(0,{a.core})
@@ -196,4 +197,4 @@ if __name__=='__main__':
         assert not out.exists()
         native_run(a.lib,a.previous,out,['-sqside',1,'-q0',500000,'-q1',510000],None)
     elif a.mode=='prep': prep(a.lib,a.previous,a.case_dir,a.epoch)
-    else: run(a.lib,a.previous,a.case_dir,a.epoch,int(a.case_dir.name.rsplit('-',1)[1]),a.mode=='equal')
+    else: run(a.lib,a.previous,a.case_dir,a.epoch,int(a.case_dir.name.rsplit('-',1)[1]),a.mode in ('equal','corrected-equal'),a.mode.startswith('corrected'))
