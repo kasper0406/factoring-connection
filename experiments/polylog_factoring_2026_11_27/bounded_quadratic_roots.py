@@ -1,9 +1,14 @@
-"""Recover roots in short public intervals via a five-dimensional lattice."""
+"""Recover roots in short public intervals via a small-root lattice."""
 
-from math import gcd
+from math import gcd, isqrt
 from random import Random
 
 from sympy import Matrix, Poly, Symbol, integer_nthroot
+
+try:
+    from flint import fmpz_mat
+except ImportError:
+    fmpz_mat = None
 
 from fixed_window_split import reference_count
 from nonadaptive_quarter import queries
@@ -17,22 +22,33 @@ def quadratic_roots(n, linear, constant, limit):
     """Find all 0 <= x <= limit with x^2 + linear*x + constant = 0 mod n."""
     if limit <= 1:
         return [x for x in range(limit+1) if (x*x+linear*x+constant) % n == 0]
-    if limit > interval_limit(n):
+    if limit > max(1, isqrt(n)//4):
         raise ValueError("Interval exceeds the proven lattice bound")
+    m = 2
+    while (3*limit)**(2*m+1) > n**m:
+        m += 1
     linear %= n
     constant %= n
-    rows = [
-        [n*n, 0, 0, 0, 0],
-        [0, n*n, 0, 0, 0],
-        [n*constant, n*linear, n, 0, 0],
-        [0, n*constant, n*linear, n, 0],
-        [constant**2, 2*constant*linear, linear**2+2*constant, 2*linear, 1],
-    ]
-    scales = [limit**i for i in range(5)]
-    lattice = Matrix([[value*scale for value, scale in zip(row, scales)] for row in rows])
-    short = list(lattice.lll()[0, :])
-    assert sum(abs(entry) for entry in short) < n*n
     x = Symbol("x")
+    quadratic = Poly(x*x + linear*x + constant, x)
+    rows = []
+    rank = 2*m + 1
+    for i in range(m+1):
+        coefficients = list(reversed(((quadratic**i) * n**(m-i)).all_coeffs()))
+        for shift in range(2 if i < m else 1):
+            row = [0]*shift + coefficients
+            rows.append(row + [0]*(rank-len(row)))
+    scales = [limit**i for i in range(rank)]
+    scaled_rows = [[int(value*scale) for value, scale in zip(row, scales)] for row in rows]
+    if fmpz_mat is not None:
+        reduced = fmpz_mat(scaled_rows).lll()
+        short = [int(reduced[0, i]) for i in range(rank)]
+    else:
+        try:
+            short = list(Matrix(scaled_rows).lll()[0, :])
+        except (AssertionError, OverflowError) as exc:
+            raise RuntimeError("Install python-flint for this lattice size") from exc
+    assert sum(abs(entry) for entry in short) < n**m
     auxiliary = Poly(sum((entry//scale)*x**i for i, (entry, scale) in
                          enumerate(zip(short, scales))), x)
     return sorted(
@@ -40,6 +56,23 @@ def quadratic_roots(n, linear, constant, limit):
         if root.is_Integer and 0 <= root <= limit and
         (root*root+linear*root+constant) % n == 0
     )
+
+
+def roots_from_quotient_interval(n, y, low, high):
+    """Find roots in [ceil(n/2), n) whose square is y+k*n, low <= k <= high."""
+    if not (0 <= y < n and 0 <= low <= high):
+        raise ValueError("Expected a canonical target and an ordered nonnegative quotient interval")
+    start = max((n+1)//2, isqrt(max(0, y+low*n-1))+1)
+    end = min(n-1, isqrt(y+high*n))
+    if end < start:
+        return []
+    roots = []
+    size = max(1, isqrt(n)//4) + 1
+    for origin in range(start, end+1, size):
+        span = min(size-1, end-origin)
+        offsets = quadratic_roots(n, 2*origin, origin**2-y, span)
+        roots.extend(origin+t for t in offsets)
+    return roots
 
 
 def progression_roots(n, origin, step, limit):

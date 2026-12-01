@@ -18,9 +18,23 @@ Notation: L_N[α, c] = exp((c + o(1))(log N)^α (log log N)^{1−α}).
 - **Rigorous record:** L[1/2, 1] (Lenstra–Pomerance 1992). Lee–Venkatesan (2018) rigorously find a
   congruence of squares in L[1/3], but cannot prove it is non-trivial ("fruitfulness"), so their result
   does not give rigorous factoring.
-- **Deterministic record:** N^{1/5} (Harvey 2021; Harvey–Hittmeir 2022).
+- **Deterministic factoring.** Harvey and Harvey–Hittmeir established $N^{1/5+o(1)}$ bounds. Recent tensor-contraction preprints report deterministic $N^{o(1)}$ time. Shunia gives $2^{O(n/\sqrt{\log n})}$ for an $n$-bit input under the cited contraction result. [Rudich–Rousseau](https://hexagonmath.org/2610.00600v1) · [Shunia, Theorem 1](https://hexagonmath.org/pdf/2610.00711v1#page=1)
 
-## Current research frontier (2026-11-28)
+## Current research priority (2026-11-29)
+
+Focus on the cost of an operation inside a general factoring algorithm. The [binomial window](experiments/polylog_factoring_2026_11_29/binomial-fourier-window.md) enlarges the set of coefficients that expose a factor, but the cost of computing one on hard inputs remains open. It is parked pending an algorithmic shortcut.
+
+The multiplication-based search gives a concrete place to measure progress. A divisor with a prescribed binary prefix is a solution of the exact integer equation $de=N$ in the corresponding range. The published search recovers factors of arbitrary integers using these queries. For odd $N$, a low-bit solution $de=N\pmod {2^k}$ has exactly $2^h$ lifts through the next $h$ bits. Every lift of the odd $d$ uniquely determines a lift of $e$ by modular inversion. A succinct formula for these lifts still leaves the full integer equality and the operand bounds to enforce. The target is a cheaper way to impose those conditions on many candidates together, including the cost of building and composing the representation. [Existing cut-rank result and multiplication audit](notes/shared_collision_nov26.md#1-multiplication-counting-modulo-3) · [Shunia's deterministic factoring preprint](https://hexagonmath.org/2610.00711v1)
+
+A useful comparison is Shunia's all-input reduction to deciding whether $I(m)=\sigma(m)/m>2$. The project previously cited it in the [winding-sum audit](experiments/polylog_factoring_2026_11_29/winding-square-prefix.md#verification-and-literature-boundary). Its coprime multipliers can place the comparison extremely close to 2. In fact there is already a polynomial-time coarse approximation. Strip the prime powers at primes at most $Y$, writing $m=fr$ with $f$ fully factored and coprime to $r$. Then $I(f)\le I(m)\le I(f)(1+1/Y)^t$, where $t=\lfloor\log r/\log(Y+1)\rfloor$ bounds the number of distinct remaining primes. Taking $Y\ge 2\operatorname{bitlength}(m)/\epsilon$ gives relative error at most $\epsilon$ for $0<\epsilon\le1$ in time polynomial in the bit length and $1/\epsilon$. On balanced $N=pq$, even $I(N^j)$ stays between $1$ and $(1-1/p)^{-1}(1-1/q)^{-1}=1+O(N^{-1/2})$ for every $j\ge1$. The exact sign on the tuned queries is the missing operation. [Shunia, Theorems 1.1–1.2](https://arxiv.org/abs/2611.34242)
+
+## Research branch update (2026-11-28)
+
+Two prescribed one-sided count comparisons decide Subset Sum on constructed odd inputs, even with their factorization supplied. On products of two distinct odd primes, the same comparison is deterministically equivalent to factoring. The remaining evaluator targets are the specific semiprime search path and the general reduction's sampled trials. [Current checkpoint and proofs](experiments/polylog_factoring_2026_11_27/README.md#which-clipped-comparisons-are-worth-evaluating)
+
+The scaled quarter-bit reduction has a direct 1982 precedent. A literature comparison identifies the clipped-count classification and the two fixed binomial streams as the strongest candidates for separate results. [Prior work and open questions](experiments/polylog_factoring_2026_11_27/literature-novelty-audit.md)
+
+## Research checkpoint (2026-11-28)
 
 **Classical polynomial-time factoring remains open.** The November 28 round
 reduced the broad general-input target to a modular signed row sum and

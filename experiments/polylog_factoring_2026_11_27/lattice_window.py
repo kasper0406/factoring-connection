@@ -5,7 +5,10 @@ from math import isqrt
 
 from sympy import Matrix, Poly, Symbol
 
-from fixed_window_split import mixed_root, split_from_windows
+if __package__:
+    from .fixed_window_split import mixed_root, split_from_windows
+else:
+    from fixed_window_split import mixed_root, split_from_windows
 
 
 def multiplicity(n, limit):
@@ -16,10 +19,11 @@ def multiplicity(n, limit):
     raise ValueError("Block exceeds the certified bound")
 
 
-def block_roots(n, start, limit, m):
+def block_square_roots(n, start, limit, m, square):
+    """Find the roots of x² = square (mod n) in one certified block."""
     variable = Symbol("x")
     linear = 2*start % n
-    constant = (start*start-1) % n
+    constant = (start*start-square) % n
     dimension = 2*m+1
     powers = [1]
     scales = [limit**i for i in range(dimension)]
@@ -39,7 +43,15 @@ def block_roots(n, start, limit, m):
         else:
             rows.append(row)
     lattice = Matrix([[value*scale for value, scale in zip(row, scales)] for row in rows])
-    short = list(lattice.lll()[0, :])
+    try:
+        reduced = lattice.lll()
+    except (AssertionError, OverflowError) as error:
+        from sympy.external.gmpy import GROUND_TYPES
+
+        if GROUND_TYPES == 'flint':
+            raise
+        raise RuntimeError('SymPy LLL failed on this basis. Retry with python-flint installed.') from error
+    short = list(reduced[0, :])
     assert sum(abs(value) for value in short) < n**m
     roots = Poly.from_list(
         [value//scale for value, scale in reversed(list(zip(short, scales)))],
@@ -47,24 +59,35 @@ def block_roots(n, start, limit, m):
     ).ground_roots()
     return [
         start+int(value) for value in roots
-        if value.is_Integer and 0 <= value <= limit and mixed_root(n, start+int(value))
+        if value.is_Integer and 0 <= value <= limit
+        and ((start+int(value))**2-square) % n == 0
     ]
+
+
+def block_roots(n, start, limit, m):
+    return [root for root in block_square_roots(n, start, limit, m, 1)
+            if mixed_root(n, root)]
+
+
+def interval_square_roots(n, low, high, square, work=None):
+    """Find all roots of x² = square (mod n) in an inclusive interval."""
+    limit = max(1, isqrt(n)//8)
+    m = multiplicity(n, limit) if limit > 1 and high - low > 1 else None
+    for start in range(low, high+1, limit+1):
+        local_limit = min(limit, high-start)
+        if work is not None:
+            work["blocks"] += 1
+        if local_limit <= 1:
+            yield from (x for x in range(start, start+local_limit+1) if (x*x - square) % n == 0)
+        else:
+            if work is not None:
+                work["lattices"] += 1
+            yield from block_square_roots(n, start, local_limit, m, square)
 
 
 def parity(n, low, high, work):
     """Return mixed-root parity on the inclusive interval."""
-    limit = max(1, isqrt(n)//8)
-    m = multiplicity(n, limit) if limit > 1 else None
-    result = 0
-    for start in range(low, high+1, limit+1):
-        local_limit = min(limit, high-start)
-        work["blocks"] += 1
-        if local_limit <= 1:
-            result ^= sum(mixed_root(n, x) for x in range(start, start+local_limit+1)) % 2
-        else:
-            work["lattices"] += 1
-            result ^= len(block_roots(n, start, local_limit, m)) % 2
-    return result
+    return sum(mixed_root(n, root) for root in interval_square_roots(n, low, high, 1, work)) % 2
 
 
 def find_factor(n, work):

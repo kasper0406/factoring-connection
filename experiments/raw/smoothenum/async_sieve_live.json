@@ -1,0 +1,733 @@
+{
+  "case": "c100-1",
+  "seed_primary": 325,
+  "counts": {
+    "main": {
+      "primary": 1234,
+      "all_rows": 1234,
+      "unique": 179984
+    },
+    "with_ordinary_fallback": {
+      "primary": 2026,
+      "all_rows": 2026,
+      "unique": 297538
+    },
+    "with_all_helper_output": {
+      "primary": 2069,
+      "all_rows": 2069,
+      "unique": 303940
+    }
+  },
+  "workers": {
+    "0": {
+      "batches": 14,
+      "native_wall": 133.57751841907157,
+      "native_cpu": 133.345668,
+      "first_start": 0.006373529002303258,
+      "last_stop": 133.61404048799886
+    },
+    "1": {
+      "batches": 15,
+      "native_wall": 131.576658420905,
+      "native_cpu": 131.340641,
+      "first_start": 0.002881458989577368,
+      "last_stop": 131.60014437898644
+    }
+  },
+  "decisions": [
+    {
+      "timing": {
+        "released": 11.440379263978684,
+        "received": 53.98714331298834,
+        "queued": 54.01873216900276
+      },
+      "native_wall_during_decision": {
+        "0": 42.544632542005274,
+        "1": 42.54382910698769
+      },
+      "decision": {
+        "reason": "Both grounded classes are abundant and can directly close against the old span. Compare their returns per native CPU second on this instance.",
+        "groups": [
+          {
+            "name": "algebraic",
+            "count": 80,
+            "rule": {
+              "kind": "ground",
+              "side": 1,
+              "weight": 1,
+              "powers": {
+                "q": -1.3,
+                "shape": 0.4,
+                "touch": 0.12,
+                "depth": -0.35
+              }
+            }
+          },
+          {
+            "name": "rational",
+            "count": 64,
+            "rule": {
+              "kind": "ground",
+              "side": 0,
+              "weight": 1,
+              "powers": {
+                "q": -1.3,
+                "shape": 0.4,
+                "touch": 0.12,
+                "depth": -0.35
+              }
+            }
+          }
+        ]
+      },
+      "snapshot": {
+        "phase": 1,
+        "seconds": 11.430433815985452,
+        "unique": 65859,
+        "primary": 430,
+        "batches": [
+          {
+            "lane": 1,
+            "kind": "ordinary",
+            "phase": 0,
+            "file": "batch-1-000.rels",
+            "start": 0.002881458989577368,
+            "stop": 7.956301456986694,
+            "wall": 7.95285767398309,
+            "native_cpu": 7.935302999999999,
+            "partial": false
+          },
+          {
+            "lane": 0,
+            "kind": "ordinary",
+            "phase": 0,
+            "file": "batch-0-000.rels",
+            "start": 0.006373529002303258,
+            "stop": 9.881744910002453,
+            "wall": 9.874937915999908,
+            "native_cpu": 9.865452,
+            "partial": false
+          }
+        ],
+        "examples": {
+          "ground0": {
+            "id": 0,
+            "q": 650213,
+            "r": 499560,
+            "point": [
+              8882681,
+              282
+            ],
+            "available": 1548
+          },
+          "ground1": {
+            "id": 627,
+            "q": 800243,
+            "r": 37420,
+            "point": [
+              121945999,
+              1270
+            ],
+            "available": 2883
+          },
+          "open0": {
+            "id": 1,
+            "q": 650269,
+            "r": 346647,
+            "point": [
+              -30720888,
+              2033
+            ],
+            "available": 12193
+          },
+          "open1": {
+            "id": 626,
+            "q": 800119,
+            "r": 138090,
+            "point": [
+              177529017,
+              2485
+            ],
+            "available": 21160
+          },
+          "chord0": {
+            "id": 37825,
+            "q": 1112621591693,
+            "r": 992378048327,
+            "point": [
+              -16287596,
+              2031
+            ],
+            "available": 37
+          },
+          "chord1": {
+            "id": 37873,
+            "q": 1198370552131,
+            "r": 661523622398,
+            "point": [
+              39962171,
+              355
+            ],
+            "available": 109
+          }
+        }
+      }
+    },
+    {
+      "timing": {
+        "released": 69.49544964899542,
+        "received": 116.10891349200392,
+        "queued": 116.11049269000068
+      },
+      "native_wall_during_decision": {
+        "0": 46.60635706593166,
+        "1": 46.60785892602871
+      },
+      "decision": {
+        "reason": "Return the helper to ordinary collection. The verified algebraic probe added 28 combinations in 5.33 native CPU seconds (5.26/s). Between snapshots the graph gained 679 while roughly 98 additional ordinary CPU seconds ran; even allowing for the 28 targeted gains this suggests about 6.7/s. There was no verified rational probe feedback at this decision point.",
+        "groups": []
+      },
+      "snapshot": {
+        "phase": 2,
+        "seconds": 65.76141966998694,
+        "unique": 165036,
+        "primary": 1109,
+        "batches": [
+          {
+            "lane": 1,
+            "kind": "ordinary",
+            "phase": 0,
+            "file": "batch-1-000.rels",
+            "start": 0.002881458989577368,
+            "stop": 7.956301456986694,
+            "wall": 7.95285767398309,
+            "native_cpu": 7.935302999999999,
+            "partial": false
+          },
+          {
+            "lane": 0,
+            "kind": "ordinary",
+            "phase": 0,
+            "file": "batch-0-000.rels",
+            "start": 0.006373529002303258,
+            "stop": 9.881744910002453,
+            "wall": 9.874937915999908,
+            "native_cpu": 9.865452,
+            "partial": false
+          },
+          {
+            "lane": 1,
+            "kind": "ordinary",
+            "phase": 0,
+            "file": "batch-1-001.rels",
+            "start": 7.957627217983827,
+            "stop": 17.503894057997968,
+            "wall": 9.546107681991998,
+            "native_cpu": 9.530978,
+            "partial": false
+          },
+          {
+            "lane": 0,
+            "kind": "ordinary",
+            "phase": 0,
+            "file": "batch-0-001.rels",
+            "start": 9.88330099999439,
+            "stop": 20.466015438985778,
+            "wall": 10.582417307014111,
+            "native_cpu": 10.578081000000003,
+            "partial": false
+          },
+          {
+            "lane": 1,
+            "kind": "ordinary",
+            "phase": 0,
+            "file": "batch-1-002.rels",
+            "start": 17.50482244900195,
+            "stop": 28.346898197982227,
+            "wall": 10.84138556200196,
+            "native_cpu": 10.824437,
+            "partial": false
+          },
+          {
+            "lane": 0,
+            "kind": "ordinary",
+            "phase": 0,
+            "file": "batch-0-002.rels",
+            "start": 20.46655357198324,
+            "stop": 29.841928718989948,
+            "wall": 9.375164627010236,
+            "native_cpu": 9.361525999999998,
+            "partial": false
+          },
+          {
+            "lane": 1,
+            "kind": "ordinary",
+            "phase": 0,
+            "file": "batch-1-003.rels",
+            "start": 28.347812990978127,
+            "stop": 38.21582210098859,
+            "wall": 9.867909413995221,
+            "native_cpu": 9.853607000000004,
+            "partial": false
+          },
+          {
+            "lane": 0,
+            "kind": "ordinary",
+            "phase": 0,
+            "file": "batch-0-003.rels",
+            "start": 29.842835549003212,
+            "stop": 38.296016020001844,
+            "wall": 8.45306525300839,
+            "native_cpu": 8.444417999999999,
+            "partial": false
+          },
+          {
+            "lane": 1,
+            "kind": "ordinary",
+            "phase": 0,
+            "file": "batch-1-004.rels",
+            "start": 38.21643125099945,
+            "stop": 47.25985215898254,
+            "wall": 9.043269461981254,
+            "native_cpu": 9.030914999999993,
+            "partial": false
+          },
+          {
+            "lane": 0,
+            "kind": "ordinary",
+            "phase": 0,
+            "file": "batch-0-004.rels",
+            "start": 38.29630711697973,
+            "stop": 48.395753202989,
+            "wall": 10.099328676005825,
+            "native_cpu": 10.087939999999996,
+            "partial": false
+          },
+          {
+            "lane": 1,
+            "kind": "ordinary",
+            "phase": 0,
+            "file": "batch-1-005.rels",
+            "start": 47.260334766993765,
+            "stop": 57.440631361998385,
+            "wall": 10.180211864004377,
+            "native_cpu": 10.170967000000005,
+            "partial": false
+          },
+          {
+            "lane": 0,
+            "kind": "ordinary",
+            "phase": 0,
+            "file": "batch-0-005.rels",
+            "start": 48.39614865000476,
+            "stop": 58.39589384998544,
+            "wall": 9.99955229900661,
+            "native_cpu": 9.994098000000008,
+            "partial": false
+          },
+          {
+            "lane": 1,
+            "kind": "algebraic",
+            "phase": 1,
+            "file": "batch-1-006.rels",
+            "start": 57.44128334100242,
+            "stop": 62.79231237497879,
+            "wall": 5.35076279999339,
+            "native_cpu": 5.325190999999997,
+            "partial": false
+          }
+        ],
+        "examples": {
+          "ground0": {
+            "id": 2,
+            "q": 650213,
+            "r": 499560,
+            "point": [
+              8882681,
+              282
+            ],
+            "available": 3884
+          },
+          "ground1": {
+            "id": 1401,
+            "q": 800243,
+            "r": 37420,
+            "point": [
+              121945999,
+              1270
+            ],
+            "available": 7184
+          },
+          "open0": {
+            "id": 0,
+            "q": 650011,
+            "r": 147260,
+            "point": [
+              175383051,
+              1010
+            ],
+            "available": 29244
+          },
+          "open1": {
+            "id": 1396,
+            "q": 800077,
+            "r": 95639,
+            "point": [
+              72553959,
+              2758
+            ],
+            "available": 50156
+          },
+          "chord0": {
+            "id": 91203,
+            "q": 617240247761,
+            "r": 130929245970,
+            "point": [
+              -2868537,
+              1205
+            ],
+            "available": 230
+          },
+          "chord1": {
+            "id": 90953,
+            "q": 984183002263,
+            "r": 940198866129,
+            "point": [
+              91027664,
+              893
+            ],
+            "available": 613
+          }
+        },
+        "previous_tests": [
+          {
+            "kind": "algebraic",
+            "native_cpu": 5.325190999999997,
+            "added": 28
+          }
+        ]
+      }
+    }
+  ],
+  "batches": [
+    {
+      "lane": 1,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-1-000.rels",
+      "start": 0.002881458989577368,
+      "stop": 7.956301456986694,
+      "wall": 7.95285767398309,
+      "native_cpu": 7.935302999999999,
+      "partial": false
+    },
+    {
+      "lane": 0,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-0-000.rels",
+      "start": 0.006373529002303258,
+      "stop": 9.881744910002453,
+      "wall": 9.874937915999908,
+      "native_cpu": 9.865452,
+      "partial": false
+    },
+    {
+      "lane": 1,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-1-001.rels",
+      "start": 7.957627217983827,
+      "stop": 17.503894057997968,
+      "wall": 9.546107681991998,
+      "native_cpu": 9.530978,
+      "partial": false
+    },
+    {
+      "lane": 0,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-0-001.rels",
+      "start": 9.88330099999439,
+      "stop": 20.466015438985778,
+      "wall": 10.582417307014111,
+      "native_cpu": 10.578081000000003,
+      "partial": false
+    },
+    {
+      "lane": 1,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-1-002.rels",
+      "start": 17.50482244900195,
+      "stop": 28.346898197982227,
+      "wall": 10.84138556200196,
+      "native_cpu": 10.824437,
+      "partial": false
+    },
+    {
+      "lane": 0,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-0-002.rels",
+      "start": 20.46655357198324,
+      "stop": 29.841928718989948,
+      "wall": 9.375164627010236,
+      "native_cpu": 9.361525999999998,
+      "partial": false
+    },
+    {
+      "lane": 1,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-1-003.rels",
+      "start": 28.347812990978127,
+      "stop": 38.21582210098859,
+      "wall": 9.867909413995221,
+      "native_cpu": 9.853607000000004,
+      "partial": false
+    },
+    {
+      "lane": 0,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-0-003.rels",
+      "start": 29.842835549003212,
+      "stop": 38.296016020001844,
+      "wall": 8.45306525300839,
+      "native_cpu": 8.444417999999999,
+      "partial": false
+    },
+    {
+      "lane": 1,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-1-004.rels",
+      "start": 38.21643125099945,
+      "stop": 47.25985215898254,
+      "wall": 9.043269461981254,
+      "native_cpu": 9.030914999999993,
+      "partial": false
+    },
+    {
+      "lane": 0,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-0-004.rels",
+      "start": 38.29630711697973,
+      "stop": 48.395753202989,
+      "wall": 10.099328676005825,
+      "native_cpu": 10.087939999999996,
+      "partial": false
+    },
+    {
+      "lane": 1,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-1-005.rels",
+      "start": 47.260334766993765,
+      "stop": 57.440631361998385,
+      "wall": 10.180211864004377,
+      "native_cpu": 10.170967000000005,
+      "partial": false
+    },
+    {
+      "lane": 0,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-0-005.rels",
+      "start": 48.39614865000476,
+      "stop": 58.39589384998544,
+      "wall": 9.99955229900661,
+      "native_cpu": 9.994098000000008,
+      "partial": false
+    },
+    {
+      "lane": 1,
+      "kind": "algebraic",
+      "phase": 1,
+      "file": "batch-1-006.rels",
+      "start": 57.44128334100242,
+      "stop": 62.79231237497879,
+      "wall": 5.35076279999339,
+      "native_cpu": 5.325190999999997,
+      "partial": false
+    },
+    {
+      "lane": 0,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-0-006.rels",
+      "start": 58.39654275300563,
+      "stop": 66.33708201398258,
+      "wall": 7.940385829017032,
+      "native_cpu": 7.934398000000009,
+      "partial": false
+    },
+    {
+      "lane": 1,
+      "kind": "rational",
+      "phase": 1,
+      "file": "batch-1-007.rels",
+      "start": 62.7929135900049,
+      "stop": 66.61510992998956,
+      "wall": 3.821987621980952,
+      "native_cpu": 3.811979000000008,
+      "partial": false
+    },
+    {
+      "lane": 0,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-0-007.rels",
+      "start": 66.33790697599761,
+      "stop": 75.86314742898685,
+      "wall": 9.524877977994038,
+      "native_cpu": 9.412369999999996,
+      "partial": false
+    },
+    {
+      "lane": 1,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-1-008.rels",
+      "start": 66.61565417298698,
+      "stop": 75.94360427898937,
+      "wall": 9.327627430000575,
+      "native_cpu": 9.305313999999996,
+      "partial": false
+    },
+    {
+      "lane": 0,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-0-008.rels",
+      "start": 75.86483248800505,
+      "stop": 86.07605491499999,
+      "wall": 10.211045177013148,
+      "native_cpu": 10.205817999999994,
+      "partial": false
+    },
+    {
+      "lane": 1,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-1-009.rels",
+      "start": 75.9441832859884,
+      "stop": 86.81309611600591,
+      "wall": 10.868607926007826,
+      "native_cpu": 10.837906000000004,
+      "partial": false
+    },
+    {
+      "lane": 0,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-0-009.rels",
+      "start": 86.07669899699977,
+      "stop": 95.87629234898486,
+      "wall": 9.799506400013342,
+      "native_cpu": 9.790622999999997,
+      "partial": false
+    },
+    {
+      "lane": 1,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-1-010.rels",
+      "start": 86.81361146699055,
+      "stop": 95.9974907959986,
+      "wall": 9.183804920990951,
+      "native_cpu": 9.166821999999996,
+      "partial": false
+    },
+    {
+      "lane": 1,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-1-011.rels",
+      "start": 95.99810581697966,
+      "stop": 104.4494456659886,
+      "wall": 8.451251713995589,
+      "native_cpu": 8.446015000000003,
+      "partial": false
+    },
+    {
+      "lane": 0,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-0-010.rels",
+      "start": 95.87700884000515,
+      "stop": 105.8440584029886,
+      "wall": 9.966973151982529,
+      "native_cpu": 9.956672999999995,
+      "partial": false
+    },
+    {
+      "lane": 1,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-1-012.rels",
+      "start": 104.4500673750008,
+      "stop": 113.76976867899066,
+      "wall": 9.316399956995156,
+      "native_cpu": 9.306117999999998,
+      "partial": false
+    },
+    {
+      "lane": 0,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-0-011.rels",
+      "start": 105.84442457300611,
+      "stop": 115.80127448798157,
+      "wall": 9.942385639995337,
+      "native_cpu": 9.923168000000004,
+      "partial": false
+    },
+    {
+      "lane": 1,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-1-013.rels",
+      "start": 113.77304250799352,
+      "stop": 122.7711578529852,
+      "wall": 8.997552758984966,
+      "native_cpu": 8.977294999999998,
+      "partial": false
+    },
+    {
+      "lane": 0,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-0-012.rels",
+      "start": 115.80496946300264,
+      "stop": 124.24835446098587,
+      "wall": 8.443259462015703,
+      "native_cpu": 8.433730999999995,
+      "partial": false
+    },
+    {
+      "lane": 1,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-1-014.rels",
+      "start": 122.77263693898567,
+      "stop": 131.60014437898644,
+      "wall": 8.8269216339977,
+      "native_cpu": 8.817794000000006,
+      "partial": false
+    },
+    {
+      "lane": 0,
+      "kind": "ordinary",
+      "phase": 0,
+      "file": "batch-0-013.rels",
+      "start": 124.24906337799621,
+      "stop": 133.61404048799886,
+      "wall": 9.364618702995358,
+      "native_cpu": 9.357371999999998,
+      "partial": false
+    }
+  ]
+}
