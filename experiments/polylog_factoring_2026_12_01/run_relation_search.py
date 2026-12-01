@@ -43,7 +43,7 @@ def headers(paths):
     for p in paths:
         with p.open('rb') as f:
             for line in f:
-                if line.startswith(b'# Now sieving'):
+                if line.endswith(b'\n') and line.startswith(b'# Now sieving'):
                     m=HEADER.match(line)
                     assert m,line
                     out.add(tuple(map(int,m.groups())))
