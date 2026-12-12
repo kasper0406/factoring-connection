@@ -31,6 +31,7 @@ CASES = (
     ("tracks/curves/check_offcentre.py", "offcentre-checks.txt"),
     ("tracks/curves/check_rsa.py", "rsa-checks.txt"),
     ("tracks/curves/check_offset_bounds.py", "offset-checks.txt"),
+    ("tracks/curves/check_tangent_cubics.py", "tangent-checks.txt"),
     ("tracks/tensor/check_prefix_transition.py", "prefix-transition-checks.txt"),
     ("tracks/tensor/check_shrinking.py", "shrinking-checks.txt"),
 )
