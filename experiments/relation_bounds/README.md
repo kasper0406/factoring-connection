@@ -52,6 +52,8 @@ The five shifts $0,72,-72,-144,54$ give $\Theta(X^{1/8})$ distinct composite inp
 
 **[Connected patterns away from the midpoint](tracks/curves/offcentre.md).** The cross incidence type contains an elliptic curve with an explicit point of infinite order. This gives infinitely many inequivalent connected five-row patterns attaining the affine square-root bound. A mod-17 test excludes extra fixed dependencies outside a logarithmic exceptional set. The [checks](tracks/curves/offcentre-checks.txt) certify a semiprime at $w=1717$.
 
+**[Testing the 28 open RSA puzzles](tracks/curves/rsa-audit.md).** Every signed row window from $-4096$ through $4096$ has full square-class rank. Exact lattice bounds also exclude all integer equations through the bucket of total degree at most three and height below $2^{152}$ across the sample. Local tests exclude the three specified cubic subfamilies even at unbounded offset size. Arbitrary patterns outside the windows remain open.
+
 **Next tests.** Determine whether any of the four remaining midpoint cases has an admissible rational point, or whether the other off-centre incidence types also support infinite families. The separate unlifted case of two irreducible cubic sign factors remains open. The fixed-degree proof gives no uniform complexity as the degree grows and does not cover two-place curves or isolated square values.
 
 ### C. [Enforcing multiplication from either end](tracks/tensor/README.md)
@@ -66,7 +68,7 @@ For a fixed partition of the operands and any order that appends one prefix or s
 
 ### Reproduce the follow-ups
 
-From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all twenty-five outputs to the recorded results.
+From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all twenty-six outputs to the recorded results. The [large RSA window check](tracks/curves/rsa-audit.md#reproduction) runs separately with a C++17 compiler.
 
 ## Reproduce the baseline
 
