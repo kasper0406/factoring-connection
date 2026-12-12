@@ -44,7 +44,9 @@ The five shifts $0,72,-72,-144,54$ give $\Theta(X^{1/8})$ distinct composite inp
 
 **[Recovery in every fixed polynomial degree](tracks/curves/fixed-degree-recovery.md).** Under the analogous birational polynomial promise, four full-degree rows suffice for a proposed polynomial bit algorithm from $N$ alone when $N>H^{C_d}$. Five distinct offsets guarantee four full rows. A deformation argument bounds the coefficients. For $d\ge3$, at most $O_d(\sqrt p)$ possible unmatched roots survive modulo a good prime $p$, even allowing every residue as an offset. Lattice interpolation recovers a list containing the rational root. The [checks](tracks/curves/rigidity-checks.txt) include a 716-bit two-row recovery control and a four-row cubic attaining $\Theta(X^{1/6})$ minimal useful splits. The latter already gives a divisor by $\gcd(x+1,N)$.
 
-**Next tests.** Find or exclude a minimal useful cubic with five or more participating rows. The new cubic's fifth row leaves a nonsquare constant. Keep the two-irreducible-cubic and degree-six double-cover cases separate. The proof gives no uniform complexity as the degree grows and does not cover two-place curves or isolated square values.
+**[Infinitely many minimal five-row cubics](tracks/curves/cubic-five.md).** Pairing the linear row with a cubic produces infinitely many distinct offset patterns. Each gives $\Theta(X^{1/12})$ useful inputs missed by any fixed finite menu of rational gcd tests. In any fixed finite rational window containing those rows, they give the only dependency outside finitely many parameters. One affine square root still recovers the parameter. [An unpaired linear row](tracks/curves/cubic-star.md) forces an extra integer square row under the stated assumptions. The [checks](tracks/curves/cubic-five-checks.txt) include certified semiprimes in both cases and recovery from an 876-bit input alone.
+
+**Next tests.** Can a quadratic remainder at cubic degree defeat parameter recovery by an affine square root? Start with the [necessary two-branch configuration](tracks/curves/parameter-recovery.md#4-a-test-at-degree-six). The separate unlifted case of two irreducible cubic sign factors remains open. The fixed-degree proof gives no uniform complexity as the degree grows and does not cover two-place curves or isolated square values.
 
 ### C. [Enforcing multiplication from either end](tracks/tensor/README.md)
 
@@ -58,7 +60,7 @@ For a fixed partition of the operands and any order that appends one prefix or s
 
 ### Reproduce the follow-ups
 
-From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all twenty-one outputs to the recorded results.
+From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all twenty-two outputs to the recorded results.
 
 ## Reproduce the baseline
 

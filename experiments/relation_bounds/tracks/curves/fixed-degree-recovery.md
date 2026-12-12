@@ -7,6 +7,10 @@ A deformation of the parametrisation has too many prescribed zeros to change
 the image. Then, modulo each small prime, products with just one odd root
 give a short list of possible roots even when we allow **every** offset.
 
+**Follow-up.** The [five-row cubic construction](cubic-five.md) resolves the
+existence question posed below for the double cover and tests the decoder
+on a minimal five-row example.
+
 ## Statement
 
 Fix $d\ge 3$. The only input is a positive integer $N$. Put

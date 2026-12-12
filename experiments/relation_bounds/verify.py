@@ -25,6 +25,7 @@ CASES = (
     ("tracks/curves/check_parameter_recovery.py", "parameter-recovery-checks.txt"),
     ("tracks/curves/check_discovery.py", "discovery-checks.txt"),
     ("tracks/curves/check_rigidity.py", "rigidity-checks.txt"),
+    ("tracks/curves/check_cubic_five.py", "cubic-five-checks.txt"),
     ("tracks/tensor/check_prefix_transition.py", "prefix-transition-checks.txt"),
     ("tracks/tensor/check_shrinking.py", "shrinking-checks.txt"),
 )
