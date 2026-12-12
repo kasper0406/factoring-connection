@@ -48,7 +48,9 @@ The five shifts $0,72,-72,-144,54$ give $\Theta(X^{1/8})$ distinct composite inp
 
 **[The affine square-root bound is sharp](tracks/curves/nodal-cubic.md).** Infinitely many five-row patterns on cubic curves with a quadratic remainder defeat any fixed finite menu of rational gcd tests with one exact affine square root on $\Theta(X^{1/12})$ inputs per family. One quadratic radicand suffices. The rows have two components of sizes three and two, each with negative product. [Exact checks](tracks/curves/nodal-cubic-checks.txt) include a 465-bit certified semiprime.
 
-**Next tests.** Determine whether a connected pattern can do the same. The separate unlifted case of two irreducible cubic sign factors remains open. The fixed-degree proof gives no uniform complexity as the degree grows and does not cover two-place curves or isolated square values.
+**[Connected patterns at the midpoint](tracks/curves/connected-nodes.md).** If the degree-dropping label is the midpoint of the two labels through the node, only finitely many normalised connected five-row candidates remain. Four elimination curves have genus at least two. The fifth case is excluded by a two-isogeny descent.
+
+**Next tests.** Determine whether any of the four connected cases has an admissible rational point, or move the degree-dropping label away from the midpoint. The separate unlifted case of two irreducible cubic sign factors remains open. The fixed-degree proof gives no uniform complexity as the degree grows and does not cover two-place curves or isolated square values.
 
 ### C. [Enforcing multiplication from either end](tracks/tensor/README.md)
 
@@ -62,7 +64,7 @@ For a fixed partition of the operands and any order that appends one prefix or s
 
 ### Reproduce the follow-ups
 
-From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all twenty-three outputs to the recorded results.
+From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all twenty-four outputs to the recorded results.
 
 ## Reproduce the baseline
 
