@@ -36,7 +36,11 @@ The five shifts $0,72,-72,-144,54$ give $\Theta(X^{1/8})$ distinct composite inp
 
 **[The eighth-power bound is sharp](tracks/curves/hidden-square.md).** Any finite polynomial gcd list misses $\Theta(X^{1/8})$ examples in one family with all eleven positive offsets units. The sole dependency uses $1,5,6,9,11$. An additional square root recovers the factors. One verified semiprime is $53502496630400029$.
 
-**Next test.** Can a cubic parametrisation with two irreducible cubic factors support a useful minimal identity? A simple-root case with linear remainder and same-sign translated offsets is excluded. Test quadratic remainders and repeated roots. Separately, bound the cost of discovering useful parametrisations as the offsets vary.
+**[A strict hierarchy of polynomial gcd tests](tracks/curves/degree-hierarchy.md).** Measured in the bucket $x$ alone, every degree $d\ge2$ beats every fixed finite menu of lower degrees on an explicit family with a minimal two-row dependency at offsets 1 and 2. An elimination test finds the first splitting degree from a given parametrisation. The earlier five- and six-cycles first split at degrees one and two. The two-row construction does not settle the longer-pattern question at higher degrees.
+
+**[What changes with exact division and one square root](tracks/curves/parameter-recovery.md).** The eleven-offset example defeats finite menus of rational functions too. On the fixed curves, allowing one square root of an affine function of $x,U$ together with rational arithmetic leaves $O(X^{1/12})$ useful pairs outside the resulting shortcuts. For the polynomial families in the proof, a rational inverse recovers the parameter up to at most one quadratic ambiguity. This is a result about access to a known family, with no bound on discovery cost.
+
+**Next tests.** For at least five rows, can a cubic parametrisation with irreducible cubic sign factors realise the third degree? For a degree-six double cover, the new affine-radicand obstruction requires two rows through the same point of the two branches. Test the resulting offset constraints before searching for integer examples.
 
 ### C. [Enforcing multiplication from either end](tracks/tensor/README.md)
 
@@ -50,7 +54,7 @@ For a fixed partition of the operands and any order that appends one prefix or s
 
 ### Reproduce the follow-ups
 
-From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all seventeen outputs to the recorded results.
+From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all nineteen outputs to the recorded results.
 
 ## Reproduce the baseline
 
