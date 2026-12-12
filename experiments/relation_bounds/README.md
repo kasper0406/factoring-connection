@@ -54,7 +54,9 @@ The five shifts $0,72,-72,-144,54$ give $\Theta(X^{1/8})$ distinct composite inp
 
 **[Testing the 28 open RSA puzzles](tracks/curves/rsa-audit.md).** Every signed row window from $-4096$ through $4096$ has full square-class rank. Exact lattice bounds also exclude all integer equations through the bucket of total degree at most three and height below $2^{152}$ across the sample. Local tests exclude the three specified cubic subfamilies even at unbounded offset size. Arbitrary patterns outside the windows remain open.
 
-**Next tests.** Determine whether any of the four remaining midpoint cases has an admissible rational point, or whether the other off-centre incidence types also support infinite families. The separate unlifted case of two irreducible cubic sign factors remains open. The fixed-degree proof gives no uniform complexity as the degree grows and does not cover two-place curves or isolated square values.
+**[Explicit lower bounds on the largest offset](tracks/curves/offset-bounds.md).** Under the polynomial square identity with at most one unmatched root, two fully paired rows that do not meet force the degree-dropping label to have denominator at most $4H$. Interpolating on the row lines turns this into a rational approximation test. On RSA-1024 any minimal parabolic support of at least five rows requires $H>2^{61}$, and individually squarefree cubic rows require $H>2^{40}$ at the same minimum support size. The [28 exact checks](tracks/curves/offset-checks.txt) include separate bounds for integral degree drops and nodes. Isolated square products remain outside the test.
+
+**Next tests.** Can tangencies control the denominator for cubics with too few fully paired rows? Determine whether any of the four remaining midpoint cases has an admissible rational point, or whether the other off-centre incidence types also support infinite families. The separate unlifted case of two irreducible cubic sign factors remains open. The fixed-degree proof gives no uniform complexity as the degree grows and does not cover two-place curves or isolated square values.
 
 ### C. [Enforcing multiplication from either end](tracks/tensor/README.md)
 
@@ -68,7 +70,7 @@ For a fixed partition of the operands and any order that appends one prefix or s
 
 ### Reproduce the follow-ups
 
-From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all twenty-six outputs to the recorded results. The [large RSA window check](tracks/curves/rsa-audit.md#reproduction) runs separately with a C++17 compiler.
+From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all twenty-seven outputs to the recorded results. The [large RSA window check](tracks/curves/rsa-audit.md#reproduction) runs separately with a C++17 compiler.
 
 ## Reproduce the baseline
 
