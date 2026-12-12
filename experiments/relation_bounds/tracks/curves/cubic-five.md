@@ -258,8 +258,7 @@ factors agree with independent evaluation of the sign gcds. These are
 restricted tests of the algorithm, with no assertion of primality for
 the large example.
 
-A sharper next question is whether a five-row cubic with a **quadratic**
-remainder can defeat recovery by one affine square root. The
-[node criterion](parameter-recovery.md#4-a-test-at-degree-six) then
-requires two rows through the common point of the two branches. The
-linear-remainder family above deliberately keeps that operation cheap.
+The [nodal cubic construction](nodal-cubic.md) answers the follow-up
+question for quadratic remainders. There an affine square root can fail
+even for factor extraction. The linear remainder here remains an example
+where one affine square root suffices.
