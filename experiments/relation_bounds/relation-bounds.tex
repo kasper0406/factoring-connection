@@ -1,0 +1,188 @@
+\pdfoutput=1
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,geometry,amsmath,amssymb,xcolor,fancyhdr,booktabs,hyperref}
+\geometry{left=23mm,right=23mm,top=23mm,bottom=24mm,headheight=16pt}
+\definecolor{ink}{HTML}{142E45}
+\definecolor{sea}{HTML}{006C67}
+\definecolor{graytext}{HTML}{476174}
+\definecolor{pale}{HTML}{EAF5F2}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={How early can a square dependency appear?},pdfauthor={Factoring research notes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}\textbf{INTEGER FACTORISATION}\quad / \quad Research note}
+\fancyhead[R]{\sffamily\small\color{graytext}12 December 2026}
+\fancyfoot[L]{\sffamily\small\color{graytext}factoring-connection\quad $\cdot$\quad Independent analysis of main at 02685601}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\newcommand{\titleline}[2]{{\sffamily\bfseries\color{sea}#1\par}\vspace{2pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{5pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{ink}#1\par}\nobreak}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{ink}#1}}\endgroup\par}
+\newcommand{\repo}[2]{\href{https://github.com/kasper0406/factoring-connection/blob/026856012f35175b6a5730ac8e74b467272e25d3/#1}{#2}}
+\newcommand{\pre}[2]{\href{https://github.com/openai/math/blob/main/preprints/#1-December-11-2026/build/main.tex}{#2}}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\linespread{1.045}
+\emergencystretch=1.5em
+\begin{document}
+\color{ink}
+\titleline{01\quad / \quad MAIN FINDINGS}{How early can a square dependency appear?}
+A short sieve window can fail even with free factorisation, free linear algebra and unrestricted choice of subsets. In a precise model, almost every input has a prime unique to each row, appearing with exponent one. No selected product can absorb such a prime.
+
+\panel{\textbf{The main bound uses elementary counting.} Let
+\(\LL=\exp(\sqrt{\log X\log\log X})\). For any fixed \(0<c<1/2\), consider all rows
+\[
+  (\lfloor\sqrt N\rfloor+i)^2-N,\qquad 1\le i\le \lfloor\LL^c\rfloor .
+\]
+For all but \(o(X/\log^2 X)\) integers \(X\le N<2X\), every row has a prime of exponent one absent from all other rows. This excludes every nonempty square product, regardless of its length. Page 2 proves a more general statement.}
+
+The exceptional count also gives a vanishing fraction in any balanced semiprime cohort of size \(\gg X/\log^2 X\). Such cohorts exist by taking distinct primes in a fixed subinterval of \([\sqrt X,\sqrt{2X}]\). The bound concerns the number of candidates available to a method. It gives no running-time lower bound for an algorithm accessing a larger set implicitly.
+
+\sub{Three different questions}
+\textbf{Can an algorithm manufacture a dependency?} The proof on page 2 allows arbitrary correlations within a list fixed by the integer part of \(\sqrt N\). Page 3 gives an independent bound for any fixed number of rows. These claims require neither abc nor a random model.
+
+\textbf{When is a long dependency genuinely necessary?} For a fixed collection of at least five distinct offsets, the companion Vojta preprint would put all square products on finitely many curves and points. On any affine line there are only finitely many \emph{minimal} examples in this box, unconditionally. This improves the conditional bound for minimal examples to \(O_\eps(X^{1/4+\eps})\). Pages 4 and 5 give the details and a six-row example.
+
+\textbf{What does tensor geometry add?} Page 6 transfers a simultaneous modular and norm error bound to the repository's multiplication table. It explains why one particular compression strategy would remain expensive even with both kinds of error.
+
+\sub{Status and scope}
+These are proposed deductions, with no priority claim or independent peer review. Pages 4 and 6 identify the December preprints they assume. The finite checks on page 7 test algebraic identities and implementation details. They cannot establish asymptotic thresholds.
+
+\newpage
+\titleline{02\quad / \quad UNCONDITIONAL}{A bound for a predetermined list of rows}
+Partition \(X\le N<2X\) by \(b=\lfloor\sqrt N\rfloor\). Write \(H=\sqrt X\), \(L=\log\LL\), \(T=\lfloor\LL^c\rfloor\) with \(0<c<1/2\). For each \(b\), fix at most \(T\) rows \(R_i=A_i-k_iN\) with integral coefficients, \(1\le k_i\le X^{o(1)}\), \(|A_i|\le X^{1+o(1)}\), \(\gcd(A_i,k_i)=1\) and distinct ratios \(A_i/k_i\). All size bounds are uniform. The list may vary arbitrarily with \(X,b\). Once \(N\) is seen one can use any subset.
+
+\textbf{Claim.} The number of inputs with any row lacking a prime of exponent exactly one absent from all other rows is at most
+\[
+ X\LL^{\,c-1/(4c)+o(1)}.
+\]
+We count a zero row as an exception. All logs are natural.
+
+\textbf{1. Shared primes.} Fix a bucket and one row. If \(p\) divides it and another row, then \(p\mid A_i k_j-A_j k_i\). The set \(S\) of possible shared primes has size \(O(T\log X)\), since all these determinants are nonzero and of polynomial size. If the required prime is missing, every prime outside \(S\) dividing the row has exponent at least two.
+
+\textbf{2. Remove large factors.} Put \(Y=\LL^B\), where \(B>c+1/(4c)+1\). Each prime \(p\in S\) above \(Y\) divides the row for \(O(H/p+1)\) inputs, since a prime dividing \(k_i\) cannot divide the row. This costs \(O(T\log X\,(H/Y+1))\). For \(Y<p\le X^{2/5}\), the condition \(p^2\mid R_i\) costs \(O(H/Y+X^{2/5})\) in total. For \(p>X^{2/5}\), write \(|R_i|=w p^2\), where \(1\le w\le X^{1/5+o(1)}\), treating zero separately. For each sign and \(w\), the interval of row values has length \(O(k_iH)\) and consecutive eligible squares times \(w\) are spaced by at least \(wX^{2/5}\). Summing \(O(1+k_iH/(wX^{2/5}))\) gives \(X^{1/5+o(1)}\). Also discard \(O(H/Y+1)\) inputs with \(|R_i|\le H/Y\).
+
+\textbf{3. Count divisors.} All remaining prime factors are at most \(Y\). Group those outside \(S\) in pairs or triples of equal primes, possible since each exponent is at least two. Leave factors in \(S\) singly. Multiply groups until the product \(d\) first exceeds \(H/Y^3\). Then \(d\le H\), and \(d\mid R_i\) costs \(O(H/d)\) inputs. Put \(\alpha=(\log\log X)/(2cL)\). Summing over the allowed \(d\) costs at most
+\[
+ O(H)(H/Y^3)^{-\alpha}
+ \prod_{p\in S}(1-p^{\alpha-1})^{-1}
+ \prod_p\left(1+\sum_{e\ge2}p^{-e(1-\alpha)}\right).
+\]
+The last product is bounded. The first is maximised using the smallest \(O(T\log X)\) primes, all below \(T(\log X)^{O(1)}\). Its log is \(o(L)\) by the estimate on page 3. Thus the cost per row is \(H\LL^{-1/(4c)+o(1)}\). The discarded cases fit this bound. Sum over \(O(H)\) buckets and at most \(T\) rows per bucket. \(\square\)
+
+\newpage
+\titleline{03\quad / \quad TWO COUNTING ARGUMENTS}{How much adaptivity does the proof allow?}
+\sub{Completing the product estimate}
+Let \(z=T(\log X)^{O(1)}\) be an upper bound for the largest prime after replacing \(S\) by the first \(|S|\) primes. Terms of order two and higher in the log of the Euler product sum to \(O(1)\), since eventually \(\alpha<1/4\). By splitting into \(e^j<p\le e^{j+1}\) and using \(\pi(u)\ll u/\log u\), the first-order terms cost at most
+\[
+ O\left(1+\sum_{1\le j\le \log z}\frac{e^{\alpha j}}j\right)
+ \ll 1+\log(1/\alpha)+ e^{\alpha\log z}=o(L).
+\]
+For the last inequality split at \(j=1/\alpha\) and sum the remaining geometric series with \(1/j\le\alpha\). Here \(e^{\alpha\log z}=O(\sqrt{\log X})\), while \(\alpha\log H=L/(4c)\) and \(\alpha\log Y=O(\log\log X)\). This proves the claimed exponent.
+
+\sub{A second bound for a fixed number of offsets}
+For any fixed \(m\ge2\), consider \(m\) distinct positive offsets \(i\le X^{o(1)}\) at \(b=\lfloor\sqrt N\rfloor\). Even allowing the offsets to depend on \(N\), only \(X^{1/2+o(1)}\) inputs admit a square product of those \(m\) rows anywhere in this range.
+
+Fix the bucket and the offsets. Write the first two rows \(d_1u^2,d_2v^2\) with positive squarefree \(d_j\). For a square product each \(d_j\) divides the product of the nonzero differences of its row from the others. That product is polynomially bounded for fixed \(m\), giving \(X^{o(1)}\) choices by the divisor bound. For each choice,
+\[
+ d_1u^2-d_2v^2=D=(b+i_1)^2-(b+i_2)^2\ne0 .
+\]
+If \(d_1=d_2\), factor the difference of two squares. Otherwise the algebraic integer \(d_1u+v\sqrt{d_1d_2}\) in a real quadratic field has norm \(d_1D\). At most \(\tau(|d_1D|)\) integral ideals have this norm in absolute value, by prime ideal factorisation. Generators of one ideal differ by a unit. Both conjugate magnitudes lie between inverse polynomial and polynomial bounds. A real quadratic unit of magnitude greater than one is at least the golden ratio, by its integral trace and norm. There are thus \(O(\log X)\) candidates per ideal. Each solution determines \(N\). Sum over \(O(H)\) buckets and \(X^{o(1)}\) offset tuples. \(\square\)
+
+\sub{Where the restriction enters}
+The first proof counts a single obstructed row, even if a dependency could use every row. The second counts two rows jointly, paying for every possible fixed-length tuple. Neither proof charges the work of testing a candidate. If the actual input selects one of \(M\) predetermined lists per bucket, the page 2 upper bound gains a factor \(M\) by a union bound. Choosing rows across lists requires counting the combined list instead.
+
+\newpage
+\titleline{04\quad / \quad CONDITIONAL GEOMETRY}{Which exceptional curves matter?}
+Fix \(m\ge5\) distinct integer offsets \(a_i\) and a positive constant \(C_0\). Consider positive integers \(x\) and \(X\le N<2X\) with \(|x-\sqrt N|\le C_0\). Set \(U=x^2-N\), and assume no row vanishes. A square product is \emph{minimal} when no proper nonempty subset already has a positive integer square product.
+
+\panel{\textbf{Conditional claim.} Assuming the effective truncated Vojta inequality in the December preprint, the number of such pairs \((x,N)\) giving a minimal square product is \(O_{\eps,a,C_0}(X^{1/4+\eps})\) for every fixed \(\eps>0\). The claim concerns a fixed pattern. The implied constants can depend on that pattern.}
+
+\sub{Step 1. Confine the square products to curves}
+Use homogeneous coordinates \([U:V:Z]\) on the projective plane. The boundary consists of \(Z=0\) and the \(m\) lines
+\[
+  U+2a_i V+a_i^2 Z=0 .
+\]
+No three finite lines meet at a point by the Vandermonde determinant. Their points at infinity are distinct. Hence the boundary has simple normal crossings. Its degree is \(m+1\), and the canonical divisor has degree \(-3\).
+
+Apply \pre{Vojtas-conjecture-and-strong-Bombieri-Lang}{Theorem A of the Vojta preprint} over \(\QQ\), with the hyperplane height, rational points, and only the infinite place excluded, up to fixed model primes. At \([U:x:1]\) the truncated count is at most \(\log\rad(|P|)\) for \(P=\prod_i((x+a_i)^2-N)\). With \(H_0=\max(1,|U|,x)\), outside a fixed proper closed subset,
+\[
+  (m-2-\eta)\log H_0\le \log\rad(|P|)+O(1).
+\]
+If \(P\) is a square the right side is at most \((m/2)\log H_0+O(1)\). Choose rational \(0<\eta<m/2-2\). This leaves bounded height outside the exceptional set. Inside it, we have finitely many plane curves and points. This step gives no practical bound on how to compute those curves.
+
+\sub{Step 2. Remove lines and count the rest}
+Page 5 proves that no line supports infinitely many minimal examples of this length. Vertical lines with \(x\) constant also have bounded \(N\) in the stated box. A nonrational line contains at most one rational point. For an absolutely irreducible component of degree \(d\ge2\) use the \href{https://people.maths.ox.ac.uk/pila/alcurves.pdf}{Bombieri--Pila bound} in a box of side \(O(\sqrt X)\) in \((U,x)\). It gives \(O_{\eps}(X^{1/(2d)+\eps})\) points per fixed component. Components not defined over \(\QQ\) contribute rational points only at intersections with distinct conjugates. Summing proves the claim. \(\square\)
+
+\newpage
+\titleline{05\quad / \quad UNCONDITIONAL CLASSIFICATION}{Why six useful rows can reduce to two}
+On a line \(U=cx+d\) with rational coefficients, put \(t=x-c/2\), \(D=d+c^2/4\) and \(z_i=a_i+c/2\). Then
+\[
+ N=t^2-D,\qquad R_z=(t+z)^2-N=2zt+z^2+D.
+\]
+If \(D=0\), \(N\) is a square and \(R_z=z(2t+z)\) has distinct simple roots for distinct nonzero \(z\). A zero row is excluded. Suppose now \(D\ne0\).
+
+\textbf{Pairing rule.} For distinct nonzero \(z,w\) the two linear polynomials have a common root exactly when \(zw=D\). This is an involution, so the pairs are disjoint. Each contributes
+\[
+ R_zR_w=D(2t+z+w)^2.
+\]
+There may also be one constant row \(R_0=D\). Let \(r\) be the number of pairs, \(e\in\{0,1\}\) count the constant, and \(l=m-2r-e\) count unpaired linear rows.
+
+\textbf{Finiteness.} After discarding the square factors, a square product requires a rational square value of \(D^{r+e}\prod_{\rm unpaired}R_z\). This polynomial in the integer \(x\) is squarefree up to its constant. Multiplication by a fixed square clears denominators. A rational square root of an integer is integral. For \(l\ge3\), \href{https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/abs/hyperelliptic-equation-over-function-fields/257B19914D45C19F80DE807A7239347D}{Siegel's integral-point theorem} gives only finitely many possibilities. The same argument covers \(D=0\) above. If \(l\le2\) and \(m\ge5\), then \(r+e\ge2\). Two pairs, or a pair and the constant, already make a square on at most four rows. This proves the line assertion.
+
+\textbf{Why the removed dependency is trivial on units.} For \(zw=D\),
+\((t+z)(t+w)\equiv t(2t+z+w)\pmod N\) and \(t^2\equiv D\). Two such blocks, counting the constant row as a block with root \(t\), produce congruent roots up to sign. This holds away from primes dividing the fixed denominators. Nonunits must be checked separately. For unit rows the block cannot change a split.
+
+\sub{An explicit infinite family}
+Take \(D=8\) and shifts \(1,8,2,4,5,10\). The first four rows cancel trivially on unit inputs. The last two have square product when
+\[
+ (10t+33)(20t+108)=w^2,\qquad (20t+87)^2-2w^2=441.
+\]
+Start at \((20t+87,w)=(5787,4092)\). Repeated multiplication by a positive power of \(3+2\sqrt2\) congruent to \(1\) modulo 20 gives infinitely many integral \(t\), since the unit group modulo 20 is finite. At \(t=285\), \(N=81217=241\cdot337\). The two-row product of modular roots is \(15t+58\bmod N\), giving \(\gcd(4333-4092,81217)=241\). In general \((15t+58)^2-w^2=25N\), so for large \(t\) both positive factors on the left are smaller than \(N\) and each has a proper gcd with it. No infinite semiprime claim is needed.
+
+\newpage
+\titleline{06\quad / \quad CONDITIONAL TENSOR BOUND}{An error-tolerant multiplication cut}
+The repo's \repo{experiments/polylog_factoring_2026_11_29/parity-multiplication-cut.md}{parity multiplication note} finds a large identity inside a modular multiplication table. A useful extension is to allow a large multiple of a power of two and a small real error simultaneously. The location of the identity can be chosen \emph{after} seeing the error.
+
+\textbf{Setup.} For \(m=2^h\), fixed odd target \(N\) (allowed to vary with \(h\)), let
+\[
+ A_{(u,v),(s,t)}={\bf1}_{(u+ms)(v+mt)\equiv N\bmod m^2},
+ \qquad 0\le u,v,s,t<m .
+\]
+Suppose \(A=Z+G+E\), with \(Z\) entrywise in \(2^{-b}\ZZ\), \(G\) entrywise in \(2^q\ZZ\), \(q\ge1,\ b\ge0\), \(b/q\to0\), and \(\|E\|_F=o(\|A\|_F)\).
+
+\panel{\textbf{Conditional conclusion.} The two-error inequality of \pre{Arithmetic-tensor-geometry}{Arithmetic tensor geometry} implies \(\operatorname{rank}_{\mathbb C} Z\ge2^{h-o(h)}\). This bounds linear summaries for the entire indicated table. The ordinary exact rank result is already in the repo.}
+
+\sub{Finding a large identity with small relative error}
+There are \(m^2/2\) ones. For each odd \(u\) choose \(v=Nu^{-1}\bmod m\). Nonzero positions in that row satisfy \(t=a_us+b_u\bmod m\), with \(a_u=-Nu^{-2}\) and \(b_u=((N-uv)/m)u^{-1}\). Keep one line per distinct slope, \(M=m/8\) in all. Odd squares modulo \(2^h\) are the units equal to \(1\bmod8\), giving all slopes in one residue class modulo eight.
+
+At each \(s\) let \(c_{s,t}\) count lines hitting \(t\). Another slope with difference of valuation \(j\) can meet a given line at most \(2^j\) times. There are \(2^{h-j-1}\) such slopes for \(3\le j<h\). Including self-collisions gives
+\[
+ \sum_{s,t}c_{s,t}^2\le Mm(h-1)/2.
+\]
+The mean squared error over the \(Mm\) row-and-\(s\) segments, summing over all \(t\) within each, is \(o(1)\). By Markov, discard an \(o(1)\) fraction of segments so every retained one has squared error \(o(1)\) uniformly. Some \(s\) has at least \(M/2\) retained lines and \(\sum_t c_{s,t}^2\le 2M(h-1)\). By Cauchy--Schwarz these occupy \(\Omega(m/h)\) different \(t\)'s. Pick one retained line per occupied value and round the count down to a power of two \(D=2^n\). This gives an identity of order \(D\) with squared error \(o(D)\).
+
+\sub{Applying the tensor inequality}
+Here \(n=h-O(\log h)\). The selected identity is \(I_2^{\otimes n}\). On two sites of distance one the spectral functional before taking logs is ordinary matrix rank, by reduction to an identity and rank factorisation. The preprint's two-error inequality gives \(\log\operatorname{rank}Z_{\rm sub}\ge n\log2-o(n)\). Alternatively the corollary on cost per copy applies to a single rank-factorisation wire. Restriction cannot increase matrix rank. \(\square\)
+
+\newpage
+\titleline{07\quad / \quad REPOSITORY CONNECTIONS}{Which assumptions have changed?}
+\sub{Relation supply and recurrence}
+The repository's \repo{notes/smoothbuild_results.md}{smoothbuild note, Lemma KI} observes that a column occupied by only one row rules that row out of a dependency. The bound on page 2 quantifies when every row has such a column. The proof permits dependencies of any size and uses no conditional Dickman law. Its narrower input model is essential. The candidate list is fixed within a bucket, so all primes that could be shared by any given row are known to lie in a small set before the low part of \(N\) varies.
+
+Compare the \repo{notes/lowerbound_results.md}{priced valuation model}, which allows broader adaptive strategies and assumes bounds on conditional smoothness and relation quotas. The results here do not imply its proposed \(L[1/3]\) barrier. The \repo{notes/detqs_results.md}{deterministic QS study} considers much larger polynomial windows. The \repo{notes/abcsunit_results.md}{S-unit study} explains why ordinary abc usually loses its force when \(N\) itself occurs in the radical.
+
+For context, \href{https://annals.math.princeton.edu/2018/188-1/p02}{Balister, Bollob\'as and Morris} analyse independent random samples. Here every row in the window depends on the same input. Related work on \href{https://doi.org/10.4064/aa-44-2-147-174}{products of integers in short intervals} studies another family of correlated candidates. I have not established priority for the deductions in this note.
+
+\sub{What to test next}
+The \repo{experiments/polylog_factoring_2026_11_30/forced-chord-cancellation.md}{forced cancellation study} asks whether matching a cofactor preserves different modular roots. In the affine case the classification on page 5 identifies the exact blocks that can be discarded. For any proposed nonlinear curve, first remove every proper square subproduct. Then test the two gcds for the remaining rows. A six-row success alone can be misleading.
+
+The \repo{experiments/polylog_factoring_2026_11_29/parity-multiplication-cut.md}{multiplication cut} asks for every boundary entry. For the final integer equality \(de=N\) with \(2\le d\le K\le\sqrt N\) on a distinct semiprime, there is at most one witness. The exact table can have rank one or zero. An exponentially large rank for the intermediate modular relation does not bound the cost of deciding whether this witness exists.
+
+\sub{Reproducibility}
+Run \texttt{python3 check\_relations.py} with Python 3.10 or later. No third-party packages are needed. For each integer from 100 to 12,099 the script checks two lists of six rows. It compares all 63 nonempty subsets with binary elimination and validates every exclusion certified by the determinant test. Of 24,000 lists, 17,450 have independent rows and 7,440 are certified directly by the stronger prime test. The 6,550 dependent lists contain 10,376 square subsets. The script also checks 29 Pell instances and 35 modular line arrangements. These small inputs were chosen for exhaustive checks, independently of any asymptotic guarantee.
+\end{document}

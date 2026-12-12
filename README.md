@@ -11,6 +11,10 @@ Codex also authored the November 27 and 28 checkpoints, including their proofs a
 
 Notation: L_N[α, c] = exp((c + o(1))(log N)^α (log log N)^{1−α}).
 
+## Square dependencies and multiplication constraints (2026-12-12)
+
+[Research notes and reproducible checks](experiments/relation_bounds/README.md) examine when a short sieve window can contain a square dependency, which exceptional families yield a factor, and how much information a multiplication table must retain under approximation. The notes distinguish elementary arguments from deductions that assume recent preprints.
+
 ## Context
 
 - **Heuristic:** the number field sieve runs in L[1/3, 1.923] (MNFS 1.902). Its running time rests on
