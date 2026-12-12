@@ -64,7 +64,9 @@ The five shifts $0,72,-72,-144,54$ give $\Theta(X^{1/8})$ distinct composite inp
 
 **[Five-row concentration without a curve hypothesis](tracks/curves/five-row-concentration.md).** For minimal square products with positive offsets up to $X^{o(1)}$, the page 3 exponent of $1/2$ improves by a positive constant outside one regime. All ten pairs must share good odd-valuation primes with product within $X^{1/8\pm\epsilon}$ per pair, and at least eight pairs must each carry a prime at least $X^{1/8-\epsilon}$. The saving depends on fixed $\epsilon>0$. [Checks](tracks/curves/concentration-checks.txt) cover the weights, common factors and modular identities.
 
-**Next tests.** In the remaining balanced case, average the short inverse sums over the three prescribed moduli or impose simultaneous conditions from a second row. Control disconnected pairs of tangent rows and reduce the degree-48 equation in the one-anchor case. Determine whether any of the four remaining midpoint cases has an admissible rational point, or whether the other off-centre incidence types also support infinite families. The separate unlifted case of two irreducible cubic sign factors remains open. The fixed-degree polynomial recovery proof gives no uniform complexity as the degree grows and does not cover two-place curves or isolated square values.
+**[A logarithmic saving including the balanced case](tracks/curves/five-row-sieve.md).** For fixed positive offsets the proposed count for minimal five-row products is at most $\sqrt X/(\log X)^{4-o(1)}$. Across every choice up to $H\le(\log X)^c$ with fixed $c<2/3$, the count is $o(\sqrt X)$. This uses quantitative concentration and a simultaneous quartic test on the other four rows. [Checks](tracks/curves/five-sieve-checks.txt) cover stability, local counts and the larger-sieve inequality.
+
+**Next tests.** To reduce the exponent below $1/2$, exploit a second row's large prime factors even when the remaining progression contains only one candidate, or average the short inverse sums over the three prescribed moduli. Control disconnected pairs of tangent rows and reduce the degree-48 equation in the one-anchor case. Determine whether any of the four remaining midpoint cases has an admissible rational point, or whether the other off-centre incidence types also support infinite families. The separate unlifted case of two irreducible cubic sign factors remains open. The fixed-degree polynomial recovery proof gives no uniform complexity as the degree grows and does not cover two-place curves or isolated square values.
 
 ### C. [Enforcing multiplication from either end](tracks/tensor/README.md)
 
@@ -78,7 +80,7 @@ For a fixed partition of the operands and any order that appends one prefix or s
 
 ### Reproduce the follow-ups
 
-From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all thirty outputs to the recorded results. The [large RSA window check](tracks/curves/rsa-audit.md#reproduction) runs separately with a C++17 compiler.
+From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all thirty-one outputs to the recorded results. The [large RSA window check](tracks/curves/rsa-audit.md#reproduction) runs separately with a C++17 compiler.
 
 ## Reproduce the baseline
 
