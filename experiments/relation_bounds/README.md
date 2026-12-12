@@ -1,0 +1,76 @@
+# How early can a square dependency appear?
+
+The [research note](relation-bounds.pdf) studies when correlated quadratic-sieve rows can multiply to a square. Read the [LaTeX source](relation-bounds.tex) for the proofs. These are working arguments under review. No result here rules out a fast general factoring algorithm.
+
+## Research questions
+
+| Direction | Starting point | What would improve the result? |
+| --- | --- | --- |
+| Adaptive sieving | Pages 2–3 bound the supply of dependencies when the candidate list depends on the integer part of $\sqrt N$. | Let a generator choose rows using more information about $N$, with explicit costs or coverage. |
+| Exceptional curves | Pages 4–5 classify affine families. The count on all curves assumes the December Vojta preprint. | Resolve nonlinear curves and separate minimal dependencies from trivial products. |
+| Tensor cost | Page 6 extends a fixed multiplication cut to simultaneous errors assuming the arithmetic tensor preprint. | Identify which intermediate calculations a constraint evaluator actually has to retain. |
+
+## Research checkpoints · December 12, 2026
+
+The follow-ups give proposed unconditional arguments in restricted settings, with an optional conditional extension in C. The original geometric and two-error statements on pages 4 and 6 remain conditional. No proof here has had external referee review.
+
+### A. [Choosing sieve lists by adaptive residues](tracks/sieve/README.md)
+
+After learning the integer part of $\sqrt N$, let successive residue queries depend on previous answers. If the combined modulus along each path is at most $X^{\theta+o(1)}$ for fixed $0\le\theta<1/2$, the proposed bound excludes every square dependency on almost all inputs for $c<\sqrt{1-2\theta}/2$. Here $c$ is the constant in $\exp(c\sqrt{\log X\log\log X})$ rows. The new proof uses odd valuations and can strip content forced by the queries.
+
+**[Dispersed masks](tracks/sieve/dispersed-masks.md) and [higher moments](tracks/sieve/bounded-gaps.md).** Adaptive queries leaving one hidden bit per pair suffice for the exclusion when $c<1/\sqrt{24}$, or one per triple when $c<1/\sqrt{80}$, after revealing the square-root bucket and the upper bits as specified. Every fixed group width admits some positive constant. When the remaining input count fits inside the row budget, one can instead force a trivial square on every input.
+
+**[Long exposed gaps](tracks/sieve/long-gaps.md).** Arbitrary adaptive masks admit a positive constant when a fixed fraction strictly above half of the bits remain free. At half density we can handle alternating runs of equal length up to $O(\sqrt{\log X/\log\log X})$, even with a phase chosen separately on each leaf.
+
+**Next test.** At larger complete periods the fixed-moment window estimate loses the required saving. Can the restriction to determinant primes improve the rational sum before the separation estimate?
+
+### B. [A minimal five-row conic](tracks/curves/README.md)
+
+The five shifts $0,72,-72,-144,54$ give $\Theta(X^{1/8})$ distinct composite inputs in $[X,2X)$ with a minimal square dependency and proper unit split. At $w=8$ the factors are 1,987 and 8,803. There is no assertion of infinitely many semiprimes. The [sign partition argument](tracks/curves/polynomial-splits.md) explains why the factors are already polynomial in this parameter.
+
+**[Closed cycles and a sharp bound](tracks/curves/closed-cycles.md).** For each fixed rational $K\ne0,D$ and at least five distinct fixed rational offsets, $x=(t^2-D)/(2K)$, $N=x^2-t$ gives at most $O(X^{1/8})$ inputs with a minimal dependency. This matches the conic example. The proof uses Mazur, two rank-zero curve records and Siegel. The symbolic checks do not recompute the ranks.
+
+**[Shifted six-cycle](tracks/curves/shifted-cycles.md) and [five-cycle](tracks/curves/five-cycle.md).** Both attain $\Theta(X^{1/4})$ minimal unit splits on their selected rows, matching the exponent of the conditional bound unconditionally for these families. In the five-cycle family the only dependency among offsets 1 through 150 is the cycle itself, except at $O(\log W)$ parameters up to $W$. Yet offset 60 already exposes a factor by gcd. The six-cycle has a singleton at 9600. A [parity rule](tracks/curves/cycle-shortcuts.md) explains why a smooth closed cycle has a rational shortcut.
+
+**[Finite gcd tests on arbitrary fixed curves](tracks/curves/finite-tests.md).** For fixed offsets and useful minimal dependencies, a finite family of affine gcd tests in $x,U=x^2-N$ misses at most $O(X^{1/6})$ pairs on fixed curves. Quadratic tests leave $O(X^{1/8})$. These tests only need degrees two and three respectively in $x$ alone. The proof lifts the square root before applying Siegel. The extension to all inputs for a fixed pattern uses the page 4 Vojta hypothesis.
+
+**[The eighth-power bound is sharp](tracks/curves/hidden-square.md).** Any finite polynomial gcd list misses $\Theta(X^{1/8})$ examples in one family with all eleven positive offsets units. The sole dependency uses $1,5,6,9,11$. An additional square root recovers the factors. One verified semiprime is $53502496630400029$.
+
+**[A strict hierarchy of polynomial gcd tests](tracks/curves/degree-hierarchy.md).** Measured in the bucket $x$ alone, every degree $d\ge2$ beats every fixed finite menu of lower degrees on an explicit family with a minimal two-row dependency at offsets 1 and 2. An elimination test finds the first splitting degree from a given parametrisation. The earlier five- and six-cycles first split at degrees one and two. The two-row construction does not settle the longer-pattern question at higher degrees.
+
+**[What changes with exact division and one square root](tracks/curves/parameter-recovery.md).** The eleven-offset example defeats finite menus of rational functions too. On the fixed curves, allowing one square root of an affine function of $x,U$ together with rational arithmetic leaves $O(X^{1/12})$ useful pairs outside the resulting shortcuts. For the polynomial families in the proof, a rational inverse recovers the parameter up to at most one quadratic ambiguity. This is a result about access to a known family, with no bound on discovery cost.
+
+**[Discovering a parabola from the input alone](tracks/curves/discover-parabola.md).** For a useful unit split on at least five offsets of size at most $H$, assume the base point lies on a rational parabola on which the row product is a square up to a constant and at most one linear factor. The [decoder](tracks/curves/discover_parabola.py) needs only $N$. The proposed bit cost is polynomial in $\log N$ for $N>H^C$ with an absolute, unoptimised $C$. The curve and offsets may vary. A rank-five relation lattice recovers the equation, and a forced path and a quartic calculation handle the hidden square. For $H=X^{o(1)}$ this entire class covers at most $X^{1/4+o(1)}$ inputs. The [checks](tracks/curves/discovery-checks.txt) include an independently certified 120-bit semiprime and a 56-bit failure of curve recovery.
+
+**Next tests.** For a rational cubic with a polynomial parametrisation, do the row intersections and tangencies still force small coefficients uniformly in the offset bound? If so, recover the curve before trying to find the support. Keep the two-irreducible-cubic and degree-six double-cover cases separate. Square values at isolated parameters remain outside the discovery proof.
+
+### C. [Enforcing multiplication from either end](tracks/tensor/README.md)
+
+For a fixed partition of the operands and any order that appends one prefix or suffix bit at a time, an exact representation of all boundary assignments reaches rank at least $2^{n/9-O(\log n)}$ over any field. A rank-one approximation already defeats the same argument at an early prefix stage under global relative Frobenius error.
+
+**[Interior targets](tracks/tensor/interior.md) and [the upper corner](tracks/tensor/corner-approximation.md).** With $M=2^n$ and the same cut, every two-ended path for odd $M^2/4\le N\le(1-\eta)M^2$ reaches approximate rank $\gg_\eta (1-\epsilon^2)2^{n/18}/n^2$ in relative Frobenius error $\epsilon<1$. Near $M^2$, a complete prefix-first path has nested approximants of rank $O(\epsilon^{-2})$ preserving all final witnesses. Only the extension to simultaneous modular and norm errors uses the arithmetic tensor preprint.
+
+**[Prefix transition](tracks/tensor/prefix-transition.md) and [interleaved orders](tracks/tensor/shrinking-targets.md).** Put $H=M-\sqrt N$. For prefix-first enforcement at small fixed relative error the optimal peak is $\Theta(1+H^2/M)$ in the range $\lceil(M^2-N)/M\rceil^2\le Mm$. For every two-ended path exponential peak rank holds at $H\ge M^{5/9+\delta}$ for fixed $\delta>0$.
+
+**Next test.** Can interleaving beat prefix-first in the gap between powers $1/2$ and $5/9$? Control short sums with large 2-adic discriminant valuation. The results charge full tables. Scalar evaluation remains open.
+
+### Reproduce the follow-ups
+
+From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all twenty outputs to the recorded results.
+
+## Reproduce the baseline
+
+Run these commands from this directory with Python 3.10 or later. No third-party Python packages are needed.
+
+```sh
+python3 check_relations.py > /tmp/relation-checks.txt
+diff -u checks.txt /tmp/relation-checks.txt
+```
+
+[Expected output](checks.txt) covers 24,000 input and list combinations, 29 Pell instances and 35 modular line arrangements. These are consistency checks. They do not test asymptotic thresholds. Use `pdflatex relation-bounds.tex` to rebuild the note.
+
+## Prior work in this repository
+
+- [Prime recurrence and singleton removal](../../notes/smoothbuild_results.md) and [the priced valuation model](../../notes/lowerbound_results.md) motivate the first bound.
+- [Forced cancellation](../polylog_factoring_2026_11_30/forced-chord-cancellation.md) explains why a square product can still give a trivial gcd.
+- [The parity multiplication cut](../polylog_factoring_2026_11_29/parity-multiplication-cut.md) gives the exact identity submatrix used in the approximation argument.
