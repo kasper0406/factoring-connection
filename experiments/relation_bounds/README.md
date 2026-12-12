@@ -40,7 +40,9 @@ The five shifts $0,72,-72,-144,54$ give $\Theta(X^{1/8})$ distinct composite inp
 
 **[What changes with exact division and one square root](tracks/curves/parameter-recovery.md).** The eleven-offset example defeats finite menus of rational functions too. On the fixed curves, allowing one square root of an affine function of $x,U$ together with rational arithmetic leaves $O(X^{1/12})$ useful pairs outside the resulting shortcuts. For the polynomial families in the proof, a rational inverse recovers the parameter up to at most one quadratic ambiguity. This is a result about access to a known family, with no bound on discovery cost.
 
-**Next tests.** For at least five rows, can a cubic parametrisation with irreducible cubic sign factors realise the third degree? For a degree-six double cover, the new affine-radicand obstruction requires two rows through the same point of the two branches. Test the resulting offset constraints before searching for integer examples.
+**[Discovering a parabola from the input alone](tracks/curves/discover-parabola.md).** For a useful unit split on at least five offsets of size at most $H$, assume the base point lies on a rational parabola on which the row product is a square up to a constant and at most one linear factor. The [decoder](tracks/curves/discover_parabola.py) needs only $N$. The proposed bit cost is polynomial in $\log N$ for $N>H^C$ with an absolute, unoptimised $C$. The curve and offsets may vary. A rank-five relation lattice recovers the equation, and a forced path and a quartic calculation handle the hidden square. For $H=X^{o(1)}$ this entire class covers at most $X^{1/4+o(1)}$ inputs. The [checks](tracks/curves/discovery-checks.txt) include an independently certified 120-bit semiprime and a 56-bit failure of curve recovery.
+
+**Next tests.** For a rational cubic with a polynomial parametrisation, do the row intersections and tangencies still force small coefficients uniformly in the offset bound? If so, recover the curve before trying to find the support. Keep the two-irreducible-cubic and degree-six double-cover cases separate. Square values at isolated parameters remain outside the discovery proof.
 
 ### C. [Enforcing multiplication from either end](tracks/tensor/README.md)
 
@@ -54,7 +56,7 @@ For a fixed partition of the operands and any order that appends one prefix or s
 
 ### Reproduce the follow-ups
 
-From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all nineteen outputs to the recorded results.
+From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all twenty outputs to the recorded results.
 
 ## Reproduce the baseline
 
