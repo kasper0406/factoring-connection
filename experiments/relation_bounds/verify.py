@@ -1,4 +1,4 @@
-"""Reproduce the baseline and all three initial research checkpoints."""
+"""Reproduce the baseline and the follow-up research checks."""
 from difflib import unified_diff
 from pathlib import Path
 import subprocess
@@ -11,6 +11,11 @@ CASES = (
     ("tracks/curves/check_conic.py", "checks.txt"),
     ("tracks/tensor/check_frontier.py", "checks.txt"),
     ("tracks/curves/check_sign_partition.py", "sign-checks.txt"),
+    ("tracks/sieve/check_masks.py", "mask-checks.txt"),
+    ("tracks/sieve/check_moments.py", "moment-checks.txt"),
+    ("tracks/curves/check_cycles.py", "cycle-checks.txt"),
+    ("tracks/tensor/check_corner.py", "corner-checks.txt"),
+    ("tracks/tensor/check_interior.py", "interior-checks.txt"),
 )
 
 

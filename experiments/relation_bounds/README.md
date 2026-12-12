@@ -12,29 +12,35 @@ The [research note](relation-bounds.pdf) studies when correlated quadratic-sieve
 
 ## Research checkpoints · December 12, 2026
 
-These three follow-ups give proposed unconditional arguments in restricted settings. The original geometric and two-error statements on pages 4 and 6 remain conditional. No proof here has had external referee review.
+The follow-ups give proposed unconditional arguments in restricted settings, with an optional conditional extension in C. The original geometric and two-error statements on pages 4 and 6 remain conditional. No proof here has had external referee review.
 
 ### A. [Choosing sieve lists by adaptive residues](tracks/sieve/README.md)
 
 After learning the integer part of $\sqrt N$, let successive residue queries depend on previous answers. If the combined modulus along each path is at most $X^{\theta+o(1)}$ for fixed $0\le\theta<1/2$, the proposed bound excludes every square dependency on almost all inputs for $c<\sqrt{1-2\theta}/2$. Here $c$ is the constant in $\exp(c\sqrt{\log X\log\log X})$ rows. The new proof uses odd valuations and can strip content forced by the queries.
 
-**Open.** Which dispersed bit masks preserve enough control of the residue counts? Test alternating low bits and account for concentration at powers of two before attempting a uniform bound.
+**[Dispersed masks](tracks/sieve/dispersed-masks.md) and [higher moments](tracks/sieve/bounded-gaps.md).** Adaptive queries leaving one hidden bit per pair suffice for the exclusion when $c<1/\sqrt{24}$, or one per triple when $c<1/\sqrt{80}$, after revealing the square-root bucket and the upper bits as specified. Every fixed group width admits some positive constant. When the remaining input count fits inside the row budget, one can instead force a trivial square on every input.
+
+**Next test.** Can a positive density of free bits suffice with arbitrarily long gaps? Start with alternating runs of equal growing length. The fixed-width moment saving is no longer uniform.
 
 ### B. [A minimal five-row conic](tracks/curves/README.md)
 
 The five shifts $0,72,-72,-144,54$ give $\Theta(X^{1/8})$ distinct composite inputs in $[X,2X)$ with a minimal square dependency and proper unit split. At $w=8$ the factors are 1,987 and 8,803. There is no assertion of infinitely many semiprimes. The [sign partition argument](tracks/curves/polynomial-splits.md) explains why the factors are already polynomial in this parameter.
 
-**Open.** Can a closed cycle reach the $X^{1/4}$ scale without substituting a square? Test the quartic for reducibility and the sign assignment before doing a large search. Separately, assess the cost of recognising a family on independently supplied inputs.
+**[Closed cycles and a sharp bound](tracks/curves/closed-cycles.md).** For each fixed rational $K\ne0,D$ and at least five distinct fixed rational offsets, $x=(t^2-D)/(2K)$, $N=x^2-t$ gives at most $O(X^{1/8})$ inputs with a minimal dependency. This matches the conic example. The proof uses Mazur, two rank-zero curve records and Siegel. The symbolic checks do not recompute the ranks.
+
+**Next test.** Shift the parabola by replacing $t^2$ with $(t-h)^2$ for nonzero $h$. Check torsion, square leading product and polynomial sign factors before searching for integer points. The count above is nonuniform in the curve and offsets.
 
 ### C. [Enforcing multiplication from either end](tracks/tensor/README.md)
 
 For a fixed partition of the operands and any order that appends one prefix or suffix bit at a time, an exact representation of all boundary assignments reaches rank at least $2^{n/9-O(\log n)}$ over any field. A rank-one approximation already defeats the same argument at an early prefix stage under global relative Frobenius error.
 
-**Open.** Does every complete two-ended order still encounter a high approximate rank at a later stage? Find a witness covering a non-negligible part of the table or a full path that avoids one. Scalar evaluation remains outside the model.
+**[Interior targets](tracks/tensor/interior.md) and [the upper corner](tracks/tensor/corner-approximation.md).** With $M=2^n$ and the same cut, every two-ended path for odd $M^2/4\le N\le(1-\eta)M^2$ reaches approximate rank $\gg_\eta (1-\epsilon^2)2^{n/18}/n^2$ in relative Frobenius error $\epsilon<1$. Near $M^2$, a complete prefix-first path has nested approximants of rank $O(\epsilon^{-2})$ preserving all final witnesses. Only the extension to simultaneous modular and norm errors uses the arithmetic tensor preprint.
+
+**Next test.** Let $M-\sqrt N$ shrink relative to $M$ and locate the transition between these regimes. The interior strip estimate loses uniformity, while the corner construction only needs a bounded number of operand blocks near the endpoint. Scalar evaluation remains outside the model.
 
 ### Reproduce the follow-ups
 
-From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The first three scripts can also be run individually with the standard library. The runner compares their output to the recorded results and also checks the symbolic sign partition.
+From this directory run `python3 verify.py` with Python 3.10+ and SymPy. Only the sign partition and cycle scripts require SymPy. The runner compares all ten outputs to the recorded results.
 
 ## Reproduce the baseline
 
