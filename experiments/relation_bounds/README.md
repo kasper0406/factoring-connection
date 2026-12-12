@@ -20,7 +20,9 @@ After learning the integer part of $\sqrt N$, let successive residue queries dep
 
 **[Dispersed masks](tracks/sieve/dispersed-masks.md) and [higher moments](tracks/sieve/bounded-gaps.md).** Adaptive queries leaving one hidden bit per pair suffice for the exclusion when $c<1/\sqrt{24}$, or one per triple when $c<1/\sqrt{80}$, after revealing the square-root bucket and the upper bits as specified. Every fixed group width admits some positive constant. When the remaining input count fits inside the row budget, one can instead force a trivial square on every input.
 
-**Next test.** Can a positive density of free bits suffice with arbitrarily long gaps? Start with alternating runs of equal growing length. The fixed-width moment saving is no longer uniform.
+**[Long exposed gaps](tracks/sieve/long-gaps.md).** Arbitrary adaptive masks admit a positive constant when a fixed fraction strictly above half of the bits remain free. At half density we can handle alternating runs of equal length up to $O(\sqrt{\log X/\log\log X})$, even with a phase chosen separately on each leaf.
+
+**Next test.** At larger complete periods the fixed-moment window estimate loses the required saving. Can the restriction to determinant primes improve the rational sum before the separation estimate?
 
 ### B. [A minimal five-row conic](tracks/curves/README.md)
 
@@ -28,7 +30,9 @@ The five shifts $0,72,-72,-144,54$ give $\Theta(X^{1/8})$ distinct composite inp
 
 **[Closed cycles and a sharp bound](tracks/curves/closed-cycles.md).** For each fixed rational $K\ne0,D$ and at least five distinct fixed rational offsets, $x=(t^2-D)/(2K)$, $N=x^2-t$ gives at most $O(X^{1/8})$ inputs with a minimal dependency. This matches the conic example. The proof uses Mazur, two rank-zero curve records and Siegel. The symbolic checks do not recompute the ranks.
 
-**Next test.** Shift the parabola by replacing $t^2$ with $(t-h)^2$ for nonzero $h$. Check torsion, square leading product and polynomial sign factors before searching for integer points. The count above is nonuniform in the curve and offsets.
+**[Shifted six-cycle](tracks/curves/shifted-cycles.md) and [five-cycle](tracks/curves/five-cycle.md).** Both attain $\Theta(X^{1/4})$ minimal unit splits on their selected rows, matching the exponent of the conditional bound unconditionally for these families. In the five-cycle family the only dependency among offsets 1 through 150 is the cycle itself, except at $O(\log W)$ parameters up to $W$. Yet offset 60 already exposes a factor by gcd. The six-cycle has a singleton at 9600. A [parity rule](tracks/curves/cycle-shortcuts.md) explains why a smooth closed cycle has a rational shortcut.
+
+**Next test.** Require the whole search window to consist of units with no shorter dependency. Can a singular cubic or a different conic evade the two rational shortcuts? No claim of infinitely many semiprimes follows from the composite counts.
 
 ### C. [Enforcing multiplication from either end](tracks/tensor/README.md)
 
@@ -36,11 +40,13 @@ For a fixed partition of the operands and any order that appends one prefix or s
 
 **[Interior targets](tracks/tensor/interior.md) and [the upper corner](tracks/tensor/corner-approximation.md).** With $M=2^n$ and the same cut, every two-ended path for odd $M^2/4\le N\le(1-\eta)M^2$ reaches approximate rank $\gg_\eta (1-\epsilon^2)2^{n/18}/n^2$ in relative Frobenius error $\epsilon<1$. Near $M^2$, a complete prefix-first path has nested approximants of rank $O(\epsilon^{-2})$ preserving all final witnesses. Only the extension to simultaneous modular and norm errors uses the arithmetic tensor preprint.
 
-**Next test.** Let $M-\sqrt N$ shrink relative to $M$ and locate the transition between these regimes. The interior strip estimate loses uniformity, while the corner construction only needs a bounded number of operand blocks near the endpoint. Scalar evaluation remains outside the model.
+**[Prefix transition](tracks/tensor/prefix-transition.md) and [interleaved orders](tracks/tensor/shrinking-targets.md).** Put $H=M-\sqrt N$. For prefix-first enforcement at small fixed relative error the optimal peak is $\Theta(1+H^2/M)$ in the range $\lceil(M^2-N)/M\rceil^2\le Mm$. For every two-ended path exponential peak rank holds at $H\ge M^{5/9+\delta}$ for fixed $\delta>0$.
+
+**Next test.** Can interleaving beat prefix-first in the gap between powers $1/2$ and $5/9$? Control short sums with large 2-adic discriminant valuation. The results charge full tables. Scalar evaluation remains open.
 
 ### Reproduce the follow-ups
 
-From this directory run `python3 verify.py` with Python 3.10+ and SymPy. Only the sign partition and cycle scripts require SymPy. The runner compares all ten outputs to the recorded results.
+From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all fifteen outputs to the recorded results.
 
 ## Reproduce the baseline
 

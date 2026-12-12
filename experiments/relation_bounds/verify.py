@@ -16,6 +16,11 @@ CASES = (
     ("tracks/curves/check_cycles.py", "cycle-checks.txt"),
     ("tracks/tensor/check_corner.py", "corner-checks.txt"),
     ("tracks/tensor/check_interior.py", "interior-checks.txt"),
+    ("tracks/sieve/check_windows.py", "window-checks.txt"),
+    ("tracks/curves/check_shifted.py", "shifted-checks.txt"),
+    ("tracks/curves/check_five.py", "five-checks.txt"),
+    ("tracks/tensor/check_prefix_transition.py", "prefix-transition-checks.txt"),
+    ("tracks/tensor/check_shrinking.py", "shrinking-checks.txt"),
 )
 
 
