@@ -19,6 +19,8 @@ CASES = (
     ("tracks/sieve/check_windows.py", "window-checks.txt"),
     ("tracks/curves/check_shifted.py", "shifted-checks.txt"),
     ("tracks/curves/check_five.py", "five-checks.txt"),
+    ("tracks/curves/check_finite_tests.py", "finite-test-checks.txt"),
+    ("tracks/curves/check_hidden_square.py", "hidden-square-checks.txt"),
     ("tracks/tensor/check_prefix_transition.py", "prefix-transition-checks.txt"),
     ("tracks/tensor/check_shrinking.py", "shrinking-checks.txt"),
 )

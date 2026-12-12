@@ -32,7 +32,11 @@ The five shifts $0,72,-72,-144,54$ give $\Theta(X^{1/8})$ distinct composite inp
 
 **[Shifted six-cycle](tracks/curves/shifted-cycles.md) and [five-cycle](tracks/curves/five-cycle.md).** Both attain $\Theta(X^{1/4})$ minimal unit splits on their selected rows, matching the exponent of the conditional bound unconditionally for these families. In the five-cycle family the only dependency among offsets 1 through 150 is the cycle itself, except at $O(\log W)$ parameters up to $W$. Yet offset 60 already exposes a factor by gcd. The six-cycle has a singleton at 9600. A [parity rule](tracks/curves/cycle-shortcuts.md) explains why a smooth closed cycle has a rational shortcut.
 
-**Next test.** Require the whole search window to consist of units with no shorter dependency. Can a singular cubic or a different conic evade the two rational shortcuts? No claim of infinitely many semiprimes follows from the composite counts.
+**[Finite gcd tests on arbitrary fixed curves](tracks/curves/finite-tests.md).** For fixed offsets and useful minimal dependencies, a finite family of affine gcd tests in $x,U=x^2-N$ misses at most $O(X^{1/6})$ pairs on fixed curves. Quadratic tests leave $O(X^{1/8})$. These tests only need degrees two and three respectively in $x$ alone. The proof lifts the square root before applying Siegel. The extension to all inputs for a fixed pattern uses the page 4 Vojta hypothesis.
+
+**[The eighth-power bound is sharp](tracks/curves/hidden-square.md).** Any finite polynomial gcd list misses $\Theta(X^{1/8})$ examples in one family with all eleven positive offsets units. The sole dependency uses $1,5,6,9,11$. An additional square root recovers the factors. One verified semiprime is $53502496630400029$.
+
+**Next test.** Can a cubic parametrisation with two irreducible cubic factors support a useful minimal identity? A simple-root case with linear remainder and same-sign translated offsets is excluded. Test quadratic remainders and repeated roots. Separately, bound the cost of discovering useful parametrisations as the offsets vary.
 
 ### C. [Enforcing multiplication from either end](tracks/tensor/README.md)
 
@@ -46,7 +50,7 @@ For a fixed partition of the operands and any order that appends one prefix or s
 
 ### Reproduce the follow-ups
 
-From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all fifteen outputs to the recorded results.
+From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all seventeen outputs to the recorded results.
 
 ## Reproduce the baseline
 
