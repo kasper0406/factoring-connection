@@ -42,7 +42,9 @@ The five shifts $0,72,-72,-144,54$ give $\Theta(X^{1/8})$ distinct composite inp
 
 **[Discovering a parabola from the input alone](tracks/curves/discover-parabola.md).** For a useful unit split on at least five offsets of size at most $H$, assume the base point lies on a rational parabola on which the row product is a square up to a constant and at most one linear factor. The [decoder](tracks/curves/discover_parabola.py) needs only $N$. The proposed bit cost is polynomial in $\log N$ for $N>H^C$ with an absolute, unoptimised $C$. The curve and offsets may vary. A rank-five relation lattice recovers the equation, and a forced path and a quartic calculation handle the hidden square. For $H=X^{o(1)}$ this entire class covers at most $X^{1/4+o(1)}$ inputs. The [checks](tracks/curves/discovery-checks.txt) include an independently certified 120-bit semiprime and a 56-bit failure of curve recovery.
 
-**Next tests.** For a rational cubic with a polynomial parametrisation, do the row intersections and tangencies still force small coefficients uniformly in the offset bound? If so, recover the curve before trying to find the support. Keep the two-irreducible-cubic and degree-six double-cover cases separate. Square values at isolated parameters remain outside the discovery proof.
+**[Recovery in every fixed polynomial degree](tracks/curves/fixed-degree-recovery.md).** Under the analogous birational polynomial promise, four full-degree rows suffice for a proposed polynomial bit algorithm from $N$ alone when $N>H^{C_d}$. Five distinct offsets guarantee four full rows. A deformation argument bounds the coefficients. For $d\ge3$, at most $O_d(\sqrt p)$ possible unmatched roots survive modulo a good prime $p$, even allowing every residue as an offset. Lattice interpolation recovers a list containing the rational root. The [checks](tracks/curves/rigidity-checks.txt) include a 716-bit two-row recovery control and a four-row cubic attaining $\Theta(X^{1/6})$ minimal useful splits. The latter already gives a divisor by $\gcd(x+1,N)$.
+
+**Next tests.** Find or exclude a minimal useful cubic with five or more participating rows. The new cubic's fifth row leaves a nonsquare constant. Keep the two-irreducible-cubic and degree-six double-cover cases separate. The proof gives no uniform complexity as the degree grows and does not cover two-place curves or isolated square values.
 
 ### C. [Enforcing multiplication from either end](tracks/tensor/README.md)
 
@@ -56,7 +58,7 @@ For a fixed partition of the operands and any order that appends one prefix or s
 
 ### Reproduce the follow-ups
 
-From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all twenty outputs to the recorded results.
+From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all twenty-one outputs to the recorded results.
 
 ## Reproduce the baseline
 
