@@ -28,10 +28,23 @@ def gram(rows):
 
 def relation(x,u):
     """LLL with exact fractions, delta=3/4. Order 1,x,u,x²,xu,u²."""
-    vals = [x,u,x*x,x*u,u*u]
-    rows = [[-a]+[int(i==j) for j in range(5)] for i,a in enumerate(vals)]
+    return short_relation([x,u,x*x,x*u,u*u])
+
+
+def short_relation(vals):
+    """First LLL vector for integer relations on (1, *vals)."""
+    rank = len(vals)
+    rows = [[-a]+[int(i==j) for j in range(rank)] for i,a in enumerate(vals)]
+    reduced = lll_rows(rows)
+    assert all(dot(row,[1]+vals)==0 for row in reduced)
+    return tuple(reduced[0])
+
+
+def lll_rows(rows):
+    """Reduce a full rank integer row basis in place, using exact fractions."""
+    rank = len(rows)
     k = 1
-    while k < 5:
+    while k < rank:
         mu,norms = gram(rows[:k+1])
         for j in reversed(range(k)):
             r = round(mu[k][j])
@@ -48,9 +61,8 @@ def relation(x,u):
     mu,norms = gram(rows)
     assert all(abs(a)<=Fraction(1,2) for row in mu for a in row)
     assert all(norms[i]>=(Fraction(3,4)-mu[i][i-1]**2)*norms[i-1]
-               for i in range(1,5))
-    assert all(dot(row,[1]+vals)==0 for row in rows)
-    return tuple(rows[0])
+               for i in range(1,rank))
+    return rows
 
 
 def decode(row):
