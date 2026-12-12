@@ -1,0 +1,33 @@
+"""Reproduce the baseline and all three initial research checkpoints."""
+from difflib import unified_diff
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent
+CASES = (
+    ("check_relations.py", "checks.txt"),
+    ("tracks/sieve/check_progressions.py", "checks.txt"),
+    ("tracks/curves/check_conic.py", "checks.txt"),
+    ("tracks/tensor/check_frontier.py", "checks.txt"),
+    ("tracks/curves/check_sign_partition.py", "sign-checks.txt"),
+)
+
+
+def main():
+    for path, output in CASES:
+        script = ROOT / path
+        reference = script.with_name(output)
+        expected = reference.read_text(encoding="utf-8").splitlines(keepends=True)
+        run = subprocess.run(
+            [sys.executable, "-E", script.name], cwd=script.parent,
+            check=True, stdout=subprocess.PIPE, text=True,
+        )
+        actual = run.stdout.splitlines(keepends=True)
+        if expected != actual:
+            raise SystemExit("".join(unified_diff(expected, actual, output, path)))
+        print("PASS", path)
+
+
+if __name__ == "__main__":
+    main()
