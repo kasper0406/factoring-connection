@@ -60,7 +60,9 @@ The five shifts $0,72,-72,-144,54$ give $\Theta(X^{1/8})$ distinct composite inp
 
 **[Literature comparison](tracks/curves/prior-art.md).** Five labels and infinity form a classical Kummer plane. The five-cycle realises Humbert's pentagon configuration. The explicit arithmetic bounds are a candidate contribution, with no priority claim.
 
-**Next tests.** Control disconnected pairs of tangent rows and reduce the degree-48 equation in the one-anchor case. Determine whether any of the four remaining midpoint cases has an admissible rational point, or whether the other off-centre incidence types also support infinite families. The separate unlifted case of two irreducible cubic sign factors remains open. The fixed-degree proof gives no uniform complexity as the degree grows and does not cover two-place curves or isolated square values.
+**[Coverage by rational curves](tracks/curves/rational-coverage.md).** For offsets up to $(\log X)^A$, at most $X^{1/4+o(1)}$ inputs lie on nonlinear plane curves of degree up to $o(\log X/\log\log X)$ with a genus-zero lift to the square-product cover. This allows any number of rows from five up, arbitrary poles, disconnected patterns and choices depending on the input. The five-cycle attains the exponent on general integers. [Checks](tracks/curves/coverage-checks.txt) cover two and three poles and the component count.
+
+**Next tests.** Beat the page 3 exponent of $1/2$ for minimal five-row products outside these images with positive polylogarithmic offsets. Control disconnected pairs of tangent rows and reduce the degree-48 equation in the one-anchor case. Determine whether any of the four remaining midpoint cases has an admissible rational point, or whether the other off-centre incidence types also support infinite families. The separate unlifted case of two irreducible cubic sign factors remains open. The fixed-degree polynomial recovery proof gives no uniform complexity as the degree grows and does not cover two-place curves or isolated square values.
 
 ### C. [Enforcing multiplication from either end](tracks/tensor/README.md)
 
@@ -74,7 +76,7 @@ For a fixed partition of the operands and any order that appends one prefix or s
 
 ### Reproduce the follow-ups
 
-From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all twenty-eight outputs to the recorded results. The [large RSA window check](tracks/curves/rsa-audit.md#reproduction) runs separately with a C++17 compiler.
+From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all twenty-nine outputs to the recorded results. The [large RSA window check](tracks/curves/rsa-audit.md#reproduction) runs separately with a C++17 compiler.
 
 ## Reproduce the baseline
 
