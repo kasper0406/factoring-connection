@@ -28,6 +28,7 @@ CASES = (
     ("tracks/curves/check_cubic_five.py", "cubic-five-checks.txt"),
     ("tracks/curves/check_nodal_cubic.py", "nodal-cubic-checks.txt"),
     ("tracks/curves/check_connected.py", "connected-checks.txt"),
+    ("tracks/curves/check_offcentre.py", "offcentre-checks.txt"),
     ("tracks/tensor/check_prefix_transition.py", "prefix-transition-checks.txt"),
     ("tracks/tensor/check_shrinking.py", "shrinking-checks.txt"),
 )

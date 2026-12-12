@@ -50,7 +50,9 @@ The five shifts $0,72,-72,-144,54$ give $\Theta(X^{1/8})$ distinct composite inp
 
 **[Connected patterns at the midpoint](tracks/curves/connected-nodes.md).** If the degree-dropping label is the midpoint of the two labels through the node, only finitely many normalised connected five-row candidates remain. Four elimination curves have genus at least two. The fifth case is excluded by a two-isogeny descent.
 
-**Next tests.** Determine whether any of the four connected cases has an admissible rational point, or move the degree-dropping label away from the midpoint. The separate unlifted case of two irreducible cubic sign factors remains open. The fixed-degree proof gives no uniform complexity as the degree grows and does not cover two-place curves or isolated square values.
+**[Connected patterns away from the midpoint](tracks/curves/offcentre.md).** The cross incidence type contains an elliptic curve with an explicit point of infinite order. This gives infinitely many inequivalent connected five-row patterns attaining the affine square-root bound. A mod-17 test excludes extra fixed dependencies outside a logarithmic exceptional set. The [checks](tracks/curves/offcentre-checks.txt) certify a semiprime at $w=1717$.
+
+**Next tests.** Determine whether any of the four remaining midpoint cases has an admissible rational point, or whether the other off-centre incidence types also support infinite families. The separate unlifted case of two irreducible cubic sign factors remains open. The fixed-degree proof gives no uniform complexity as the degree grows and does not cover two-place curves or isolated square values.
 
 ### C. [Enforcing multiplication from either end](tracks/tensor/README.md)
 
@@ -64,7 +66,7 @@ For a fixed partition of the operands and any order that appends one prefix or s
 
 ### Reproduce the follow-ups
 
-From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all twenty-four outputs to the recorded results.
+From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all twenty-five outputs to the recorded results.
 
 ## Reproduce the baseline
 
