@@ -70,7 +70,9 @@ The five shifts $0,72,-72,-144,54$ give $\Theta(X^{1/8})$ distinct composite inp
 
 **[A power saving on average over a moving fifth offset](tracks/curves/moving-fifth.md), December 13.** For four fixed offsets and $1\le u\le H\le\sqrt X$ distinct from them, we obtain a proposed upper bound of $X^{o(1)}(\sqrt X+(\sqrt X H)^{7/8})$ on the total number of minimal witnesses. At $H=\lfloor X^{1/14}\rfloor$ the mean is at most $X^{3/7+o(1)}$. A separate mean-square argument proves the [cancellation target (4)](tracks/curves/fifth-prime.md#5-a-sufficient-cancellation-estimate-for-a-power-saving) for most values of one offset outside the distinguished triple in the stated interval range. [Checks](tracks/curves/moving-fifth-checks.txt) cover frequencies, edge products and moving-label collisions.
 
-**Next tests.** For a prescribed fifth offset, bound concentration of the reconstructed buckets on one value of the remaining norm equation, or obtain pointwise cancellation without averaging that label. Control disconnected pairs of tangent rows and reduce the degree-48 equation in the one-anchor case. Determine whether any of the four remaining midpoint cases has an admissible rational point, or whether the other off-centre incidence types also support infinite families. The separate unlifted case of two irreducible cubic sign factors remains open. The fixed-degree polynomial recovery proof gives no uniform complexity as the degree grows and does not cover two-place curves or isolated square values.
+**[When can two fifth offsets work?](tracks/curves/fifth-completions.md)** For four fixed anchors and two distinct fixed completions, the shared inputs number at most $X^{1/4+o(1)}$, including isolated values. A family with completions 180 and 3380 attains the exponent and exposes a two-row shortcut. On fixed curves at most 186 labels can attain the quarter-power scale for a given set of anchors. Outside the list the fixed-curve count is $O(X^{1/6})$. [Exact checks](tracks/curves/completion-checks.txt) include the conic enumeration and a semiprime where only one completion gives a proper split.
+
+**Next tests.** For a prescribed fifth offset with no alternative completion, bound concentration of the reconstructed buckets on one value of the remaining norm equation, or obtain pointwise cancellation without averaging that label. Control disconnected pairs of tangent rows and reduce the degree-48 equation in the one-anchor case. Determine whether any of the four remaining midpoint cases has an admissible rational point, or whether the other off-centre incidence types also support infinite families. The separate unlifted case of two irreducible cubic sign factors remains open. The fixed-degree polynomial recovery proof gives no uniform complexity as the degree grows and does not cover two-place curves or isolated square values.
 
 ### C. [Enforcing multiplication from either end](tracks/tensor/README.md)
 
@@ -84,7 +86,7 @@ For a fixed partition of the operands and any order that appends one prefix or s
 
 ### Reproduce the follow-ups
 
-From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all thirty-three outputs to the recorded results. The [large RSA window check](tracks/curves/rsa-audit.md#reproduction) runs separately with a C++17 compiler.
+From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all thirty-four outputs to the recorded results. The [large RSA window check](tracks/curves/rsa-audit.md#reproduction) runs separately with a C++17 compiler.
 
 ## Reproduce the baseline
 
