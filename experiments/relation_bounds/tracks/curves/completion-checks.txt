@@ -1,0 +1,11 @@
+anchors (1, 2, 3, 4) candidates (offset, cycle size, shift) []
+anchors (75, 80, 96, 120) candidates (offset, cycle size, shift) [(150, 5, 0)]
+anchors (76, 81, 97, 121) candidates (offset, cycle size, shift) [(151, 5, 1)]
+anchors (195, 234, 780, 2340) candidates (offset, cycle size, shift) [(180, 4, 0), (3380, 4, 0)]
+anchors (180, 195, 234, 780) candidates (offset, cycle size, shift) [(2340, 4, 0)]
+anchors (195, 234, 780, 3380) candidates (offset, cycle size, shift) [(2340, 4, 0)]
+local quadratic tests 3456
+w=7801 59898002389919329 (780, 2340, 234, 195, 180) gcd 1
+w=7801 59898002389919329 (780, 2340, 234, 195, 3380) gcd 977746361
+w=7801 59898002389919329 (180, 3380) gcd 61261289
+two-row identity checked at 101 parameters

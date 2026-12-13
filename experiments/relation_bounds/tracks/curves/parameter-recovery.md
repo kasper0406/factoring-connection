@@ -9,10 +9,10 @@ Use the [finite-test hypotheses](finite-tests.md#model-and-bounds) with at least
 | Polynomial gcds in $x$ of degree at most three | $O(X^{1/8})$ |
 | Arbitrary fixed rational functions of $x,U$, with gcds on the reduced numerator and denominator | $O(X^{1/8})$, sharp |
 | Polynomial gcds in $x$ of degree at most four, plus polynomial evaluation after one square root of a rational affine expression in $x,U$ | $O(X^{1/10})$ |
-| Rational arithmetic, plus one square root of a rational affine expression in $x,U$ | $O(X^{1/12})$ |
+| Rational arithmetic, plus one square root of a rational affine expression in $x,U$ | $O(X^{1/12})$, [sharp](nodal-cubic.md) |
 | Rational arithmetic, plus one square root of a rational function in $x,U$ | $O(\log X)$ via parameter recovery |
 
-The last three bounds are upper bounds. We do not know that they are sharp. Each test can try both signs of one exact rational square root. A failed divisibility check, pole or nonsquare rejects the candidate. The free inputs include the original bucket $x$ and $N$, with $x$ available by testing a bounded neighbourhood of $\lfloor\sqrt N\rfloor$. Integer rounding of new expressions, variable loops and growing menus are outside the rational lower bound.
+Sharpness of the third and fifth bounds remains open. Each test can try both signs of one exact rational square root. A failed divisibility check, pole or nonsquare rejects the candidate. The free inputs include the original bucket $x$ and $N$, with $x$ available by testing a bounded neighbourhood of $\lfloor\sqrt N\rfloor$. Integer rounding of new expressions, variable loops and growing menus are outside the rational lower bound.
 
 There is a trivial one-root solution for a **specified** successful row list, namely computing $Y=\sqrt{\prod R_i}$ itself. The content of the last row is that the same budget recovers the *normalisation parameter* and hence the precomputed polynomial factors even without using $Y$ as an input. In the middle rows the radicand is restricted to be affine. All the upper bounds are unconditional on fixed curves. Global confinement for one fixed pattern remains conditional on the [page 4 hypothesis](../../relation-bounds.tex). There is no estimate on the cost of discovering the curves.
 
@@ -83,6 +83,6 @@ $$
 $$
 is a rational square by symmetry. Thus at least one row vanishes at both. A single vanishing row would have to vanish to even order at both roots, impossible for a nonzero polynomial of degree at most three. At most two rows can vanish since the equation in the offset is a monic quadratic. Consequently **exactly two** rows must pass through the common point of the two branches. Their offsets $i,j$ force $x=-(i+j)/2$ and $U=ij$ there.
 
-The unresolved test is whether this last configuration actually admits a minimal useful pattern of at least five rows with no rational shortcut. The following fixtures test algebraic conditions, without claiming such an example.
+The [nodal cubic families](nodal-cubic.md) realise this configuration with five rows. They defeat fixed finite menus of rational gcd tests even with an affine square root on a positive proportion within each family. A quadratic radicand recovers the missing parameter. The following earlier fixtures test the algebraic criterion separately.
 
 [Exact inverse, quartic and degree-six checks](check_parameter_recovery.py) · [Recorded output](parameter-recovery-checks.txt).
