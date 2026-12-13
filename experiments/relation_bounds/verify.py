@@ -38,6 +38,7 @@ CASES = (
     ("tracks/curves/check_fifth_prime.py", "fifth-prime-checks.txt"),
     ("tracks/curves/check_moving_fifth.py", "moving-fifth-checks.txt"),
     ("tracks/curves/check_fifth_completions.py", "completion-checks.txt"),
+    ("tracks/curves/check_private.py", "private-checks.txt"),
     ("tracks/tensor/check_prefix_transition.py", "prefix-transition-checks.txt"),
     ("tracks/tensor/check_shrinking.py", "shrinking-checks.txt"),
 )

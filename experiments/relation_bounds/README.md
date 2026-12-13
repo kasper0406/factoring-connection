@@ -72,7 +72,11 @@ The five shifts $0,72,-72,-144,54$ give $\Theta(X^{1/8})$ distinct composite inp
 
 **[When can two fifth offsets work?](tracks/curves/fifth-completions.md)** For four fixed anchors and two distinct fixed completions, the shared inputs number at most $X^{1/4+o(1)}$, including isolated values. A family with completions 180 and 3380 attains the exponent and exposes a two-row shortcut. On fixed curves at most 186 labels can attain the quarter-power scale for a given set of anchors. Outside the list the fixed-curve count is $O(X^{1/6})$. [Exact checks](tracks/curves/completion-checks.txt) include the conic enumeration and a semiprime where only one completion gives a proper split.
 
-**Next tests.** For a prescribed fifth offset with no alternative completion, bound concentration of the reconstructed buckets on one value of the remaining norm equation, or obtain pointwise cancellation without averaging that label. Control disconnected pairs of tangent rows and reduce the degree-48 equation in the one-anchor case. Determine whether any of the four remaining midpoint cases has an admissible rational point, or whether the other off-centre incidence types also support infinite families. The separate unlifted case of two irreducible cubic sign factors remains open. The fixed-degree polynomial recovery proof gives no uniform complexity as the degree grows and does not cover two-place curves or isolated square values.
+**[Isolation beyond changing a single label](tracks/curves/private-primes.md).** A second prescribed square product sharing any nonempty proper part of five fixed rows costs at most $X^{1/3+o(1)}$ inputs, or $X^{1/4+o(1)}$ with one fixed outside label. The proof bounds prescribed squarefree parts even without a second product. Outside a power-saving set, no replacement using up to $m$ new labels through $X^{(1-\epsilon)/(2m)}$ can work for fixed $m,\epsilon>0$.
+
+**[Private primes on the 28 RSA inputs](tracks/curves/private-primes.md#4-what-happens-on-the-rsa-challenge-inputs).** Each of the [3,670,044 signed rows](tracks/curves/private-window.txt) through $65\,536$ has a prime of odd valuation absent from every other row in its window. For the three anchor sets from the completion tests, [all 84 checks](tracks/curves/private-checks.txt) exclude any positive fifth offset through $2^{80}$. With arbitrary four anchors in the window, such a completion would force a large square divisor on one anchor, at least $2^{270}$ on RSA-1024.
+
+**Next tests.** For a prescribed fifth offset, handle the case of almost $\sqrt X$ different squarefree parts without relying on a second product. Seek pointwise cancellation in the reconstructed buckets. On the RSA inputs, test whether the required square divisors can be ruled out for arbitrary anchors. Control disconnected pairs of tangent rows and reduce the degree-48 equation in the one-anchor case. Determine whether any of the four remaining midpoint cases has an admissible rational point, or whether the other off-centre incidence types also support infinite families. The separate unlifted case of two irreducible cubic sign factors remains open. The fixed-degree polynomial recovery proof gives no uniform complexity as the degree grows and does not cover two-place curves or isolated square values.
 
 ### C. [Enforcing multiplication from either end](tracks/tensor/README.md)
 
@@ -86,7 +90,7 @@ For a fixed partition of the operands and any order that appends one prefix or s
 
 ### Reproduce the follow-ups
 
-From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all thirty-four outputs to the recorded results. The [large RSA window check](tracks/curves/rsa-audit.md#reproduction) runs separately with a C++17 compiler.
+From this directory run `python3 verify.py` with Python 3.10+ and SymPy. The symbolic curve scripts require SymPy. The runner compares all thirty-five outputs to the recorded results. The [rank check](tracks/curves/rsa-audit.md#reproduction) and [private-prime window check](tracks/curves/private-primes.md#verification-and-open-cases) run separately with C++17. The latter needs GMP.
 
 ## Reproduce the baseline
 
