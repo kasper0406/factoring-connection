@@ -52,7 +52,8 @@ Rows private_parts(Rows leaves) {
 
 int main(int argc, char** argv) {
     const int h = argc == 1 ? 65536 : std::stoi(argv[1]);
-    if (argc > 2 || h < 1 || h > 10000000) return 2;
+    const bool shared = argc == 3 && std::string(argv[2]) == "--shared";
+    if (argc > 2 + int(shared) || h < 1 || h > 10000000) return 2;
     if (private_parts({8, 6, 25, 77, 4}) != Rows{1, 3, 25, 77, 1}) return 2;
     std::string label;
     Z n;
@@ -63,13 +64,19 @@ int main(int argc, char** argv) {
         const Z x = sqrt(n);
         Rows rows(2*h+1);
         for (int i = -h; i <= h; ++i) rows[i+h] = abs((x+i)*(x+i)-n);
-        Rows pieces = private_parts(std::move(rows));
+        Rows pieces = shared ? private_parts(rows) : private_parts(std::move(rows));
         size_t covered = 0, min_bits = mpz_sizeinbase(n.get_mpz_t(), 2);
         for (const Z& a : pieces) {
             covered += !mpz_perfect_square_p(a.get_mpz_t());
             min_bits = std::min(min_bits, mpz_sizeinbase(a.get_mpz_t(), 2));
         }
-        std::cout << label << ' ' << h << ' ' << covered << ' ' << min_bits << std::endl;
+        if (shared) {
+            if (count) return 2;  // one input per file
+            for (int j = 0; j < 2*h+1; ++j)
+                std::cout << j-h << ' ' << rows[j]/pieces[j] << '\n';
+        } else {
+            std::cout << label << ' ' << h << ' ' << covered << ' ' << min_bits << std::endl;
+        }
         ok &= covered == pieces.size();
         ++count;
     }
